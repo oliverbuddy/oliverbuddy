@@ -1,14 +1,10 @@
-# OLIVERBUDDY
-
-**在离线处建造，让工具保持安静。**
-
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/hero-mobile-dark.svg">
-    <source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="assets/hero-mobile-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-    <img src="assets/hero-light.svg" alt="OB—01 · OFFLINE BUILDER 主视觉" width="1012">
+    <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/type-mobile-dark.svg">
+    <source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="assets/type-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/type-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/type-light.svg">
+    <img src="assets/type-light.svg" alt="OLIVERBUDDY · OFFLINE BUILDER — 在离线处建造，让工具保持安静。" width="1012">
   </picture>
 </p>
 
@@ -23,17 +19,13 @@
 ## Signal / 数据
 
 <!-- STATS:START -->
-```console
-REPOS     1         STARS     0
-FOLLOWERS 6         SINCE     2015
-MAIN      Dart      UPDATED   2026.11.22
-```
+REPOS **1** · STARS **0** · FOLLOWERS **6** · MAIN **Dart** · SINCE **2015** · UPDATED **2026.11.29**
 
 <sub>数据来自 GitHub API（非 fork / 非归档 / 非 profile 仓库）· 每日 11:17（北京时间）自动刷新</sub>
 <!-- STATS:END -->
 
 <p align="center">
-  <sub>Contribution graph / 贡献轨迹</sub><br>
+  <sub>CONTRIBUTION GRAPH / 贡献轨迹</sub><br>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oliverbuddy/oliverbuddy/output/github-contribution-grid-snake-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/oliverbuddy/oliverbuddy/output/github-contribution-grid-snake.svg">

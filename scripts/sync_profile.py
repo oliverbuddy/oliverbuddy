@@ -20,13 +20,13 @@ ROOT = Path(__file__).resolve().parent.parent
 README = ROOT / "README.md"
 CONFIG = ROOT / "scripts" / "profile_config.json"
 
-# 主视觉里的数据行由脚本回填；True 表示手机版（两行）
-HERO_FILES = {
-    "hero-dark.svg": False,
-    "hero-light.svg": False,
-    "hero-mobile-dark.svg": True,
-    "hero-mobile-light.svg": True,
-}
+# 主视觉的数据栅格由脚本回填；桌面与手机共用同一组数值
+HERO_FILES = (
+    "type-dark.svg",
+    "type-light.svg",
+    "type-mobile-dark.svg",
+    "type-mobile-light.svg",
+)
 
 PROJECT_START = "<!-- PROJECTS:START -->"
 PROJECT_END = "<!-- PROJECTS:END -->"
@@ -175,19 +175,21 @@ def compute_stats(user: dict, repos: list[dict]) -> dict:
     }
 
 
-def hero_values(stats: dict, mobile: bool) -> dict[str, str]:
-    """生成主视觉里的简短读数；数字与 README 的 STATS 区块同源。"""
-    lang = stats["lang"].upper()
-    if mobile:
-        return {
-            "data-a": f"REPOS {stats['repos']} · STARS {stats['stars']} · FOLLOWERS {stats['followers']}",
-            "data-b": f"{lang} · UPDATED {stats['updated']}",
-        }
+def hero_values(stats: dict) -> dict[str, str]:
+    """生成主视觉栅格的读数；数字与 README 的 STATS 区块同源。
+
+    语言名过长时截断，避免超出桌面端的表格列宽。
+    """
+    lang = stats["lang"]
+    if len(lang) > 11:
+        lang = lang[:11].rstrip() + "…"
     return {
-        "data-line": (
-            f"REPOS {stats['repos']} · STARS {stats['stars']} · "
-            f"FOLLOWERS {stats['followers']} · {lang} · UPDATED {stats['updated']}"
-        )
+        "v-repos": str(stats["repos"]),
+        "v-stars": str(stats["stars"]),
+        "v-followers": str(stats["followers"]),
+        "v-lang": lang,
+        "v-since": stats["since"],
+        "v-updated": stats["updated"],
     }
 
 
@@ -207,17 +209,17 @@ def update_hero(path: Path, values: dict[str, str]) -> bool:
 
 
 def stats_block(stats: dict) -> str:
-    width = 10
-    lines = [
-        "```console",
-        f"{'REPOS':<{width}}{stats['repos']:<{width}}{'STARS':<{width}}{stats['stars']}",
-        f"{'FOLLOWERS':<{width}}{stats['followers']:<{width}}{'SINCE':<{width}}{stats['since']}",
-        f"{'MAIN':<{width}}{stats['lang']:<{width}}{'UPDATED':<{width}}{stats['updated']}",
-        "```",
-        "",
-        "<sub>数据来自 GitHub API（非 fork / 非归档 / 非 profile 仓库）· 每日 11:17（北京时间）自动刷新</sub>",
-    ]
-    return "\n".join(lines)
+    """数据区用单行读数：与主视觉栅格同源，但不重复成第二张表。"""
+    line = (
+        f"REPOS **{stats['repos']}** · STARS **{stats['stars']}** · "
+        f"FOLLOWERS **{stats['followers']}** · MAIN **{stats['lang']}** · "
+        f"SINCE **{stats['since']}** · UPDATED **{stats['updated']}**"
+    )
+    note = (
+        "<sub>数据来自 GitHub API（非 fork / 非归档 / 非 profile 仓库）· "
+        "每日 11:17（北京时间）自动刷新</sub>"
+    )
+    return line + "\n\n" + note
 
 
 def replace_block(text: str, start: str, end: str, body: str) -> str:
@@ -248,8 +250,9 @@ def main() -> None:
     if updated != text:
         README.write_text(updated, encoding="utf-8")
         changes.append("README.md")
-    for name, mobile in HERO_FILES.items():
-        if update_hero(ROOT / "assets" / name, hero_values(stats, mobile)):
+    values = hero_values(stats)
+    for name in HERO_FILES:
+        if update_hero(ROOT / "assets" / name, values):
             changes.append(f"assets/{name}")
 
     if changes:
