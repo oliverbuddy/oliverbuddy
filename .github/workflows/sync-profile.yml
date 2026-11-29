@@ -36,7 +36,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Regenerate project list and stats
+      - name: Regenerate project list, stats and hero readout
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/sync_profile.py
@@ -44,14 +44,14 @@ jobs:
       - name: Validate changed paths
         run: |
           set -euo pipefail
-          git add -A README.md
+          git add -A -- README.md assets/hero-dark.svg assets/hero-light.svg assets/hero-mobile-dark.svg assets/hero-mobile-light.svg
           changed="$(git diff --cached --name-only)"
           if [ -z "$changed" ]; then
             echo "no changes staged"
             exit 0
           fi
           echo "$changed"
-          bad="$(echo "$changed" | grep -Ev '^README\.md$' || true)"
+          bad="$(echo "$changed" | grep -Ev '^(README\.md|assets/hero-(dark|light|mobile-dark|mobile-light)\.svg)$' || true)"
           if [ -n "$bad" ]; then
             echo "::error::unexpected paths staged:"
             echo "$bad"
@@ -67,5 +67,5 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore(profile): sync selected projects and stats"
+          git commit -m "chore(profile): sync projects, stats and hero readout"
           git push origin HEAD:main

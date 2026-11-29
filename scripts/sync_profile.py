@@ -8,15 +8,25 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.request
 from collections import Counter
 from pathlib import Path
+from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 README = ROOT / "README.md"
 CONFIG = ROOT / "scripts" / "profile_config.json"
+
+# 主视觉里的数据行由脚本回填；True 表示手机版（两行）
+HERO_FILES = {
+    "hero-dark.svg": False,
+    "hero-light.svg": False,
+    "hero-mobile-dark.svg": True,
+    "hero-mobile-light.svg": True,
+}
 
 PROJECT_START = "<!-- PROJECTS:START -->"
 PROJECT_END = "<!-- PROJECTS:END -->"
@@ -134,33 +144,78 @@ def project_block(projects: list[dict], cfg: dict) -> str:
         bits.append("有描述")
     username = cfg.get("username") or "oliverbuddy"
     note = (
-        "<sub>AUTO-SYNC · " + " / ".join(bits) + " · 每日刷新 · "
+        "<sub>Auto-sync · " + " / ".join(bits) + " · 每日刷新 · "
         f'<a href="https://github.com/{username}/{username}/blob/main/scripts/profile_config.json">筛选规则</a>'
         f' · <a href="https://github.com/{username}?tab=repositories">全部仓库 →</a></sub>'
     )
     return body + "\n\n" + note
 
 
-def stats_block(user: dict, repos: list[dict]) -> str:
+def compute_stats(user: dict, repos: list[dict]) -> dict:
+    """按同一口径计算首屏与数据区共用的数字，避免两处不一致。"""
     login = str(user.get("login") or "")
-    public = [r for r in repos
-              if not r.get("fork") and not r.get("archived")
-              and str(r.get("name", "")).lower() != login.lower()]
+    public = [
+        r for r in repos
+        if not r.get("private") and not r.get("fork") and not r.get("archived")
+        and str(r.get("name", "")).lower() != login.lower()
+    ]
     stars = sum(int(r.get("stargazers_count") or 0) for r in public)
-    langs = Counter(r["language"] for r in public if r.get("language"))
-    top = langs.most_common(1)
-    lang, lang_count = (top[0][0], top[0][1]) if top else ("—", 0)
-    since = str(user.get("created_at") or "")[:4] or "—"
-    followers = int(user.get("followers") or 0)
+    langs = Counter(r.get("language") for r in public if r.get("language"))
+    top = sorted(langs.items(), key=lambda kv: (-kv[1], kv[0]))
+    lang = top[0][0] if top else "—"
+    pushed = [str(r.get("pushed_at")) for r in public if r.get("pushed_at")]
+    updated = max(pushed)[:10].replace("-", ".") if pushed else "—"
+    return {
+        "repos": len(public),
+        "stars": stars,
+        "followers": int(user.get("followers") or 0),
+        "since": str(user.get("created_at") or "")[:4] or "—",
+        "lang": lang,
+        "updated": updated,
+    }
+
+
+def hero_values(stats: dict, mobile: bool) -> dict[str, str]:
+    """生成主视觉里的简短读数；数字与 README 的 STATS 区块同源。"""
+    lang = stats["lang"].upper()
+    if mobile:
+        return {
+            "data-a": f"REPOS {stats['repos']} · STARS {stats['stars']} · FOLLOWERS {stats['followers']}",
+            "data-b": f"{lang} · UPDATED {stats['updated']}",
+        }
+    return {
+        "data-line": (
+            f"REPOS {stats['repos']} · STARS {stats['stars']} · "
+            f"FOLLOWERS {stats['followers']} · {lang} · UPDATED {stats['updated']}"
+        )
+    }
+
+
+def update_hero(path: Path, values: dict[str, str]) -> bool:
+    """替换 SVG 中带 id 的文本内容，保留原有字号、位置与动画。"""
+    text = path.read_text(encoding="utf-8")
+    updated = text
+    for element_id, value in values.items():
+        pattern = re.compile(r'(<text id="%s"[^>]*>)(.*?)(</text>)' % re.escape(element_id), re.S)
+        if not pattern.search(updated):
+            raise SystemExit(f"{path.name}: missing <text id=\"{element_id}\">")
+        updated = pattern.sub(lambda m: m.group(1) + escape(value) + m.group(3), updated, count=1)
+    if updated == text:
+        return False
+    path.write_text(updated, encoding="utf-8")
+    return True
+
+
+def stats_block(stats: dict) -> str:
     width = 10
     lines = [
         "```console",
-        f"{'REPOS':<{width}}{len(public):<{width}}{'STARS':<{width}}{stars}",
-        f"{'FOLLOWERS':<{width}}{followers:<{width}}{'SINCE':<{width}}{since}",
-        f"{'MAIN':<{width}}{lang}",
+        f"{'REPOS':<{width}}{stats['repos']:<{width}}{'STARS':<{width}}{stats['stars']}",
+        f"{'FOLLOWERS':<{width}}{stats['followers']:<{width}}{'SINCE':<{width}}{stats['since']}",
+        f"{'MAIN':<{width}}{stats['lang']:<{width}}{'UPDATED':<{width}}{stats['updated']}",
         "```",
         "",
-        "<sub>数字来自 GitHub API（不含 profile 仓库）· 每日自动刷新</sub>",
+        "<sub>数据来自 GitHub API（非 fork / 非归档 / 非 profile 仓库）· 每日 11:17（北京时间）自动刷新</sub>",
     ]
     return "\n".join(lines)
 
@@ -184,15 +239,27 @@ def main() -> None:
     user = api_get(f"/users/{username}")
     repos = load_repos(username)
     projects = select_projects(repos, cfg)
+    stats = compute_stats(user, repos)
 
     updated = replace_block(text, PROJECT_START, PROJECT_END, project_block(projects, cfg))
-    updated = replace_block(updated, STATS_START, STATS_END, stats_block(user, repos))
+    updated = replace_block(updated, STATS_START, STATS_END, stats_block(stats))
 
-    if updated == text:
-        print("README already up to date")
-        return
-    README.write_text(updated, encoding="utf-8")
-    print(f"README updated: {len(projects)} project(s), {len(repos)} public repo(s) scanned")
+    changes: list[str] = []
+    if updated != text:
+        README.write_text(updated, encoding="utf-8")
+        changes.append("README.md")
+    for name, mobile in HERO_FILES.items():
+        if update_hero(ROOT / "assets" / name, hero_values(stats, mobile)):
+            changes.append(f"assets/{name}")
+
+    if changes:
+        print("updated: " + ", ".join(changes))
+    else:
+        print("profile already up to date")
+    print(
+        f"stats: {stats['repos']} repo(s), {stats['stars']} star(s), "
+        f"{stats['followers']} follower(s), main {stats['lang']}, updated {stats['updated']}"
+    )
 
 
 if __name__ == "__main__":
