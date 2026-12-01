@@ -19,7 +19,7 @@
 ## Signal / 数据
 
 <!-- STATS:START -->
-REPOS **1** · STARS **0** · FOLLOWERS **6** · MAIN **Dart** · SINCE **2015** · UPDATED **2026.11.29**
+REPOS **1** · STARS **0** · FOLLOWERS **7** · MAIN **Dart** · SINCE **2015** · UPDATED **2026.11.29**
 
 <sub>数据来自 GitHub API（非 fork / 非归档 / 非 profile 仓库）· 每日 11:17（北京时间）自动刷新</sub>
 <!-- STATS:END -->
