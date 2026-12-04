@@ -6,7 +6,7 @@
     <circle cx="3" cy="17" r="3" fill="#0E7490">
       <animate attributeName="opacity" values="1;.25;1" dur="3.6s" repeatCount="indefinite"/>
     </circle>
-    <text x="16" y="21" font-size="10" letter-spacing="3.2" fill="#0E7490">INDEPENDENT DEVELOPER</text>
+    <text x="16" y="21" font-size="10" letter-spacing="3.2" fill="#0E7490">SOFTWARE ENGINEER</text>
     <text x="1012" y="21" text-anchor="end" font-size="10" letter-spacing="2.6" fill="#8B98A5">GITHUB.COM/OLIVERBUDDY</text>
   </g>
 
@@ -21,9 +21,9 @@
   <text x="0" y="100" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
         font-size="46" font-weight="600" letter-spacing="-1.2" fill="#0A0F14">OLIVERBUDDY</text>
   <text x="0" y="140" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif"
-        font-size="26" font-weight="500" fill="#1B2530">用 Flutter 写安静的移动工具。</text>
+        font-size="26" font-weight="500" fill="#1B2530">十多年开发，从界面到服务端。</text>
   <text x="0" y="162" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"
-        font-size="11" letter-spacing="2.2" fill="#6B7885">QUIET MOBILE TOOLS. NO NOISE.</text>
+        font-size="11" letter-spacing="2.2" fill="#6B7885">TEN-PLUS YEARS, FRONT TO BACK.</text>
   <text x="0" y="192" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"
         font-size="10" letter-spacing="2.4" fill="#8B98A5">SINCE <tspan id="v-since" fill="#46535F">2015</tspan> · FOLLOWERS <tspan id="v-followers" fill="#46535F">7</tspan></text>
 
@@ -32,7 +32,7 @@
     <line x1="640" y1="84.5" x2="1012" y2="84.5" stroke="#E4E9EE"/>
     <g font-size="9.5" letter-spacing="2.6" fill="#8B98A5">
       <text x="640" y="106">BUILDING</text>
-      <text x="640" y="132">STACK</text>
+      <text x="640" y="132">MAIN LANG</text>
       <text x="640" y="158">REPOS</text>
       <text x="640" y="184">UPDATED</text>
     </g>

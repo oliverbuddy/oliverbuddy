@@ -4,29 +4,35 @@
     <source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="assets/type-mobile-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/type-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/type-light.svg">
-    <img src="assets/type-light.svg" alt="OLIVERBUDDY — 独立开发者，用 Flutter 写安静的移动工具。" width="100%">
+    <img src="assets/type-light.svg" alt="OLIVERBUDDY — 十多年开发，从界面到服务端。" width="100%">
   </picture>
 </p>
 
 ## 关于
 
-写移动端工具，用 Flutter 和 Dart。2015 年注册 GitHub，一直在做小而完整的东西。
+写了十多年代码。前端、后端、移动端都做过，也做过那些没人看见、但一直在跑的东西。
 
-不太喜欢吵闹的产品：没有红点，没有推送，没有“再不来就亏了”。工具该在你需要的时候出现，不需要的时候消失。
+不挑语言，挑问题。接到一件事，先想它该长什么样，再想用什么写。
 
-只是心里想的，比工具大得多。
+只是心里想的，比代码大得多。
 
-> 北国风光，千里冰封，万里雪飘。
-> 望长城内外，惟余莽莽；大河上下，顿失滔滔。
-> 山舞银蛇，原驰蜡象，欲与天公试比高。
-> 须晴日，看红装素裹，分外妖娆。
->
-> 江山如此多娇，引无数英雄竞折腰。
-> 惜秦皇汉武，略输文采；唐宗宋祖，稍逊风骚。
-> 一代天骄，成吉思汗，只识弯弓射大雕。
-> 俱往矣，数风流人物，还看今朝。
->
-> <sub>毛泽东《沁园春·雪》· 1936</sub>
+---
+
+<p align="center">
+北国风光，千里冰封，万里雪飘。<br>
+望长城内外，惟余莽莽；大河上下，顿失滔滔。<br>
+山舞银蛇，原驰蜡象，欲与天公试比高。<br>
+须晴日，看红装素裹，分外妖娆。
+</p>
+
+<p align="center">
+江山如此多娇，引无数英雄竞折腰。<br>
+惜秦皇汉武，略输文采；唐宗宋祖，稍逊风骚。<br>
+一代天骄，成吉思汗，只识弯弓射大雕。<br>
+俱往矣，数风流人物，还看今朝。
+</p>
+
+<p align="center"><sub>毛泽东《沁园春·雪》· 1936</sub></p>
 
 ## 作品
 
