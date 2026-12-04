@@ -22,9 +22,9 @@
 ## 数据
 
 <!-- STATS:START -->
-REPOS **1** · STARS **0** · FOLLOWERS **7** · UPDATED **2026.11.29**
+REPOS **1** · STARS **0** · FOLLOWERS **7**
 
-<sub>数据来自 GitHub API（非 fork / 非归档）· 每日 11:17 自动刷新</sub>
+<sub>GitHub API · 最近更新 2026.11.29 · 每日 11:17 刷新</sub>
 <!-- STATS:END -->
 
 <p align="center">
@@ -39,4 +39,6 @@ REPOS **1** · STARS **0** · FOLLOWERS **7** · UPDATED **2026.11.29**
 
 ## 联络
 
-`MAIL` [qiwei0727@163.com](mailto:qiwei0727@163.com) · `GITHUB` [@oliverbuddy](https://github.com/oliverbuddy) · `REPOS` [全部公开仓库](https://github.com/oliverbuddy?tab=repositories)
+邮箱 [qiwei0727@163.com](mailto:qiwei0727@163.com)
+
+GitHub [@oliverbuddy](https://github.com/oliverbuddy) · [全部仓库 →](https://github.com/oliverbuddy?tab=repositories)

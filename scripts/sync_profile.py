@@ -207,12 +207,15 @@ def update_hero(path: Path, values: dict[str, str]) -> bool:
 
 
 def stats_block(stats: dict) -> str:
-    """数据区只补齐首屏没有的字段，保持一行，不做第二张表。"""
+    """数据区只补齐首屏没有的字段，保持一行；更新时间放进脚注，避免手机端折行。"""
     line = (
         f"REPOS **{stats['repos']}** · STARS **{stats['stars']}** · "
-        f"FOLLOWERS **{stats['followers']}** · UPDATED **{stats['updated']}**"
+        f"FOLLOWERS **{stats['followers']}**"
     )
-    note = "<sub>数据来自 GitHub API（非 fork / 非归档）· 每日 11:17 自动刷新</sub>"
+    note = (
+        "<sub>GitHub API · "
+        f"最近更新 {stats['updated']} · 每日 11:17 刷新</sub>"
+    )
     return line + "\n\n" + note
 
 
