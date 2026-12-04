@@ -173,10 +173,9 @@ def compute_stats(user: dict, repos: list[dict]) -> dict:
 
 
 def hero_values(stats: dict, projects: list[dict]) -> dict[str, str]:
-    """主视觉只放三个有信息量的字段：在做什么、主语言、起始年份。
+    """主视觉右侧数据栏：在做什么、主语言、公开仓库数、最近更新。
 
-    仓库数、Star、关注者留在数据区，避免把最弱的数字放在最显眼处。
-    项目名与语言名超长时截断，保证手机端三列不会互相挤压。
+    项目名超长时截断，保证手机端两列不会互相挤压。
     """
     project = clean(projects[0].get("name")) if projects else "—"
     if len(project) > 16:
@@ -185,21 +184,33 @@ def hero_values(stats: dict, projects: list[dict]) -> dict[str, str]:
     if len(lang) > 12:
         lang = lang[:12].rstrip() + "…"
     return {
-        "v-project": project,
-        "v-lang": lang,
+        "v-building": project,
+        "v-stack": lang,
+        "v-repos": f"{stats['repos']:02d}",
+        "v-updated": stats["updated"],
         "v-since": stats["since"],
+        "v-followers": str(stats["followers"]),
     }
 
 
 def update_hero(path: Path, values: dict[str, str]) -> bool:
-    """替换 SVG 中带 id 的文本内容，保留原有字号、位置与动画。"""
+    """替换 SVG 中带 id 的 text / tspan 内容，保留原有字号、位置与动画。"""
     text = path.read_text(encoding="utf-8")
     updated = text
     for element_id, value in values.items():
-        pattern = re.compile(r'(<text id="%s"[^>]*>)(.*?)(</text>)' % re.escape(element_id), re.S)
+        pattern = re.compile(
+            r'<(?P<tag>text|tspan) id="%s"(?P<attrs>[^>]*)>(?P<body>.*?)</(?P=tag)>'
+            % re.escape(element_id),
+            re.S,
+        )
         if not pattern.search(updated):
-            raise SystemExit(f"{path.name}: missing <text id=\"{element_id}\">")
-        updated = pattern.sub(lambda m: m.group(1) + escape(value) + m.group(3), updated, count=1)
+            raise SystemExit(f'{path.name}: missing <text|tspan id="{element_id}">')
+        updated = pattern.sub(
+            lambda m: f'<{m.group("tag")} id="{element_id}"{m.group("attrs")}>'
+            f"{escape(value)}</{m.group('tag')}>",
+            updated,
+            count=1,
+        )
     if updated == text:
         return False
     path.write_text(updated, encoding="utf-8")
@@ -207,16 +218,8 @@ def update_hero(path: Path, values: dict[str, str]) -> bool:
 
 
 def stats_block(stats: dict) -> str:
-    """数据区只补齐首屏没有的字段，保持一行；更新时间放进脚注，避免手机端折行。"""
-    line = (
-        f"REPOS **{stats['repos']}** · STARS **{stats['stars']}** · "
-        f"FOLLOWERS **{stats['followers']}**"
-    )
-    note = (
-        "<sub>GitHub API · "
-        f"最近更新 {stats['updated']} · 每日 11:17 刷新</sub>"
-    )
-    return line + "\n\n" + note
+    """数据脚注只说明来源与刷新节奏，数字全部在主视觉数据栏里。"""
+    return "<sub>数据每日 11:17 从 GitHub API 同步</sub>"
 
 
 def replace_block(text: str, start: str, end: str, body: str) -> str:

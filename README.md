@@ -19,13 +19,7 @@
 <sub>GitHub API 自动同步 · 每日刷新 · <a href="https://github.com/oliverbuddy/oliverbuddy/blob/main/scripts/profile_config.json">筛选规则</a> · <a href="https://github.com/oliverbuddy?tab=repositories">全部仓库 →</a></sub>
 <!-- PROJECTS:END -->
 
-## 数据
-
-<!-- STATS:START -->
-REPOS **1** · STARS **0** · FOLLOWERS **7**
-
-<sub>GitHub API · 最近更新 2026.11.29 · 每日 11:17 刷新</sub>
-<!-- STATS:END -->
+## 贡献
 
 <p align="center">
   <picture>
@@ -42,3 +36,7 @@ REPOS **1** · STARS **0** · FOLLOWERS **7**
 邮箱 [qiwei0727@163.com](mailto:qiwei0727@163.com)
 
 GitHub [@oliverbuddy](https://github.com/oliverbuddy) · [全部仓库 →](https://github.com/oliverbuddy?tab=repositories)
+
+<!-- STATS:START -->
+<sub>数据每日 11:17 从 GitHub API 同步</sub>
+<!-- STATS:END -->
