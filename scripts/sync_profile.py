@@ -111,9 +111,9 @@ def month(value) -> str:
 
 
 def project_block(projects: list[dict], cfg: dict) -> str:
-    """项目以单行列表输出：编号、可点击仓库名、描述、语言、更新时间、Star。"""
+    """每个项目三行：编号与仓库名做标题，描述做正文，语言与时间做元信息。"""
     if projects:
-        lines = []
+        blocks = []
         for index, repo in enumerate(projects, start=1):
             name = clean(repo.get("name")) or "repository"
             url = str(repo.get("html_url") or "")
@@ -128,23 +128,20 @@ def project_block(projects: list[dict], cfg: dict) -> str:
             meta = []
             if tags:
                 meta.append(" ".join(tags[:3]))
-            meta.append(month(repo.get("pushed_at")))
+            meta.append(f"更新于 {month(repo.get('pushed_at'))}")
             stars = int(repo.get("stargazers_count") or 0)
             if stars:
                 meta.append(f"★ {stars}")
-            lines.append(f"- `{index:02d}` **[{name}]({url})** — {desc} · " + " · ".join(meta))
-        body = "\n".join(lines)
+            blocks.append(
+                f"### {index:02d} · [{name}]({url})\n{desc}\n\n" + " · ".join(meta)
+            )
+        body = "\n\n".join(blocks)
     else:
         body = "_暂无符合筛选规则的公开仓库。_"
 
-    rules = cfg.get("filters") or {}
-    bits = ["非 fork" if rules.get("exclude_forks", True) else "含 fork"]
-    bits.append("非归档" if rules.get("exclude_archived", True) else "含归档")
-    if rules.get("exclude_without_description", True):
-        bits.append("有描述")
     username = cfg.get("username") or "oliverbuddy"
     note = (
-        "<sub>Auto-sync · " + " / ".join(bits) + " · 每日刷新 · "
+        f"<sub>GitHub API 自动同步 · 每日刷新 · "
         f'<a href="https://github.com/{username}/{username}/blob/main/scripts/profile_config.json">筛选规则</a>'
         f' · <a href="https://github.com/{username}?tab=repositories">全部仓库 →</a></sub>'
     )
@@ -175,21 +172,22 @@ def compute_stats(user: dict, repos: list[dict]) -> dict:
     }
 
 
-def hero_values(stats: dict) -> dict[str, str]:
-    """生成主视觉栅格的读数；数字与 README 的 STATS 区块同源。
+def hero_values(stats: dict, projects: list[dict]) -> dict[str, str]:
+    """主视觉只放三个有信息量的字段：在做什么、主语言、起始年份。
 
-    语言名过长时截断，避免超出桌面端的表格列宽。
+    仓库数、Star、关注者留在数据区，避免把最弱的数字放在最显眼处。
+    项目名与语言名超长时截断，保证手机端三列不会互相挤压。
     """
-    lang = stats["lang"]
-    if len(lang) > 11:
-        lang = lang[:11].rstrip() + "…"
+    project = clean(projects[0].get("name")) if projects else "—"
+    if len(project) > 16:
+        project = project[:15].rstrip() + "…"
+    lang = stats["lang"].upper()
+    if len(lang) > 12:
+        lang = lang[:12].rstrip() + "…"
     return {
-        "v-repos": str(stats["repos"]),
-        "v-stars": str(stats["stars"]),
-        "v-followers": str(stats["followers"]),
+        "v-project": project,
         "v-lang": lang,
         "v-since": stats["since"],
-        "v-updated": stats["updated"],
     }
 
 
@@ -209,16 +207,12 @@ def update_hero(path: Path, values: dict[str, str]) -> bool:
 
 
 def stats_block(stats: dict) -> str:
-    """数据区用单行读数：与主视觉栅格同源，但不重复成第二张表。"""
+    """数据区只补齐首屏没有的字段，保持一行，不做第二张表。"""
     line = (
         f"REPOS **{stats['repos']}** · STARS **{stats['stars']}** · "
-        f"FOLLOWERS **{stats['followers']}** · MAIN **{stats['lang']}** · "
-        f"SINCE **{stats['since']}** · UPDATED **{stats['updated']}**"
+        f"FOLLOWERS **{stats['followers']}** · UPDATED **{stats['updated']}**"
     )
-    note = (
-        "<sub>数据来自 GitHub API（非 fork / 非归档 / 非 profile 仓库）· "
-        "每日 11:17（北京时间）自动刷新</sub>"
-    )
+    note = "<sub>数据来自 GitHub API（非 fork / 非归档）· 每日 11:17 自动刷新</sub>"
     return line + "\n\n" + note
 
 
@@ -250,7 +244,7 @@ def main() -> None:
     if updated != text:
         README.write_text(updated, encoding="utf-8")
         changes.append("README.md")
-    values = hero_values(stats)
+    values = hero_values(stats, projects)
     for name in HERO_FILES:
         if update_hero(ROOT / "assets" / name, values):
             changes.append(f"assets/{name}")
