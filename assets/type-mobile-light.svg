@@ -19,9 +19,9 @@
   <text x="0" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
         font-size="34" font-weight="600" letter-spacing="-.9" fill="#0A0F14">OLIVERBUDDY</text>
   <text x="0" y="110" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif"
-        font-size="20" font-weight="500" fill="#1B2530">十多年开发，从界面到服务端。</text>
+        font-size="20" font-weight="500" fill="#1B2530">十余年，自界面至服务端。</text>
   <text x="0" y="128" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"
-        font-size="9.5" letter-spacing="1.8" fill="#6B7885">TEN-PLUS YEARS, FRONT TO BACK.</text>
+        font-size="9.5" letter-spacing="1.8" fill="#6B7885">TEN YEARS, END TO END.</text>
 
   <!-- 数据栏：数值由 scripts/sync_profile.py 回填 -->
   <g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace">

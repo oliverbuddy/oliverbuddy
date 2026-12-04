@@ -4,19 +4,21 @@
     <source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="assets/type-mobile-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/type-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/type-light.svg">
-    <img src="assets/type-light.svg" alt="OLIVERBUDDY — 十多年开发，从界面到服务端。" width="100%">
+    <img src="assets/type-light.svg" alt="OLIVERBUDDY — 十余年，自界面至服务端。" width="100%">
   </picture>
 </p>
 
 ## 关于
 
-写了十多年代码。前端、后端、移动端都做过，也做过那些没人看见、但一直在跑的东西。
-
-不挑语言，挑问题。接到一件事，先想它该长什么样，再想用什么写。
-
-只是心里想的，比代码大得多。
+<p>
+以代码为业，十余年矣。前及界面，后及服务，兼及那些无人得见、而昼夜不息的部分。<br>
+不择器，择事。事到眼前，先谋其形，再定其器。<br>
+所念者，固不止于代码。
+</p>
 
 ---
+
+<p align="center"><sub>题记</sub></p>
 
 <p align="center">
 北国风光，千里冰封，万里雪飘。<br>
