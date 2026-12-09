@@ -42,7 +42,7 @@
 ### 01 · [private_notes](https://github.com/oliverbuddy/private_notes)
 小记 · 手机端 Markdown 笔记（Flutter）
 
-`Dart` · 更新于 2026.11
+`Dart` · 更新于 2026.12
 
 <sub>GitHub API 自动同步 · 每日刷新 · <a href="https://github.com/oliverbuddy/oliverbuddy/blob/main/scripts/profile_config.json">筛选规则</a> · <a href="https://github.com/oliverbuddy?tab=repositories">全部仓库 →</a></sub>
 <!-- PROJECTS:END -->
