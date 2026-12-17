@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""从 GitHub API 同步公开仓库信息，重写 README 的项目与数据区块。
+"""从 GitHub API 同步公开仓库信息，回填 README 与视觉资产里的动态部分。
 
-只读取公开数据，只改写 README 中被标记注释包裹的区块，便于工作流重复运行。
-项目信息以 Markdown 文本输出，便于搜索引擎与读屏软件识别。
+只读取公开数据：
+- README 里只改写 `<!-- PROJECTS -->`、`<!-- STATS -->` 标记包裹的区块；
+- SVG 里只替换带 id 的文本节点，不改几何与样式。
+视觉资产本身由 scripts/build_visuals.py 生成。
 """
 from __future__ import annotations
 
@@ -13,19 +15,27 @@ import sys
 import urllib.error
 import urllib.request
 from collections import Counter
+from datetime import datetime
 from pathlib import Path
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 README = ROOT / "README.md"
 CONFIG = ROOT / "scripts" / "profile_config.json"
+PILLS = ROOT / "assets" / "pills"
 
-# 首屏主视觉的数据由脚本回填；桌面与手机共用同一组数值
-HERO_FILES = (
-    "hero-dark.svg",
-    "hero-light.svg",
-    "hero-mobile-dark.svg",
-    "hero-mobile-light.svg",
+# 封面与数据卡里由脚本回填的文本节点所在文件
+COVER_FILES = (
+    "cover-desktop-light.svg",
+    "cover-desktop-dark.svg",
+    "cover-mobile-light.svg",
+    "cover-mobile-dark.svg",
+)
+STATS_FILES = (
+    "stats-desktop-light.svg",
+    "stats-desktop-dark.svg",
+    "stats-mobile-light.svg",
+    "stats-mobile-dark.svg",
 )
 
 PROJECT_START = "<!-- PROJECTS:START -->"
@@ -34,6 +44,7 @@ STATS_START = "<!-- STATS:START -->"
 STATS_END = "<!-- STATS:END -->"
 
 API = "https://api.github.com"
+WEEKDAYS = "一二三四五六日"
 
 
 def api_get(path: str) -> dict | list:
@@ -110,50 +121,98 @@ def month(value) -> str:
     return raw[:7].replace("-", ".") if len(raw) >= 7 else "—"
 
 
+def today_label() -> str:
+    try:
+        from zoneinfo import ZoneInfo
+
+        now = datetime.now(ZoneInfo("Asia/Shanghai"))
+    except Exception:
+        now = datetime.now()
+    return f"{now:%Y.%m.%d} 周{WEEKDAYS[now.weekday()]}"
+
+
+def pill(label: str) -> str:
+    """有对应贴纸就用贴纸，没有就退回行内代码，保证降级也可读。"""
+    slug = re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")
+    if "c++" in label.lower():
+        slug = "cpp"
+    if (PILLS / f"{slug}.svg").exists():
+        return f'<img src="assets/pills/{slug}.svg" alt="{escape(label)}" height="24">'
+    return f"`{label}`"
+
+
 def project_block(projects: list[dict], cfg: dict) -> str:
-    """每个项目：编号与仓库名做标题，描述与编者按做正文，语言与时间做元信息。"""
-    notes = {str(k).lower(): clean(v) for k, v in (cfg.get("project_notes") or {}).items()}
+    """项目条目：仓库名做标题；说明、亮点、贴纸与链接来自 API + config 编者按。"""
+    notes = {str(k).lower(): v for k, v in (cfg.get("project_notes") or {}).items()}
     if projects:
         blocks = []
         for index, repo in enumerate(projects, start=1):
             name = clean(repo.get("name")) or "repository"
             url = str(repo.get("html_url") or "")
-            desc = clean(repo.get("description")) or "无描述"
-            note = notes.get(name.lower(), "")
+            raw_note = notes.get(name.lower())
+            if isinstance(raw_note, str):
+                note: dict = {"summary": raw_note}
+            elif isinstance(raw_note, dict):
+                note = raw_note
+            else:
+                note = {}
+
+            alias = clean(note.get("alias"))
+            desc = clean(note.get("summary")) or clean(repo.get("description")) or "暂无描述"
+            head = f"### {index:02d} · [{name}]({url})" + (f" · {alias}" if alias else "")
+            parts = [head, desc]
+
+            bullets = []
+            for item in note.get("highlights") or []:
+                if isinstance(item, (list, tuple)) and len(item) >= 2:
+                    bullets.append(f"- **{clean(item[0])}**：{clean(item[1])}")
+                elif clean(item):
+                    bullets.append(f"- {clean(item)}")
+            if bullets:
+                parts.append("\n".join(bullets))
+
+            extra = clean(note.get("extra"))
+            if extra:
+                parts.append(f"<sub>{extra}</sub>")
+
             tags: list[str] = []
             seen: set[str] = set()
-            for tag in [repo.get("language"), *(repo.get("topics") or [])]:
+            for tag in [*(note.get("stack") or []), repo.get("language"), *(repo.get("topics") or [])]:
                 label = clean(tag)
                 if label and label.lower() not in seen:
                     seen.add(label.lower())
-                    tags.append(f"`{label}`")
+                    tags.append(label)
+
             meta = []
             if tags:
-                meta.append(" ".join(tags[:3]))
+                meta.append(" ".join(pill(t) for t in tags))
             meta.append(f"更新于 {month(repo.get('pushed_at'))}")
             stars = int(repo.get("stargazers_count") or 0)
             if stars:
                 meta.append(f"★ {stars}")
-            lines = [f"### {index:02d} · [{name}]({url})", desc]
-            if note:
-                lines.append(note)
-            lines.append(" · ".join(meta))
-            blocks.append("\n\n".join(lines))
+            parts.append(" · ".join(meta))
+            links = []
+            for link in note.get("links") or []:
+                if isinstance(link, (list, tuple)) and len(link) >= 2:
+                    links.append(f"[{clean(link[0])}]({link[1]})")
+            if links:
+                parts.append(" · ".join(links))
+            blocks.append("\n\n".join(parts))
         body = "\n\n".join(blocks)
     else:
         body = "_暂无符合筛选规则的公开仓库。_"
 
     username = cfg.get("username") or "oliverbuddy"
-    note = (
+    note_line = (
         f"<sub>公开仓库每日由 GitHub API 同步 · "
         f'<a href="https://github.com/{username}/{username}/blob/main/scripts/profile_config.json">筛选规则</a>'
         f' · <a href="https://github.com/{username}?tab=repositories">全部仓库 →</a></sub>'
     )
-    return body + "\n\n" + note
+    return body + "\n\n" + note_line
 
 
 def compute_stats(user: dict, repos: list[dict]) -> dict:
-    """按同一口径计算首屏与数据区共用的数字，避免两处不一致。"""
+    """按同一口径计算封面与数据卡共用的数字，避免两处不一致。"""
     login = str(user.get("login") or "")
     public = [
         r for r in repos
@@ -176,11 +235,8 @@ def compute_stats(user: dict, repos: list[dict]) -> dict:
     }
 
 
-def hero_values(stats: dict, projects: list[dict]) -> dict[str, str]:
-    """首屏右栏：正在做的项目、主要语言、起始年份。
-
-    项目名超长时截断，保证手机端三栏不会互相挤压。
-    """
+def cover_ids(stats: dict, projects: list[dict]) -> dict[str, str]:
+    """封面里要回填的文本：正在做的项目、主力语言、起始年份、最近更新、今天的日期。"""
     project = clean(projects[0].get("name")) if projects else "—"
     if len(project) > 18:
         project = project[:17].rstrip() + "…"
@@ -191,11 +247,22 @@ def hero_values(stats: dict, projects: list[dict]) -> dict[str, str]:
         "v-building": project,
         "v-stack": lang,
         "v-since": stats["since"],
+        "v-updated": stats["updated"],
+        "v-today": today_label(),
     }
 
 
-def update_hero(path: Path, values: dict[str, str]) -> bool:
-    """替换 SVG 中带 id 的 text / tspan 内容，保留原有字号、位置与动画。"""
+def stats_ids(stats: dict) -> dict[str, str]:
+    return {
+        "s-repos": f"{stats['repos']:02d}",
+        "s-stars": f"{stats['stars']:02d}",
+        "s-followers": f"{stats['followers']:02d}",
+        "s-updated": stats["updated"],
+    }
+
+
+def update_svg(path: Path, values: dict[str, str]) -> bool:
+    """替换 SVG 中带 id 的 text / tspan 内容，保留原有字号、位置与样式。"""
     text = path.read_text(encoding="utf-8")
     updated = text
     for element_id, value in values.items():
@@ -219,18 +286,12 @@ def update_hero(path: Path, values: dict[str, str]) -> bool:
 
 
 def stats_block(stats: dict) -> str:
-    """数据账本：数字与首屏右栏分工，不重复计数。"""
-    ledger = "\n".join(
-        [
-            "```",
-            f"REPOS      {stats['repos']:02d}",
-            f"STARS      {stats['stars']:02d}",
-            f"FOLLOWERS  {stats['followers']:02d}",
-            f"UPDATED    {stats['updated']}",
-            "```",
-        ]
+    """数据卡的文字版脚注：图挂了或读屏时，数字仍然在正文里。"""
+    return (
+        f"<sub>{stats['repos']:02d} 个公开仓库 · {stats['followers']:02d} 位关注者 · "
+        f"{stats['stars']:02d} Star · 更新于 {stats['updated']}。"
+        f"每日 11:17 自动同步，不含本主页。</sub>"
     )
-    return ledger + "\n\n<sub>数字每日 11:17 由 GitHub API 自动同步，不含本主页仓库。</sub>"
 
 
 def replace_block(text: str, start: str, end: str, body: str) -> str:
@@ -261,9 +322,15 @@ def main() -> None:
     if updated != text:
         README.write_text(updated, encoding="utf-8")
         changes.append("README.md")
-    values = hero_values(stats, projects)
-    for name in HERO_FILES:
-        if update_hero(ROOT / "assets" / name, values):
+
+    cover = cover_ids(stats, projects)
+    for name in COVER_FILES:
+        if update_svg(ROOT / "assets" / name, cover):
+            changes.append(f"assets/{name}")
+
+    numbers = stats_ids(stats)
+    for name in STATS_FILES:
+        if update_svg(ROOT / "assets" / name, numbers):
             changes.append(f"assets/{name}")
 
     if changes:

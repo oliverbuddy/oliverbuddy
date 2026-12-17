@@ -21,8 +21,8 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-contribution-grid-snake.svg?color_snake=#0E7490&color_dots=#EDF1F4,#D6E8ED,#AED5DF,#80B9C8,#0E7490
-            dist/github-contribution-grid-snake-dark.svg?color_snake=#22D3EE&color_dots=#101A24,#123B45,#155E6E,#188A9E,#22D3EE
+            dist/github-contribution-grid-snake.svg?color_snake=#0A6CFF&color_dots=#ECE7DC,#D6E1F7,#A9C5F6,#5F97F5,#0A6CFF
+            dist/github-contribution-grid-snake-dark.svg?color_snake=#7DB2FF&color_dots=#1A1917,#1E2C45,#284678,#3F6DBF,#7DB2FF
           
           
       # push the content of <build_dir> to a branch
