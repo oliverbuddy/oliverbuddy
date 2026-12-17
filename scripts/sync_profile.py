@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""从 GitHub API 同步公开仓库信息，回填 README 与视觉资产里的动态部分。
+"""从 GitHub API 同步公开信息，回填封面、数据卡与作品卡。
 
 只读取公开数据：
-- README 里只改写 `<!-- PROJECTS -->`、`<!-- STATS -->` 标记包裹的区块；
-- SVG 里只替换带 id 的文本节点，不改几何与样式。
-视觉资产本身由 scripts/build_visuals.py 生成。
+- 封面、数据卡里只替换带 id 的文本节点；
+- 作品卡由 scripts/build_visuals.py 的版式函数按实时数据整卡重绘。
+静态卡片（关于、技术栈、联系）由 build_visuals.py 生成，不在此改动。
 """
 from __future__ import annotations
 
@@ -14,17 +14,15 @@ import re
 import sys
 import urllib.error
 import urllib.request
-from collections import Counter
-from datetime import datetime
 from pathlib import Path
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
-README = ROOT / "README.md"
-CONFIG = ROOT / "scripts" / "profile_config.json"
-PILLS = ROOT / "assets" / "pills"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_visuals as bv  # noqa: E402
 
-# 封面与数据卡里由脚本回填的文本节点所在文件
+CONFIG = ROOT / "scripts" / "profile_config.json"
+
 COVER_FILES = (
     "cover-desktop-light.svg",
     "cover-desktop-dark.svg",
@@ -37,11 +35,6 @@ STATS_FILES = (
     "stats-mobile-light.svg",
     "stats-mobile-dark.svg",
 )
-
-PROJECT_START = "<!-- PROJECTS:START -->"
-PROJECT_END = "<!-- PROJECTS:END -->"
-STATS_START = "<!-- STATS:START -->"
-STATS_END = "<!-- STATS:END -->"
 
 API = "https://api.github.com"
 WEEKDAYS = "一二三四五六日"
@@ -79,6 +72,10 @@ def load_repos(username: str) -> list[dict]:
     return repos
 
 
+def clean(text) -> str:
+    return " ".join(str(text or "").split())
+
+
 def select_projects(repos: list[dict], cfg: dict) -> list[dict]:
     rules = cfg.get("filters") or {}
     blocked = {str(name).lower() for name in cfg.get("exclude_repos") or []}
@@ -105,15 +102,10 @@ def select_projects(repos: list[dict], cfg: dict) -> list[dict]:
 
     sort_key = cfg.get("sort", "pushed_at")
     if sort_key == "stars":
-        picked.sort(key=lambda r: (int(r.get("stargazers_count") or 0), str(r.get("pushed_at") or "")),
-                    reverse=True)
+        picked.sort(key=lambda r: (int(r.get("stargazers_count") or 0), str(r.get("pushed_at") or "")), reverse=True)
     else:
         picked.sort(key=lambda r: str(r.get("pushed_at") or ""), reverse=True)
     return picked[: int(cfg.get("max_projects", 3))]
-
-
-def clean(text) -> str:
-    return " ".join(str(text or "").split())
 
 
 def month(value) -> str:
@@ -124,91 +116,14 @@ def month(value) -> str:
 def today_label() -> str:
     try:
         from zoneinfo import ZoneInfo
+        from datetime import datetime
 
         now = datetime.now(ZoneInfo("Asia/Shanghai"))
     except Exception:
+        from datetime import datetime
+
         now = datetime.now()
     return f"{now:%Y.%m.%d} 周{WEEKDAYS[now.weekday()]}"
-
-
-def pill(label: str) -> str:
-    """有对应贴纸就用贴纸，没有就退回行内代码，保证降级也可读。"""
-    slug = re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")
-    if "c++" in label.lower():
-        slug = "cpp"
-    if (PILLS / f"{slug}.svg").exists():
-        return f'<img src="assets/pills/{slug}.svg" alt="{escape(label)}" height="24">'
-    return f"`{label}`"
-
-
-def project_block(projects: list[dict], cfg: dict) -> str:
-    """项目条目：仓库名做标题；说明、亮点、贴纸与链接来自 API + config 编者按。"""
-    notes = {str(k).lower(): v for k, v in (cfg.get("project_notes") or {}).items()}
-    if projects:
-        blocks = []
-        for index, repo in enumerate(projects, start=1):
-            name = clean(repo.get("name")) or "repository"
-            url = str(repo.get("html_url") or "")
-            raw_note = notes.get(name.lower())
-            if isinstance(raw_note, str):
-                note: dict = {"summary": raw_note}
-            elif isinstance(raw_note, dict):
-                note = raw_note
-            else:
-                note = {}
-
-            alias = clean(note.get("alias"))
-            desc = clean(note.get("summary")) or clean(repo.get("description")) or "暂无描述"
-            head = f"### {index:02d} · [{name}]({url})" + (f" · {alias}" if alias else "")
-            parts = [head, desc]
-
-            bullets = []
-            for item in note.get("highlights") or []:
-                if isinstance(item, (list, tuple)) and len(item) >= 2:
-                    bullets.append(f"- **{clean(item[0])}**：{clean(item[1])}")
-                elif clean(item):
-                    bullets.append(f"- {clean(item)}")
-            if bullets:
-                parts.append("\n".join(bullets))
-
-            extra = clean(note.get("extra"))
-            if extra:
-                parts.append(f"<sub>{extra}</sub>")
-
-            tags: list[str] = []
-            seen: set[str] = set()
-            for tag in [*(note.get("stack") or []), repo.get("language"), *(repo.get("topics") or [])]:
-                label = clean(tag)
-                if label and label.lower() not in seen:
-                    seen.add(label.lower())
-                    tags.append(label)
-
-            meta = []
-            if tags:
-                meta.append(" ".join(pill(t) for t in tags))
-            meta.append(f"更新于 {month(repo.get('pushed_at'))}")
-            stars = int(repo.get("stargazers_count") or 0)
-            if stars:
-                meta.append(f"★ {stars}")
-            parts.append(" · ".join(meta))
-            links = []
-            for link in note.get("links") or []:
-                if isinstance(link, (list, tuple)) and len(link) >= 2:
-                    links.append(f"[{clean(link[0])}]({link[1]})")
-            if links:
-                parts.append(" · ".join(links))
-            blocks.append("\n\n".join(parts))
-        body = "\n\n".join(blocks)
-    else:
-        body = "_暂无符合筛选规则的公开仓库。_"
-
-    username = cfg.get("username") or "oliverbuddy"
-    note_line = (
-        f"<sub>公开仓库每日由 GitHub API 同步 · "
-        f'<a href="https://github.com/{username}/{username}/blob/main/scripts/profile_config.json">筛选规则</a>'
-        f' · <a href="https://github.com/{username}?tab=repositories">全部仓库 →</a></sub>'
-    )
-    return body + "\n\n" + note_line
 
 
 def compute_stats(user: dict, repos: list[dict]) -> dict:
@@ -220,7 +135,10 @@ def compute_stats(user: dict, repos: list[dict]) -> dict:
         and str(r.get("name", "")).lower() != login.lower()
     ]
     stars = sum(int(r.get("stargazers_count") or 0) for r in public)
-    langs = Counter(r.get("language") for r in public if r.get("language"))
+    langs = {}
+    for r in public:
+        if r.get("language"):
+            langs[r["language"]] = langs.get(r["language"], 0) + 1
     top = sorted(langs.items(), key=lambda kv: (-kv[1], kv[0]))
     lang = top[0][0] if top else "—"
     pushed = [str(r.get("pushed_at")) for r in public if r.get("pushed_at")]
@@ -229,13 +147,12 @@ def compute_stats(user: dict, repos: list[dict]) -> dict:
         "repos": len(public),
         "stars": stars,
         "followers": int(user.get("followers") or 0),
-        "since": str(user.get("created_at") or "")[:4] or "—",
         "lang": lang,
         "updated": updated,
     }
 
 
-def cover_ids(stats: dict, projects: list[dict]) -> dict[str, str]:
+def cover_ids(stats: dict, projects: list[dict], cfg: dict) -> dict[str, str]:
     """封面里要回填的文本：正在做的项目、主力语言、起始年份、最近更新、今天的日期。"""
     project = clean(projects[0].get("name")) if projects else "—"
     if len(project) > 18:
@@ -243,10 +160,13 @@ def cover_ids(stats: dict, projects: list[dict]) -> dict[str, str]:
     lang = stats["lang"].upper()
     if len(lang) > 10:
         lang = lang[:10].rstrip() + "…"
+    since = str(cfg.get("career_start") or "")
+    if not since:
+        since = "—"
     return {
         "v-building": project,
         "v-stack": lang,
-        "v-since": stats["since"],
+        "v-since": since,
         "v-updated": stats["updated"],
         "v-today": today_label(),
     }
@@ -285,53 +205,81 @@ def update_svg(path: Path, values: dict[str, str]) -> bool:
     return True
 
 
-def stats_block(stats: dict) -> str:
-    """数据卡的文字版脚注：图挂了或读屏时，数字仍然在正文里。"""
-    return (
-        f"<sub>{stats['repos']:02d} 个公开仓库 · {stats['followers']:02d} 位关注者 · "
-        f"{stats['stars']:02d} Star · 更新于 {stats['updated']}。"
-        f"每日 11:17 自动同步，不含本主页。</sub>"
-    )
+def works_data(projects: list[dict], cfg: dict) -> dict:
+    """把 API 数据 + config 里的项目笔记拼成作品卡内容。"""
+    if not projects:
+        return bv.fallback_works_data(cfg)
+    notes = {str(k).lower(): v for k, v in (cfg.get("project_notes") or {}).items()}
+    repo = projects[0]
+    name = clean(repo.get("name")) or "repository"
+    raw = notes.get(name.lower())
+    if isinstance(raw, str):
+        note: dict = {"summary": raw}
+    elif isinstance(raw, dict):
+        note = raw
+    else:
+        note = {}
 
+    alias = clean(note.get("alias"))
+    highlights = []
+    for item in note.get("highlights") or []:
+        if isinstance(item, (list, tuple)) and len(item) >= 2:
+            highlights.append((clean(item[0]), clean(item[1])))
+        elif clean(item):
+            highlights.append(("", clean(item)))
 
-def replace_block(text: str, start: str, end: str, body: str) -> str:
-    if start not in text or end not in text:
-        raise SystemExit(f"README markers missing: {start} / {end}")
-    head, rest = text.split(start, 1)
-    _, tail = rest.split(end, 1)
-    return f"{head}{start}\n{body.strip()}\n{end}{tail}"
+    tags: list[str] = []
+    seen: set[str] = set()
+    for tag in [*(note.get("stack") or []), repo.get("language"), *(repo.get("topics") or [])]:
+        label = clean(tag)
+        if label and label.lower() not in seen:
+            seen.add(label.lower())
+            tags.append(label)
+
+    others = [clean(r.get("name")) for r in projects[1:] if clean(r.get("name"))]
+    for extra_name in cfg.get("other_works") or []:
+        label = clean(extra_name)
+        if label and label.lower() not in {o.lower() for o in others}:
+            others.append(label)
+
+    return {
+        "name": name,
+        "alias": alias,
+        "title": alias or name,
+        "desc": clean(note.get("summary")) or clean(repo.get("description")) or "暂无描述",
+        "highlights": highlights,
+        "extra": clean(note.get("extra")),
+        "stack": tags,
+        "updated": month(repo.get("pushed_at")),
+        "stars": int(repo.get("stargazers_count") or 0),
+        "others": others,
+    }
 
 
 def main() -> None:
     cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
     username = cfg.get("username") or "oliverbuddy"
-    text = README.read_text(encoding="utf-8")
-    for marker in (PROJECT_START, PROJECT_END, STATS_START, STATS_END):
-        if marker not in text:
-            raise SystemExit(f"README marker missing: {marker}")
 
     user = api_get(f"/users/{username}")
     repos = load_repos(username)
     projects = select_projects(repos, cfg)
     stats = compute_stats(user, repos)
 
-    updated = replace_block(text, PROJECT_START, PROJECT_END, project_block(projects, cfg))
-    updated = replace_block(updated, STATS_START, STATS_END, stats_block(stats))
-
     changes: list[str] = []
-    if updated != text:
-        README.write_text(updated, encoding="utf-8")
-        changes.append("README.md")
 
-    cover = cover_ids(stats, projects)
     for name in COVER_FILES:
-        if update_svg(ROOT / "assets" / name, cover):
+        if update_svg(ROOT / "assets" / name, cover_ids(stats, projects, cfg)):
             changes.append(f"assets/{name}")
 
-    numbers = stats_ids(stats)
     for name in STATS_FILES:
-        if update_svg(ROOT / "assets" / name, numbers):
+        if update_svg(ROOT / "assets" / name, stats_ids(stats)):
             changes.append(f"assets/{name}")
+
+    for rel, content in bv.works_documents(works_data(projects, cfg)).items():
+        path = ROOT / rel
+        if not path.exists() or path.read_text(encoding="utf-8") != content:
+            path.write_text(content, encoding="utf-8")
+            changes.append(rel)
 
     if changes:
         print("updated: " + ", ".join(changes))
