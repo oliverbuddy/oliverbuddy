@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1012" height="200" viewBox="0 0 1012 200" fill="none" role="img" aria-labelledby="hero-title">
+  <title id="hero-title">OLIVERBUDDY — 软件工程师。十余年，自界面至服务端。</title>
+
+  <!-- 顶栏：朱点 + 身份 + 地址 -->
+  <g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10">
+    <rect x="0" y="10" width="7" height="7" fill="#0E7490"/>
+    <text x="17" y="18.5" letter-spacing="3" fill="#5F6B78">SOFTWARE ENGINEER</text>
+    <text x="1012" y="18.5" text-anchor="end" letter-spacing="2.6" fill="#5F6B78">GITHUB.COM/OLIVERBUDDY</text>
+  </g>
+
+  <!-- 刻度线：通栏细线 + 起笔一截主色 -->
+  <g>
+    <line x1="0" y1="38.5" x2="1012" y2="38.5" stroke="#DCE2E8"/>
+    <line x1="0" y1="38.5" x2="44" y2="38.5" stroke="#0E7490" stroke-width="2"/>
+  </g>
+
+  <!-- 左栏：署名 + 定位 -->
+  <text x="0" y="102" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+        font-size="54" font-weight="700" letter-spacing="1.2" fill="#0B1016">OLIVERBUDDY<tspan fill="#0E7490">.</tspan></text>
+  <text x="0" y="144" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif"
+        font-size="27" font-weight="500" letter-spacing=".6" fill="#1C2733">十余年，自界面至服务端。</text>
+  <text x="0" y="166" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
+        font-size="10.5" letter-spacing="2.2" fill="#5F6B78">TEN YEARS, FROM INTERFACE TO SERVER</text>
+
+  <!-- 右栏：近况小记，数值由 scripts/sync_profile.py 回填 -->
+  <g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">
+    <line x1="660" y1="64.5" x2="1012" y2="64.5" stroke="#DCE2E8"/>
+    <g font-size="9.5" letter-spacing="2.6" fill="#5F6B78">
+      <text x="660" y="103">NOW</text>
+      <text x="660" y="133">MAIN LANG</text>
+      <text x="660" y="163">SINCE</text>
+    </g>
+    <g font-size="12.5" text-anchor="end" fill="#0B1016">
+      <text id="v-building" x="1012" y="103">private_notes</text>
+      <text id="v-stack" x="1012" y="133">DART</text>
+      <text id="v-since" x="1012" y="163">2015</text>
+    </g>
+  </g>
+</svg>

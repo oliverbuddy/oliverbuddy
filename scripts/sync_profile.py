@@ -20,12 +20,12 @@ ROOT = Path(__file__).resolve().parent.parent
 README = ROOT / "README.md"
 CONFIG = ROOT / "scripts" / "profile_config.json"
 
-# 主视觉的数据栅格由脚本回填；桌面与手机共用同一组数值
+# 首屏主视觉的数据由脚本回填；桌面与手机共用同一组数值
 HERO_FILES = (
-    "type-dark.svg",
-    "type-light.svg",
-    "type-mobile-dark.svg",
-    "type-mobile-light.svg",
+    "hero-dark.svg",
+    "hero-light.svg",
+    "hero-mobile-dark.svg",
+    "hero-mobile-light.svg",
 )
 
 PROJECT_START = "<!-- PROJECTS:START -->"
@@ -111,13 +111,15 @@ def month(value) -> str:
 
 
 def project_block(projects: list[dict], cfg: dict) -> str:
-    """每个项目三行：编号与仓库名做标题，描述做正文，语言与时间做元信息。"""
+    """每个项目：编号与仓库名做标题，描述与编者按做正文，语言与时间做元信息。"""
+    notes = {str(k).lower(): clean(v) for k, v in (cfg.get("project_notes") or {}).items()}
     if projects:
         blocks = []
         for index, repo in enumerate(projects, start=1):
             name = clean(repo.get("name")) or "repository"
             url = str(repo.get("html_url") or "")
             desc = clean(repo.get("description")) or "无描述"
+            note = notes.get(name.lower(), "")
             tags: list[str] = []
             seen: set[str] = set()
             for tag in [repo.get("language"), *(repo.get("topics") or [])]:
@@ -132,16 +134,18 @@ def project_block(projects: list[dict], cfg: dict) -> str:
             stars = int(repo.get("stargazers_count") or 0)
             if stars:
                 meta.append(f"★ {stars}")
-            blocks.append(
-                f"### {index:02d} · [{name}]({url})\n{desc}\n\n" + " · ".join(meta)
-            )
+            lines = [f"### {index:02d} · [{name}]({url})", desc]
+            if note:
+                lines.append(note)
+            lines.append(" · ".join(meta))
+            blocks.append("\n\n".join(lines))
         body = "\n\n".join(blocks)
     else:
         body = "_暂无符合筛选规则的公开仓库。_"
 
     username = cfg.get("username") or "oliverbuddy"
     note = (
-        f"<sub>GitHub API 自动同步 · 每日刷新 · "
+        f"<sub>公开仓库每日由 GitHub API 同步 · "
         f'<a href="https://github.com/{username}/{username}/blob/main/scripts/profile_config.json">筛选规则</a>'
         f' · <a href="https://github.com/{username}?tab=repositories">全部仓库 →</a></sub>'
     )
@@ -173,23 +177,20 @@ def compute_stats(user: dict, repos: list[dict]) -> dict:
 
 
 def hero_values(stats: dict, projects: list[dict]) -> dict[str, str]:
-    """主视觉右侧数据栏：在做什么、主语言、公开仓库数、最近更新。
+    """首屏右栏：正在做的项目、主要语言、起始年份。
 
-    项目名超长时截断，保证手机端两列不会互相挤压。
+    项目名超长时截断，保证手机端三栏不会互相挤压。
     """
     project = clean(projects[0].get("name")) if projects else "—"
-    if len(project) > 16:
-        project = project[:15].rstrip() + "…"
+    if len(project) > 18:
+        project = project[:17].rstrip() + "…"
     lang = stats["lang"].upper()
-    if len(lang) > 12:
-        lang = lang[:12].rstrip() + "…"
+    if len(lang) > 10:
+        lang = lang[:10].rstrip() + "…"
     return {
         "v-building": project,
         "v-stack": lang,
-        "v-repos": f"{stats['repos']:02d}",
-        "v-updated": stats["updated"],
         "v-since": stats["since"],
-        "v-followers": str(stats["followers"]),
     }
 
 
@@ -218,8 +219,18 @@ def update_hero(path: Path, values: dict[str, str]) -> bool:
 
 
 def stats_block(stats: dict) -> str:
-    """数据脚注只说明来源与刷新节奏，数字全部在主视觉数据栏里。"""
-    return "<sub>数据每日 11:17 从 GitHub API 同步</sub>"
+    """数据账本：数字与首屏右栏分工，不重复计数。"""
+    ledger = "\n".join(
+        [
+            "```",
+            f"REPOS      {stats['repos']:02d}",
+            f"STARS      {stats['stars']:02d}",
+            f"FOLLOWERS  {stats['followers']:02d}",
+            f"UPDATED    {stats['updated']}",
+            "```",
+        ]
+    )
+    return ledger + "\n\n<sub>数字每日 11:17 由 GitHub API 自动同步，不含本主页仓库。</sub>"
 
 
 def replace_block(text: str, start: str, end: str, body: str) -> str:

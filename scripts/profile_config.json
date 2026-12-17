@@ -10,5 +10,8 @@
     "exclude_empty_repos": true,
     "require_topics": false
   },
-  "exclude_repos": []
+  "exclude_repos": [],
+  "project_notes": {
+    "private_notes": "手机上的 Markdown 笔记：随手记、按自己的方式整理，像一本随身的小册子。"
+  }
 }
