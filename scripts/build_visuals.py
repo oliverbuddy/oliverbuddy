@@ -171,7 +171,7 @@ def sticky_note(t: str, tx: float, ty: float, w: float, h: float, angle: float, 
     else:
         title_fs, row_fs, box, row_x, text_x, rows, title_y = 13.0, 14.0, 17, 18, 44, (46, 75, 104), 33
     rows_svg = []
-    items = [("界面：写完了", True), ("服务端：也通了", True), ("明天继续写", False)]
+    items = [("Android 端", True), ("WebDAV 备份", False), ("iOS 端", False)]
     for (label, done), ry in zip(items, rows):
         r = 4.5 if not mobile else 3.8
         box_svg = (
@@ -189,7 +189,7 @@ def sticky_note(t: str, tx: float, ty: float, w: float, h: float, angle: float, 
         )
     return f'''<g transform="translate({tx} {ty}) rotate({angle})">
     <rect x="0" y="0" width="{w}" height="{h}" rx="5" fill="{p["sticky"]}" stroke="{p["sticky_stroke"]}" filter="url(#stickyShadow)"/>
-    <text x="{row_x + 2}" y="{title_y}" font-family="{SANS}" font-size="{title_fs}" font-weight="700" fill="{p["sticky_ink"]}">今天的待办</text>
+    <text x="{row_x + 2}" y="{title_y}" font-family="{SANS}" font-size="{title_fs}" font-weight="700" fill="{p["sticky_ink"]}">近期计划</text>
     {''.join(rows_svg)}
   </g>'''
 
@@ -257,9 +257,9 @@ def cover_desktop(t: str) -> str:
     <rect x="79" y="202" width="402" height="24" rx="5" fill="{p["accent"]}" fill-opacity="{p["hilite_op"]}"/>
     <text x="84" y="224" font-family="{SANS}" font-size="50" font-weight="700" letter-spacing="-.5" fill="{p["ink"]}">从界面到服务端。</text>
     <g font-family="{SANS}" font-size="15.5" fill="{p["body"]}">
-      <text x="84" y="279">你好，我是 Oliver —— 一名写了十年软件的工程师。</text>
-      <text x="84" y="304">现在独立做「小记」：Flutter / Dart 写手机应用，也写服务端、</text>
-      <text x="84" y="329">脚本和让它们自己跑起来的自动化工具。</text>
+      <text x="84" y="279">我是 Oliver，一名做了十年软件的工程师。</text>
+      <text x="84" y="304">目前独立开发「小记」：以 Flutter / Dart 开发移动端，</text>
+      <text x="84" y="329">同时负责服务端、脚本与自动化流程。</text>
     </g>
     {chip_row(t, 84, 349, [("十年", "amber"), ("Flutter", "blue"), ("本地优先", "green"), ("独立开发", "purple")])}
     <line x1="84" y1="395" x2="636" y2="395" stroke="{p["card_stroke"]}" stroke-width="1.2"/>
@@ -297,9 +297,9 @@ def cover_mobile(t: str) -> str:
     <rect x="37" y="172" width="284" height="18" rx="4" fill="{p["accent"]}" fill-opacity="{p["hilite_op"]}"/>
     <text x="40" y="188" font-family="{SANS}" font-size="33" font-weight="700" letter-spacing="-.4" fill="{p["ink"]}">从界面到服务端。</text>
     <g font-family="{SANS}" font-size="12.6" fill="{p["body"]}">
-      <text x="40" y="222">你好，我是 Oliver，一名写了十年软件的工程师。</text>
-      <text x="40" y="242">现在独立做「小记」：用 Flutter 和 Dart 写手机</text>
-      <text x="40" y="262">应用；也写服务端、脚本和自动化工具。</text>
+      <text x="40" y="222">我是 Oliver，一名做了十年软件的工程师。</text>
+      <text x="40" y="242">目前独立开发「小记」：Flutter / Dart 应用，</text>
+      <text x="40" y="262">并负责服务端、脚本与自动化流程。</text>
     </g>
     {chip_row(t, 40, 281, [("十年", "amber"), ("Flutter", "blue"), ("本地优先", "green")], h=25, fs=11.2, gap=8)}
     <line x1="40" y1="324" x2="350" y2="324" stroke="{p["card_stroke"]}" stroke-width="1.1"/>

@@ -14,14 +14,14 @@
   "project_notes": {
     "private_notes": {
       "alias": "小记",
-      "summary": "本地优先的 Android Markdown 笔记：无账号、无网络、无同步，所有内容都是你自己设备上的一群 `.md` 文件。",
+      "summary": "本地优先的 Android Markdown 笔记应用。不设账号、不请求网络、不做云端同步，所有内容以 `.md` 文件保存在设备本地。",
       "highlights": [
-        ["打开就写", "没有标题、分类和层级，点开即编辑，输入自动保存。"],
-        ["数据是文件", "一篇笔记就是一个 Markdown 文件，按年月归档；卸载、换机，都不被格式绑架。"],
-        ["安全是默认", "应用锁、单篇 AES-256-GCM 加密、截屏保护；Release 包不申请网络权限。"],
-        ["单端专注", "只做 Android 手机上的写作体验，把细节磨到底。"]
+        ["零层级编辑", "不设标题、分类与目录，打开即可输入，内容自动保存。"],
+        ["纯文件存储", "每篇笔记对应一个 Markdown 文件，按年月归档，可直接导出、迁移或用其他工具打开。"],
+        ["默认安全", "支持应用锁、单篇 AES-256-GCM 加密与截屏保护；正式版不申请网络权限。"],
+        ["聚焦单一平台", "目前只做 Android，优先把写作体验和细节做扎实。"]
       ],
-      "extra": "接下来：WebDAV 增量备份（飞牛 NAS）、iOS 端与签名，还有锁定笔记的附件加密。",
+      "extra": "后续计划：WebDAV 增量备份（飞牛 NAS）、iOS 端与签名发布，以及加密笔记的附件加密。",
       "stack": ["Flutter", "Dart", "Android"],
       "links": [
         ["下载最新版 →", "https://github.com/oliverbuddy/private_notes/releases/latest"],
