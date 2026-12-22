@@ -395,15 +395,15 @@ def cover_desktop(t: str) -> str:
     <rect x="84" y="88" width="96" height="24" rx="7" fill="{p["soft"]}"/>
     <text x="132" y="104.6" text-anchor="middle" font-family="{SANS}" font-size="11.5" font-weight="600" fill="{p["soft_ink"]}">小记 · 公开版</text>
     <text x="636" y="104.2" text-anchor="end" font-family="{MONO}" font-size="11" fill="{p["muted"]}"><tspan fill="{p["status"]}" font-size="8.5">●</tspan> <tspan id="v-today">2026.12.17 周四</tspan> · 已保存</text>
-    <text x="84" y="172" font-family="{SANS}" font-size="50" font-weight="700" letter-spacing="-.5" fill="{p["ink"]}">写了十三年，</text>
+    <text x="84" y="172" font-family="{SANS}" font-size="50" font-weight="700" letter-spacing="-.5" fill="{p["ink"]}">我写软件，</text>
     <rect x="79" y="202" width="452" height="24" rx="5" fill="{p["accent"]}" fill-opacity="{p["hilite_op"]}"/>
-    <text x="84" y="224" font-family="{SANS}" font-size="50" font-weight="700" letter-spacing="-.5" fill="{p["ink"]}">自掌上，直至云端。</text>
+    <text x="84" y="224" font-family="{SANS}" font-size="50" font-weight="700" letter-spacing="-.5" fill="{p["ink"]}">也替人守一页安静。</text>
     <g font-family="{SANS}" font-size="15.5" fill="{p["body"]}">
-      <text x="84" y="279">我是 Oliver，写了十三年的软件。</text>
-      <text x="84" y="304">从掌上的界面到云后的服务，都亲手做过；</text>
-      <text x="84" y="329">如今独立做「小记」——一册离线可写、只属于你的笔记。</text>
+      <text x="84" y="279">我是 Oliver。爱做安静、耐用、离了网络也能活的小东西。</text>
+      <text x="84" y="304">做过应用、组件与服务，如今把偏爱都收进「小记」——</text>
+      <text x="84" y="329">一册不登录、不联网的笔记；字落在自己的硬盘上，才算真的写下。</text>
     </g>
-    {chip_row(t, 84, 349, [("v13.0", "amber"), ("Android · iOS · Flutter", "blue"), ("Java 后端", "green"), ("Web 前端", "purple")])}
+    {chip_row(t, 84, 349, [("v13.0", "amber"), ("独立开发", "blue"), ("本地优先", "green"), ("写字的人", "purple")])}
     <line x1="84" y1="395" x2="636" y2="395" stroke="{p["card_stroke"]}" stroke-width="1.2"/>
     <g font-family="{SANS}">
       <text x="84" y="417" font-size="10.5" letter-spacing=".6" fill="{p["muted"]}">现在在做</text>
@@ -422,7 +422,7 @@ def cover_desktop(t: str) -> str:
   {sticky_note(t, 702, 204, 246, 148, 3.2, False)}
   {stamp(t, 884, 414, 50, "desktop")}'''
     body = cover_defs(t) + "\n  " + strips + "\n  " + card + "\n  " + decor
-    return svg_doc(w, h, "封面：写了十三年，自掌上，直至云端。我是 Oliver，写了十三年的软件。从掌上的界面到云后的服务，都亲手做过；如今独立做小记——一册离线可写、只属于你的笔记。", body)
+    return svg_doc(w, h, "封面：我写软件，也替人守一页安静。我是 Oliver。爱做安静、耐用、离了网络也能活的小东西。做过应用、组件与服务，如今把偏爱都收进小记——一册不登录、不联网的笔记；字落在自己的硬盘上，才算真的写下。", body)
 
 
 def cover_mobile(t: str) -> str:
@@ -435,16 +435,16 @@ def cover_mobile(t: str) -> str:
     <rect x="40" y="82" width="86" height="21" rx="6" fill="{p["soft"]}"/>
     <text x="83" y="96.6" text-anchor="middle" font-family="{SANS}" font-size="10.2" font-weight="600" fill="{p["soft_ink"]}">小记 · 公开版</text>
     <text x="350" y="97.2" text-anchor="end" font-family="{MONO}" font-size="9.4" fill="{p["muted"]}"><tspan fill="{p["status"]}" font-size="7.6">●</tspan> <tspan id="v-today">2026.12.17 周四</tspan> · 已保存</text>
-    <text x="40" y="150" font-family="{SANS}" font-size="33" font-weight="700" letter-spacing="-.4" fill="{p["ink"]}">写了十三年，</text>
+    <text x="40" y="150" font-family="{SANS}" font-size="33" font-weight="700" letter-spacing="-.4" fill="{p["ink"]}">我写软件，</text>
     <rect x="37" y="172" width="300" height="18" rx="4" fill="{p["accent"]}" fill-opacity="{p["hilite_op"]}"/>
-    <text x="40" y="188" font-family="{SANS}" font-size="33" font-weight="700" letter-spacing="-.4" fill="{p["ink"]}">自掌上，直至云端。</text>
+    <text x="40" y="188" font-family="{SANS}" font-size="33" font-weight="700" letter-spacing="-.4" fill="{p["ink"]}">也替人守一页安静。</text>
     <g font-family="{SANS}" font-size="12.6" fill="{p["body"]}">
-      <text x="40" y="212">我是 Oliver，写代码已十三年。</text>
-      <text x="40" y="232">掌上的界面、云后的服务，都亲手做过；</text>
-      <text x="40" y="252">如今独立做「小记」——</text>
-      <text x="40" y="272">一册离线可写、只属于你的笔记。</text>
+      <text x="40" y="212">我是 Oliver。爱做安静、耐用、</text>
+      <text x="40" y="232">离网也能活的小东西。如今把偏爱</text>
+      <text x="40" y="252">都收进「小记」：一册不登录、不联网</text>
+      <text x="40" y="272">的笔记；字落在自己硬盘，才算写下。</text>
     </g>
-    {chip_row(t, 40, 286, [("v13.0", "amber"), ("移动端", "blue"), ("独立开发", "purple")], h=25, fs=11.2, gap=8)}
+    {chip_row(t, 40, 286, [("v13.0", "amber"), ("本地优先", "blue"), ("写字的人", "purple")], h=25, fs=11.2, gap=8)}
     <line x1="40" y1="330" x2="350" y2="330" stroke="{p["card_stroke"]}" stroke-width="1.1"/>
     <g font-family="{SANS}">
       <text x="40" y="348" font-size="9.4" letter-spacing=".5" fill="{p["muted"]}">现在在做</text>
@@ -459,7 +459,7 @@ def cover_mobile(t: str) -> str:
   {sticky_note(t, 198, 404, 176, 118, 2.8, True)}
   {stamp(t, 78, 512, 42, "mobile")}'''
     body = cover_defs(t) + "\n  " + strips + "\n  " + card + "\n  " + decor
-    return svg_doc(w, h, "封面：写了十三年，自掌上，直至云端。我是 Oliver，写代码已十三年。如今独立做小记——一册离线可写、只属于你的笔记。", body)
+    return svg_doc(w, h, "封面：我写软件，也替人守一页安静。我是 Oliver。爱做安静、耐用、离了网络也能活的小东西。如今把偏爱都收进小记——一册不登录、不联网的笔记；字落在自己的硬盘上，才算真的写下。", body)
 
 
 # --------------------------------------------------------------------------- #
@@ -481,7 +481,7 @@ POEM_COLS = [
 POEM_ALT = (
     "题记：《沁园春·雪》毛泽东。"
     + "".join(POEM_COLS)
-    + "自勉：写了十三年代码，仍信「数风流人物，还看今朝」。"
+    + "自勉：做安静的软件，读豪放的词；愿手下的每一行，都不负今朝。"
 )
 
 SNOW_DESKTOP = [
@@ -559,8 +559,8 @@ def poem_desktop(t: str) -> str:
         f'<line x1="92" y1="220" x2="342" y2="220" stroke="{p["card_stroke"]}" stroke-width="1.2"/>',
         seal(t, 92, 244, 56, -3, 18.5),
         f'<g font-family="{SERIF}" font-size="14.6" fill="{p["body"]}">'
-        f'<text x="164" y="266">写了十三年代码，仍信</text>'
-        f'<text x="164" y="288">「数风流人物，还看今朝」。</text></g>',
+        f'<text x="164" y="266">做安静的软件，读豪放的词；</text>'
+        f'<text x="164" y="288">愿手下的每一行，都不负今朝。</text></g>',
         f'<text x="164" y="314" font-family="{SANS}" font-size="10.6" letter-spacing="1.2" fill="{p["muted"]}">—— 自勉</text>',
     ]
     for i, line in enumerate(POEM_COLS):
@@ -598,8 +598,8 @@ def poem_mobile(t: str) -> str:
         f'<line x1="56" y1="418" x2="334" y2="418" stroke="{p["card_stroke"]}" stroke-width="1.1"/>',
         seal(t, 56, 434, 44, -3, 14.5),
         f'<g font-family="{SERIF}" font-size="12.4" fill="{p["body"]}">'
-        f'<text x="110" y="450">写了十三年代码，仍信</text>'
-        f'<text x="110" y="470">「数风流人物，还看今朝」。</text></g>',
+        f'<text x="110" y="450">做安静的软件，读豪放的词；</text>'
+        f'<text x="110" y="470">愿手下的每一行，都不负今朝。</text></g>',
         f'<text x="110" y="488" font-family="{SANS}" font-size="9.8" letter-spacing="1" fill="{p["muted"]}">—— 自勉</text>',
     ]
     body = "\n  ".join(parts)

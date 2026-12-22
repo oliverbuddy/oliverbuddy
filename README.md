@@ -4,7 +4,7 @@
     <source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="assets/cover-mobile-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/cover-desktop-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/cover-desktop-light.svg">
-    <img src="assets/cover-desktop-light.svg" alt="封面：写了十三年，自掌上，直至云端。我是 Oliver，写了十三年的软件。从掌上的界面到云后的服务，都亲手做过；如今独立做小记——一册离线可写、只属于你的笔记。技术标签：v13.0、Android · iOS · Flutter、Java 后端、Web 前端。" width="100%">
+    <img src="assets/cover-desktop-light.svg" alt="封面：我写软件，也替人守一页安静。我是 Oliver。爱做安静、耐用、离了网络也能活的小东西。做过应用、组件与服务，如今把偏爱都收进小记——一册不登录、不联网的笔记；字落在自己的硬盘上，才算真的写下。标签：v13.0、独立开发、本地优先、写字的人。" width="100%">
   </picture>
 </p>
 
@@ -14,7 +14,7 @@
     <source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="assets/poem-mobile-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/poem-desktop-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/poem-desktop-light.svg">
-    <img src="assets/poem-desktop-light.svg" alt="题记：《沁园春·雪》毛泽东。北国风光，千里冰封，万里雪飘。望长城内外，惟余莽莽；大河上下，顿失滔滔。山舞银蛇，原驰蜡象，欲与天公试比高。须晴日，看红装素裹，分外妖娆。江山如此多娇，引无数英雄竞折腰。惜秦皇汉武，略输文采；唐宗宋祖，稍逊风骚。一代天骄，成吉思汗，只识弯弓射大雕。俱往矣，数风流人物，还看今朝。自勉：写了十三年代码，仍信「数风流人物，还看今朝」。" width="100%">
+    <img src="assets/poem-desktop-light.svg" alt="题记：《沁园春·雪》毛泽东。北国风光，千里冰封，万里雪飘。望长城内外，惟余莽莽；大河上下，顿失滔滔。山舞银蛇，原驰蜡象，欲与天公试比高。须晴日，看红装素裹，分外妖娆。江山如此多娇，引无数英雄竞折腰。惜秦皇汉武，略输文采；唐宗宋祖，稍逊风骚。一代天骄，成吉思汗，只识弯弓射大雕。俱往矣，数风流人物，还看今朝。自勉：做安静的软件，读豪放的词；愿手下的每一行，都不负今朝。" width="100%">
   </picture>
 </p>
 
