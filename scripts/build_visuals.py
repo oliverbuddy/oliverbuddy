@@ -95,11 +95,11 @@ PILLS = [
 ]
 
 TOOLKIT_ROWS = [
-    ("多端研发", ["Android", "iOS", "Flutter", "Dart", "小程序", "Web 前端"]),
-    ("服务端研发", ["Java", "Go", "Node.js", "Python"]),
-    ("物联网 IoT", ["BLE 低功耗蓝牙", "MQTT 消息链路", "配网与绑定", "OTA 固件升级"]),
-    ("AI 工程化", ["AI 应用开发", "AI 工程化部署", "AI Agent 开发"]),
-    ("工程效能", ["Git", "GitHub Actions", "Docker"]),
+    ("端侧交互", ["Android", "iOS", "Flutter", "Dart", "小程序", "Web 前端"]),
+    ("设备连接", ["BLE 低功耗蓝牙", "MQTT 消息链路", "配网与绑定", "OTA 固件升级"]),
+    ("服务后端", ["Java", "Go", "Node.js", "Python"]),
+    ("智能工程", ["AI 应用开发", "AI 工程化部署", "AI Agent 开发"]),
+    ("交付工程", ["Git", "GitHub Actions", "Docker"]),
 ]
 
 # fmt: off
@@ -406,9 +406,9 @@ def cover_desktop(t: str) -> str:
     <rect x="79" y="202" width="452" height="24" rx="5" fill="{p["accent"]}" fill-opacity="{p["hilite_op"]}"/>
     <text x="84" y="224" font-family="{SANS}" font-size="50" font-weight="700" letter-spacing="-.5" fill="{p["ink"]}">也替人守一页安静。</text>
     <g font-family="{SANS}" font-size="15.5" fill="{p["body"]}">
-      <text x="84" y="279">我是 Oliver。给音箱、耳机、手表和投影仪写过指令，</text>
-      <text x="84" y="304">在蓝牙与 MQTT 之间调通设备，也把模型与智能体落到地上；</text>
-      <text x="84" y="329">偏爱的仍是把复杂藏好，留一件顺手、耐用的小东西。</text>
+      <text x="84" y="279">我是 Oliver。写过音箱、耳机、手表与投影仪里的端侧代码，</text>
+      <text x="84" y="304">也在 BLE、MQTT 之后搭过服务，把模型与智能体落到生产；</text>
+      <text x="84" y="329">先画清边界，再做取舍；愿系统安静运转，三年后仍好改。</text>
     </g>
     {chip_row(t, 84, 349, [("v13.0", "amber"), ("物联网", "blue"), ("AI", "green"), ("写字的人", "purple")])}
   </g>'''
@@ -420,7 +420,7 @@ def cover_desktop(t: str) -> str:
   {sticky_note(t, 702, 204, 246, 148, 3.2, False)}
   {stamp(t, 884, 414, 50, "desktop")}'''
     body = cover_defs(t) + "\n  " + strips + "\n  " + card + "\n  " + decor
-    return svg_doc(w, h, "封面：我写软件，也替人守一页安静。我是 Oliver。给音箱、耳机、手表和投影仪写过指令，在蓝牙与 MQTT 之间调通设备，也把模型与智能体落到地上；偏爱的仍是把复杂藏好，留一件顺手、耐用的小东西。标签：v13.0、物联网、AI、写字的人。", body)
+    return svg_doc(w, h, "封面：我写软件，也替人守一页安静。我是 Oliver。写过音箱、耳机、手表与投影仪里的端侧代码，也在 BLE、MQTT 之后搭过服务，把模型与智能体落到生产；先画清边界，再做取舍；愿系统安静运转，三年后仍好改。标签：v13.0、物联网、AI、写字的人。", body)
 
 
 def cover_mobile(t: str) -> str:
@@ -428,7 +428,7 @@ def cover_mobile(t: str) -> str:
     w, h = 390, 580
     strips = f'<rect x="2" y="2" width="386" height="576" rx="24" fill="{p["mat"]}" stroke="{p["mat_stroke"]}" stroke-width="1.4"/><rect x="2" y="2" width="386" height="576" rx="24" fill="url(#dots)"/>'
     card = f'''<g transform="rotate(-.9 195 245)">
-    <rect x="18" y="58" width="354" height="300" rx="16" fill="{p["card"]}" stroke="{p["card_stroke"]}" filter="url(#cardShadow)"/>
+    <rect x="18" y="58" width="354" height="318" rx="16" fill="{p["card"]}" stroke="{p["card_stroke"]}" filter="url(#cardShadow)"/>
     {tape(t, 62, 43, 96, 23, -3)}
     <rect x="40" y="82" width="86" height="21" rx="6" fill="{p["soft"]}"/>
     <text x="83" y="96.6" text-anchor="middle" font-family="{SANS}" font-size="10.2" font-weight="600" fill="{p["soft_ink"]}">手帐 · 公开版</text>
@@ -437,18 +437,19 @@ def cover_mobile(t: str) -> str:
     <rect x="37" y="172" width="300" height="18" rx="4" fill="{p["accent"]}" fill-opacity="{p["hilite_op"]}"/>
     <text x="40" y="188" font-family="{SANS}" font-size="33" font-weight="700" letter-spacing="-.4" fill="{p["ink"]}">也替人守一页安静。</text>
     <g font-family="{SANS}" font-size="12.6" fill="{p["body"]}">
-      <text x="40" y="212">我是 Oliver。给音箱、耳机、投影仪</text>
-      <text x="40" y="232">和手表写过指令；在蓝牙与 MQTT 间</text>
-      <text x="40" y="252">调通设备，也让模型与智能体落地。</text>
-      <text x="40" y="272">偏爱把复杂藏好，留一件顺手耐用的小东西。</text>
+      <text x="40" y="212">我是 Oliver。写过音箱、耳机、</text>
+      <text x="40" y="232">手表与投影仪的端侧代码；也在</text>
+      <text x="40" y="252">BLE、MQTT 之后搭服务，把模型</text>
+      <text x="40" y="272">与智能体落到生产。先画边界、</text>
+      <text x="40" y="292">再取舍；愿系统安静，三年后仍好改。</text>
     </g>
-    {chip_row(t, 40, 286, [("v13.0", "amber"), ("物联网", "blue"), ("AI", "green")], h=25, fs=11.2, gap=8)}
+    {chip_row(t, 40, 306, [("v13.0", "amber"), ("物联网", "blue"), ("AI", "green")], h=25, fs=11.2, gap=8)}
   </g>'''
-    decor = f'''{tool_icon(t, 320, 96, 0.66, 7)}
+    decor = f'''{tool_icon(t, 320, 78, 0.66, 7)}
   {sticky_note(t, 198, 404, 176, 118, 2.8, True)}
   {stamp(t, 78, 512, 42, "mobile")}'''
     body = cover_defs(t) + "\n  " + strips + "\n  " + card + "\n  " + decor
-    return svg_doc(w, h, "封面：我写软件，也替人守一页安静。我是 Oliver。给音箱、耳机、手表和投影仪写过指令，在蓝牙与 MQTT 之间调通设备，也让模型与智能体落到地上；偏爱把复杂藏好，留一件顺手耐用的小东西。标签：v13.0、物联网、AI。", body)
+    return svg_doc(w, h, "封面：我写软件，也替人守一页安静。我是 Oliver。写过音箱、耳机、手表与投影仪里的端侧代码，也在 BLE、MQTT 之后搭过服务，把模型与智能体落到生产；先画清边界，再做取舍；愿系统安静运转，三年后仍好改。标签：v13.0、物联网、AI。", body)
 
 
 # --------------------------------------------------------------------------- #
@@ -607,7 +608,7 @@ def toolkit_desktop(t: str) -> str:
         tape(t, 132, 18, 118, 26, -3),
         kicker(t, 74, 62, "02 · 技术栈"),
         f'<text x="74" y="102" font-family="{SANS}" font-size="28" font-weight="700" letter-spacing="-.3" fill="{p["ink"]}">键盘到过的地方</text>',
-        f'<text x="946" y="100" text-anchor="end" font-family="{SANS}" font-size="12.8" fill="{p["muted"]}">从设备到智能体，因问题而择</text>',
+        f'<text x="946" y="100" text-anchor="end" font-family="{SANS}" font-size="12.8" fill="{p["muted"]}">从端侧到智能体，边界清楚，选型克制</text>',
     ]
     ys = [146, 184, 222, 260, 298]
     for (label, pills), y in zip(TOOLKIT_ROWS, ys):
@@ -624,7 +625,7 @@ def toolkit_mobile(t: str) -> str:
     parts = [
         kicker(t, x, 52, "02 · 技术栈"),
         f'<text x="{x}" y="90" font-family="{SANS}" font-size="25" font-weight="700" letter-spacing="-.3" fill="{p["ink"]}">键盘到过的地方</text>',
-        f'<text x="{x}" y="112" font-family="{SANS}" font-size="12" fill="{p["muted"]}">从设备到智能体，因问题而择</text>',
+        f'<text x="{x}" y="112" font-family="{SANS}" font-size="12" fill="{p["muted"]}">从端侧到智能体，边界清楚，选型克制</text>',
     ]
     cursor = 138
     for label, pills in TOOLKIT_ROWS:
@@ -656,11 +657,11 @@ def contact_desktop(t: str) -> str:
         tape(t, 132, 18, 118, 26, -3),
         kicker(t, 74, 62, "03 · 联系"),
         f'<text x="74" y="104" font-family="{SANS}" font-size="28" font-weight="700" letter-spacing="-.3" fill="{p["ink"]}">联系</text>',
-        f'<text x="74" y="140" font-family="{SANS}" font-size="13.8" fill="{p["body"]}">聊技术、谈工具，或一起做点小事——写信即可。</text>',
+        f'<text x="74" y="140" font-family="{SANS}" font-size="13.8" fill="{p["body"]}">聊架构取舍、技术选型，或把一件事从设备做到智能体——写信即可。</text>',
         f'<text x="74" y="180" font-family="{MONO}" font-size="21" font-weight="700" fill="{p["accent"]}">qiwei0727@gmail.com</text>',
         f'<text x="946" y="212" text-anchor="end" font-family="{SANS}" font-size="11.2" fill="{p["muted"]}">封面与卡片均为手写 SVG · 题头日期每日自动更新</text>',
     ])
-    return svg_doc(w, h, "联系：聊技术、谈工具，或一起做点小事——写信即可。qiwei0727@gmail.com", card_defs(t) + "\n  " + body)
+    return svg_doc(w, h, "联系：聊架构取舍、技术选型，或把一件事从设备做到智能体——写信即可。qiwei0727@gmail.com", card_defs(t) + "\n  " + body)
 
 
 def contact_mobile(t: str) -> str:
@@ -673,14 +674,14 @@ def contact_mobile(t: str) -> str:
         kicker(t, 42, 52, "03 · 联系"),
         f'<text x="42" y="90" font-family="{SANS}" font-size="25" font-weight="700" letter-spacing="-.3" fill="{p["ink"]}">联系</text>',
         f'<g font-family="{SANS}" font-size="12.6" fill="{p["body"]}">'
-        f'<text x="42" y="122">聊技术、谈工具，</text>'
-        f'<text x="42" y="142">或一起做点小事 —— 写信即可。</text></g>',
+        f'<text x="42" y="122">聊架构取舍、技术选型，或把一件事</text>'
+        f'<text x="42" y="142">从设备做到智能体——写信即可。</text></g>',
         f'<text x="42" y="180" font-family="{MONO}" font-size="16.5" font-weight="700" fill="{p["accent"]}">qiwei0727@gmail.com</text>',
         f'<g font-family="{SANS}" font-size="10.8" fill="{p["muted"]}">'
         f'<text x="42" y="214">封面与卡片均为手写 SVG</text>'
         f'<text x="42" y="232">题头日期每日自动更新</text></g>',
     ])
-    return svg_doc(w, h, "联系：聊技术、谈工具，或一起做点小事——写信即可。qiwei0727@gmail.com", card_defs(t) + "\n  " + body)
+    return svg_doc(w, h, "联系：聊架构取舍、技术选型，或把一件事从设备做到智能体——写信即可。qiwei0727@gmail.com", card_defs(t) + "\n  " + body)
 
 
 # --------------------------------------------------------------------------- #

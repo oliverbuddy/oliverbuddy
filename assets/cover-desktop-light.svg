@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1012" height="512" viewBox="0 0 1012 512" fill="none" role="img" aria-labelledby="t">
-  <title id="t">封面：我写软件，也替人守一页安静。我是 Oliver。给音箱、耳机、手表和投影仪写过指令，在蓝牙与 MQTT 之间调通设备，也把模型与智能体落到地上；偏爱的仍是把复杂藏好，留一件顺手、耐用的小东西。标签：v13.0、物联网、AI、写字的人。</title>
+  <title id="t">封面：我写软件，也替人守一页安静。我是 Oliver。写过音箱、耳机、手表与投影仪里的端侧代码，也在 BLE、MQTT 之后搭过服务，把模型与智能体落到生产；先画清边界，再做取舍；愿系统安静运转，三年后仍好改。标签：v13.0、物联网、AI、写字的人。</title>
   <defs>
     <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
       <circle cx="2" cy="2" r="1.25" fill="#D8CEBA"/>
@@ -28,9 +28,9 @@
     <rect x="79" y="202" width="452" height="24" rx="5" fill="#0A6CFF" fill-opacity=".20"/>
     <text x="84" y="224" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="50" font-weight="700" letter-spacing="-.5" fill="#23211C">也替人守一页安静。</text>
     <g font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15.5" fill="#4B453C">
-      <text x="84" y="279">我是 Oliver。给音箱、耳机、手表和投影仪写过指令，</text>
-      <text x="84" y="304">在蓝牙与 MQTT 之间调通设备，也把模型与智能体落到地上；</text>
-      <text x="84" y="329">偏爱的仍是把复杂藏好，留一件顺手、耐用的小东西。</text>
+      <text x="84" y="279">我是 Oliver。写过音箱、耳机、手表与投影仪里的端侧代码，</text>
+      <text x="84" y="304">也在 BLE、MQTT 之后搭过服务，把模型与智能体落到生产；</text>
+      <text x="84" y="329">先画清边界，再做取舍；愿系统安静运转，三年后仍好改。</text>
     </g>
     <rect x="84" y="349" width="61" height="27" rx="8" fill="#FCEBC6" stroke="#F0D8A2"/><circle cx="96" cy="362.5" r="2.6" fill="#D99414"/><text x="103" y="366.8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.3" font-weight="600" fill="#8A5A0B">v13.0</text><rect x="154" y="349" width="66" height="27" rx="8" fill="#E0EDFF" stroke="#BDD5F7"/><circle cx="166" cy="362.5" r="2.6" fill="#2F7BF6"/><text x="173" y="366.8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.3" font-weight="600" fill="#1556B0">物联网</text><rect x="229" y="349" width="42" height="27" rx="8" fill="#DDF2E2" stroke="#B5E0C1"/><circle cx="241" cy="362.5" r="2.6" fill="#2E9E57"/><text x="248" y="366.8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.3" font-weight="600" fill="#1D6B3F">AI</text><rect x="280" y="349" width="78" height="27" rx="8" fill="#EAE3FC" stroke="#CFC0F2"/><circle cx="292" cy="362.5" r="2.6" fill="#7B5CF0"/><text x="299" y="366.8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.3" font-weight="600" fill="#5536B3">写字的人</text>
   </g>

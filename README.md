@@ -4,7 +4,7 @@
     <source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="assets/cover-mobile-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/cover-desktop-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/cover-desktop-light.svg">
-    <img src="assets/cover-desktop-light.svg" alt="封面：我写软件，也替人守一页安静。我是 Oliver。给音箱、耳机、手表和投影仪写过指令，在蓝牙与 MQTT 之间调通设备，也把模型与智能体落到地上；偏爱的仍是把复杂藏好，留一件顺手、耐用的小东西。标签：v13.0、物联网、AI、写字的人。" width="100%">
+    <img src="assets/cover-desktop-light.svg" alt="封面：我写软件，也替人守一页安静。我是 Oliver。写过音箱、耳机、手表与投影仪里的端侧代码，也在 BLE、MQTT 之后搭过服务，把模型与智能体落到生产；先画清边界，再做取舍；愿系统安静运转，三年后仍好改。标签：v13.0、物联网、AI、写字的人。" width="100%">
   </picture>
 </p>
 
@@ -24,7 +24,7 @@
     <source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="assets/toolkit-mobile-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/toolkit-desktop-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/toolkit-desktop-light.svg">
-    <img src="assets/toolkit-desktop-light.svg" alt="技术栈：多端研发 Android、iOS、Flutter、Dart、小程序、Web 前端；服务端研发 Java、Go、Node.js、Python；物联网 IoT BLE 低功耗蓝牙、MQTT 消息链路、配网与绑定、OTA 固件升级；AI 工程化 AI 应用开发、AI 工程化部署、AI Agent 开发；工程效能 Git、GitHub Actions、Docker。" width="100%">
+    <img src="assets/toolkit-desktop-light.svg" alt="技术栈：从端侧到智能体，边界清楚，选型克制。端侧交互 Android、iOS、Flutter、Dart、小程序、Web 前端；设备连接 BLE 低功耗蓝牙、MQTT 消息链路、配网与绑定、OTA 固件升级；服务后端 Java、Go、Node.js、Python；智能工程 AI 应用开发、AI 工程化部署、AI Agent 开发；交付工程 Git、GitHub Actions、Docker。" width="100%">
   </picture>
 </p>
 
@@ -42,7 +42,7 @@
     <source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="assets/contact-mobile-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/contact-desktop-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/contact-desktop-light.svg">
-    <img src="assets/contact-desktop-light.svg" alt="联系：聊技术、谈工具，或一起做点小事——写信即可。qiwei0727@gmail.com。" width="100%">
+    <img src="assets/contact-desktop-light.svg" alt="联系：聊架构取舍、技术选型，或把一件事从设备做到智能体——写信即可。qiwei0727@gmail.com。" width="100%">
   </picture>
 </p>
 

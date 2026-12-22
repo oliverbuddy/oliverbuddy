@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="390" height="580" viewBox="0 0 390 580" fill="none" role="img" aria-labelledby="t">
-  <title id="t">封面：我写软件，也替人守一页安静。我是 Oliver。给音箱、耳机、手表和投影仪写过指令，在蓝牙与 MQTT 之间调通设备，也让模型与智能体落到地上；偏爱把复杂藏好，留一件顺手耐用的小东西。标签：v13.0、物联网、AI。</title>
+  <title id="t">封面：我写软件，也替人守一页安静。我是 Oliver。写过音箱、耳机、手表与投影仪里的端侧代码，也在 BLE、MQTT 之后搭过服务，把模型与智能体落到生产；先画清边界，再做取舍；愿系统安静运转，三年后仍好改。标签：v13.0、物联网、AI。</title>
   <defs>
     <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
       <circle cx="2" cy="2" r="1.25" fill="#D8CEBA"/>
@@ -19,7 +19,7 @@
   </defs>
   <rect x="2" y="2" width="386" height="576" rx="24" fill="#F3EEE2" stroke="#E3DAC8" stroke-width="1.4"/><rect x="2" y="2" width="386" height="576" rx="24" fill="url(#dots)"/>
   <g transform="rotate(-.9 195 245)">
-    <rect x="18" y="58" width="354" height="300" rx="16" fill="#FFFDF8" stroke="#E9DFCC" filter="url(#cardShadow)"/>
+    <rect x="18" y="58" width="354" height="318" rx="16" fill="#FFFDF8" stroke="#E9DFCC" filter="url(#cardShadow)"/>
     <g transform="rotate(-3 110.0 54.5)"><rect x="62" y="43" width="96" height="23" rx="3" fill="#BBD7FF" fill-opacity=".92"/><rect x="62" y="43" width="96" height="23" rx="3" fill="url(#stripes)"/></g>
     <rect x="40" y="82" width="86" height="21" rx="6" fill="#E1EEFF"/>
     <text x="83" y="96.6" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0A5BD6">手帐 · 公开版</text>
@@ -28,14 +28,15 @@
     <rect x="37" y="172" width="300" height="18" rx="4" fill="#0A6CFF" fill-opacity=".20"/>
     <text x="40" y="188" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="33" font-weight="700" letter-spacing="-.4" fill="#23211C">也替人守一页安静。</text>
     <g font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.6" fill="#4B453C">
-      <text x="40" y="212">我是 Oliver。给音箱、耳机、投影仪</text>
-      <text x="40" y="232">和手表写过指令；在蓝牙与 MQTT 间</text>
-      <text x="40" y="252">调通设备，也让模型与智能体落地。</text>
-      <text x="40" y="272">偏爱把复杂藏好，留一件顺手耐用的小东西。</text>
+      <text x="40" y="212">我是 Oliver。写过音箱、耳机、</text>
+      <text x="40" y="232">手表与投影仪的端侧代码；也在</text>
+      <text x="40" y="252">BLE、MQTT 之后搭服务，把模型</text>
+      <text x="40" y="272">与智能体落到生产。先画边界、</text>
+      <text x="40" y="292">再取舍；愿系统安静，三年后仍好改。</text>
     </g>
-    <rect x="40" y="286" width="58" height="25" rx="7" fill="#FCEBC6" stroke="#F0D8A2"/><circle cx="52" cy="298.5" r="2.4" fill="#D99414"/><text x="59" y="302.4" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="600" fill="#8A5A0B">v13.0</text><rect x="106" y="286" width="63" height="25" rx="7" fill="#E0EDFF" stroke="#BDD5F7"/><circle cx="118" cy="298.5" r="2.4" fill="#2F7BF6"/><text x="125" y="302.4" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="600" fill="#1556B0">物联网</text><rect x="177" y="286" width="41" height="25" rx="7" fill="#DDF2E2" stroke="#B5E0C1"/><circle cx="189" cy="298.5" r="2.4" fill="#2E9E57"/><text x="196" y="302.4" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="600" fill="#1D6B3F">AI</text>
+    <rect x="40" y="306" width="58" height="25" rx="7" fill="#FCEBC6" stroke="#F0D8A2"/><circle cx="52" cy="318.5" r="2.4" fill="#D99414"/><text x="59" y="322.4" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="600" fill="#8A5A0B">v13.0</text><rect x="106" y="306" width="63" height="25" rx="7" fill="#E0EDFF" stroke="#BDD5F7"/><circle cx="118" cy="318.5" r="2.4" fill="#2F7BF6"/><text x="125" y="322.4" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="600" fill="#1556B0">物联网</text><rect x="177" y="306" width="41" height="25" rx="7" fill="#DDF2E2" stroke="#B5E0C1"/><circle cx="189" cy="318.5" r="2.4" fill="#2E9E57"/><text x="196" y="322.4" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="600" fill="#1D6B3F">AI</text>
   </g>
-  <g transform="translate(320 96) rotate(7) scale(0.66)">
+  <g transform="translate(320 78) rotate(7) scale(0.66)">
     <rect x="0" y="0" width="96" height="96" rx="23" fill="#1E1D1B" stroke="#1E1D1B" filter="url(#tileShadow)"/>
     <rect x="24" y="19" width="45" height="58" rx="7" fill="#F7F4ED"/>
     <rect x="33" y="31" width="25" height="3.4" rx="1.7" fill="#26241F"/>
