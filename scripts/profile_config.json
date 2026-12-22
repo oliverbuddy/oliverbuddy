@@ -12,22 +12,47 @@
     "require_topics": false
   },
   "exclude_repos": [],
-  "other_works": ["lock_box", "binance_widget_assistant"],
+  "other_works": [
+    "lock_box",
+    "binance_widget_assistant"
+  ],
   "project_notes": {
     "private_notes": {
       "alias": "小记",
-      "summary": "本地优先的 Android Markdown 笔记应用：不设账号、不请求网络、不做云同步，所有内容以 .md 文件保存在设备本地。",
+      "summary": "本地优先的 Android Markdown 笔记：无账号、不联网、不同步，内容只以 .md 文件留在设备上。",
       "highlights": [
-        ["零层级编辑", "不设标题与目录，打开即可输入，自动保存。"],
-        ["纯文件存储", "每篇笔记一个 Markdown 文件，按年月归档，可直接迁移或导出。"],
-        ["默认安全", "应用锁、单篇 AES-256-GCM 加密与截屏保护；正式版不申请网络权限。"],
-        ["聚焦 Android", "只做手机端写作体验，把细节做扎实。"]
+        [
+          "打开即写",
+          "不设标题与目录，点开就能记，输入自动保存。"
+        ],
+        [
+          "文件即数据",
+          "每篇笔记就是一个 Markdown 文件，按年月归档，随时可迁移。"
+        ],
+        [
+          "默认加密",
+          "应用锁、单篇 AES-256-GCM 加密与截屏保护；正式版不申请网络权限。"
+        ],
+        [
+          "专注手机写作",
+          "不做多余功能，专注把输入、归档与检索做顺手。"
+        ]
       ],
-      "extra": "后续计划：WebDAV 增量备份、iOS 端与签名发布、加密附件。",
-      "stack": ["Flutter", "Dart", "Android"],
+      "extra": "接下来：WebDAV 增量备份、iOS 端与签名、加密附件。",
+      "stack": [
+        "Flutter",
+        "Dart",
+        "Android"
+      ],
       "links": [
-        ["下载最新版 →", "https://github.com/oliverbuddy/private_notes/releases/latest"],
-        ["官网", "https://oliverbuddy.github.io/private_notes/"]
+        [
+          "下载最新版 →",
+          "https://github.com/oliverbuddy/private_notes/releases/latest"
+        ],
+        [
+          "官网",
+          "https://oliverbuddy.github.io/private_notes/"
+        ]
       ]
     }
   }

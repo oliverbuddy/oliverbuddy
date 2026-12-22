@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1012" height="700" viewBox="0 0 1012 700" fill="none" role="img" aria-labelledby="t">
+  <title id="t">题记：《沁园春·雪》毛泽东。北国风光，千里冰封，万里雪飘。望长城内外，惟余莽莽；大河上下，顿失滔滔。山舞银蛇，原驰蜡象，欲与天公试比高。须晴日，看红装素裹，分外妖娆。江山如此多娇，引无数英雄竞折腰。惜秦皇汉武，略输文采；唐宗宋祖，稍逊风骚。一代天骄，成吉思汗，只识弯弓射大雕。俱往矣，数风流人物，还看今朝。自勉：写了十三年代码，仍信「数风流人物，还看今朝」。</title>
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.25" fill="#D8CEBA"/>
+    </pattern>
+    <pattern id="stripes" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="2.4" height="7" fill="#FFFFFF" fill-opacity=".55"/>
+    </pattern>
+    <filter id="cardShadow" x="-8%" y="-12%" width="116%" height="132%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#4A3A1C" flood-opacity=".22"/>
+    </filter>
+  </defs>
+  <rect x="2" y="2" width="1008" height="696" rx="26" fill="#F3EEE2" stroke="#E3DAC8" stroke-width="1.5"/><rect x="2" y="2" width="1008" height="696" rx="26" fill="url(#dots)"/>
+  <rect x="34" y="28" width="944" height="644" rx="18" fill="#FFFDF8" stroke="#E9DFCC" filter="url(#cardShadow)"/>
+  <g transform="rotate(-3 191.0 31.0)"><rect x="132" y="18" width="118" height="26" rx="3" fill="#BBD7FF" fill-opacity=".92"/><rect x="132" y="18" width="118" height="26" rx="3" fill="url(#stripes)"/></g>
+  <rect x="62" y="58" width="888" height="584" rx="5" stroke="#E9DFCC" stroke-width="1.3"/>
+  <rect x="68" y="64" width="876" height="572" rx="4" stroke="#E9DFCC" stroke-width="1" opacity=".5"/>
+  <circle cx="306" cy="456" r="96" fill="#F1E2BE" opacity=".28"/>
+  <circle cx="306" cy="456" r="62" fill="#F1E2BE" opacity=".8"/>
+  <path d="M62 614 L126 576 L180 600 L242 550 L310 604 L370 574 L434 610 L492 586 L492 642 L62 642 Z" fill="#DCE8F1"/>
+  <path d="M62 628 L112 606 L170 624 L234 596 L298 626 L358 608 L422 630 L476 616 L492 624 L492 642 L62 642 Z" fill="#C4D8E6"/>
+  <path d="M232 562 L242 550 L252 562 L245 558 L239 564 Z" fill="#FFFDF8" opacity=".85"/>
+  <path d="M360 586 L370 574 L381 586 L373 582 L367 588 Z" fill="#FFFDF8" opacity=".8"/>
+  <line x1="452" y1="98" x2="452" y2="574" stroke="#E9DFCC" stroke-width="1.2" stroke-dasharray="3 6"/>
+  <style>
+    @keyframes snowfall {
+      0% { opacity: 0; transform: translate(0, 0); }
+      10% { opacity: .8; }
+      85% { opacity: .55; }
+      100% { opacity: 0; transform: translate(-20px, 470px); }
+    }
+    .flake { animation: snowfall linear infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .flake { animation: none; opacity: .4; }
+    }
+  </style>
+  <circle class="flake" cx="516" cy="68" r="1.6" fill="#9FB7CC" opacity=".55" style="animation-duration:14s;animation-delay:-2s"/><circle class="flake" cx="556" cy="132" r="2.1" fill="#9FB7CC" opacity=".55" style="animation-duration:18s;animation-delay:-8s"/><circle class="flake" cx="602" cy="46" r="1.3" fill="#9FB7CC" opacity=".55" style="animation-duration:12s;animation-delay:-5s"/><circle class="flake" cx="648" cy="96" r="1.9" fill="#9FB7CC" opacity=".55" style="animation-duration:16s;animation-delay:-11s"/><circle class="flake" cx="690" cy="152" r="1.4" fill="#9FB7CC" opacity=".55" style="animation-duration:20s;animation-delay:-4s"/><circle class="flake" cx="736" cy="54" r="2.3" fill="#9FB7CC" opacity=".55" style="animation-duration:15s;animation-delay:-9s"/><circle class="flake" cx="782" cy="126" r="1.5" fill="#9FB7CC" opacity=".55" style="animation-duration:13s;animation-delay:-6s"/><circle class="flake" cx="826" cy="78" r="1.8" fill="#9FB7CC" opacity=".55" style="animation-duration:17s;animation-delay:-12s"/><circle class="flake" cx="868" cy="144" r="2.0" fill="#9FB7CC" opacity=".55" style="animation-duration:19s;animation-delay:-3s"/><circle class="flake" cx="904" cy="58" r="1.3" fill="#9FB7CC" opacity=".55" style="animation-duration:14s;animation-delay:-10s"/><circle class="flake" cx="462" cy="110" r="1.7" fill="#9FB7CC" opacity=".55" style="animation-duration:16s;animation-delay:-1s"/><circle class="flake" cx="622" cy="174" r="1.2" fill="#9FB7CC" opacity=".55" style="animation-duration:21s;animation-delay:-13s"/><circle class="flake" cx="762" cy="182" r="1.6" fill="#9FB7CC" opacity=".55" style="animation-duration:13s;animation-delay:-5s"/><circle class="flake" cx="848" cy="184" r="1.5" fill="#9FB7CC" opacity=".55" style="animation-duration:18s;animation-delay:-8s"/><circle class="flake" cx="528" cy="168" r="1.4" fill="#9FB7CC" opacity=".55" style="animation-duration:17s;animation-delay:-6s"/><circle class="flake" cx="404" cy="136" r="1.9" fill="#9FB7CC" opacity=".55" style="animation-duration:15s;animation-delay:-9s"/>
+  <circle cx="99" cy="95" r="4" fill="#B63A2C"/>
+  <text x="111" y="99" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.6" letter-spacing="1.5" font-weight="600" fill="#8A8173">01 · 题记</text>
+  <text x="92" y="164" font-family="'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', 'Times New Roman', serif" font-size="46" font-weight="700" letter-spacing="1" fill="#23211C">沁园春·雪</text>
+  <text x="94" y="198" font-family="'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', 'Times New Roman', serif" font-size="14" letter-spacing="1.5" fill="#8A8173">毛泽东　一九三六年二月</text>
+  <line x1="92" y1="220" x2="342" y2="220" stroke="#E9DFCC" stroke-width="1.2"/>
+  <g transform="rotate(-3 120.0 272.0)">
+    <rect x="92" y="244" width="56" height="56" rx="6.7" fill="#B63A2C"/>
+    <rect x="96.5" y="248.5" width="47.0" height="47.0" rx="3.9" stroke="#FFF8EC" stroke-width="1" opacity=".55"/>
+    <text x="120.0" y="267.5" text-anchor="middle" font-family="'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', 'Times New Roman', serif" font-size="18.5" font-weight="700" fill="#FFF8EC">今</text>
+    <text x="120.0" y="288.8" text-anchor="middle" font-family="'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', 'Times New Roman', serif" font-size="18.5" font-weight="700" fill="#FFF8EC">朝</text>
+  </g>
+  <g font-family="'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', 'Times New Roman', serif" font-size="14.6" fill="#4B453C"><text x="164" y="266">写了十三年代码，仍信</text><text x="164" y="288">「数风流人物，还看今朝」。</text></g>
+  <text x="164" y="314" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.6" letter-spacing="1.2" fill="#8A8173">—— 自勉</text>
+  <text x="912" y="112" font-family="'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', 'Times New Roman', serif" font-size="21" font-weight="500" fill="#23211C" style="writing-mode:vertical-rl;letter-spacing:4px">北国风光，千里冰封，万里雪飘。</text>
+  <text x="865" y="112" font-family="'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', 'Times New Roman', serif" font-size="21" font-weight="500" fill="#23211C" style="writing-mode:vertical-rl;letter-spacing:4px">望长城内外，惟余莽莽；</text>
+  <text x="818" y="112" font-family="'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', 'Times New Roman', serif" font-size="21" font-weight="500" fill="#23211C" style="writing-mode:vertical-rl;letter-spacing:4px">大河上下，顿失滔滔。</text>
+  <text x="771" y="112" font-family="'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', 'Times New Roman', serif" font-size="21" font-weight="500" fill="#23211C" style="writing-mode:vertical-rl;letter-spacing:4px">山舞银蛇，原驰蜡象，欲与天公试比高。</text>
+  <text x="724" y="112" font-family="'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', 'Times New Roman', serif" font-size="21" font-weight="500" fill="#23211C" style="writing-mode:vertical-rl;letter-spacing:4px">须晴日，看红装素裹，分外妖娆。</text>
+  <text x="677" y="112" font-family="'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', 'Times New Roman', serif" font-size="21" font-weight="500" fill="#23211C" style="writing-mode:vertical-rl;letter-spacing:4px">江山如此多娇，引无数英雄竞折腰。</text>
+  <text x="630" y="112" font-family="'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', 'Times New Roman', serif" font-size="21" font-weight="500" fill="#23211C" style="writing-mode:vertical-rl;letter-spacing:4px">惜秦皇汉武，略输文采；</text>
+  <text x="583" y="112" font-family="'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', 'Times New Roman', serif" font-size="21" font-weight="500" fill="#23211C" style="writing-mode:vertical-rl;letter-spacing:4px">唐宗宋祖，稍逊风骚。</text>
+  <text x="536" y="112" font-family="'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', 'Times New Roman', serif" font-size="21" font-weight="500" fill="#23211C" style="writing-mode:vertical-rl;letter-spacing:4px">一代天骄，成吉思汗，只识弯弓射大雕。</text>
+  <text x="489" y="112" font-family="'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', 'Times New Roman', serif" font-size="21" font-weight="500" fill="#23211C" style="writing-mode:vertical-rl;letter-spacing:4px">俱往矣，数风流人物，还看今朝。</text>
+</svg>

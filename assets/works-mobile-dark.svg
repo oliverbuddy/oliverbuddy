@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="390" height="748" viewBox="0 0 390 748" fill="none" role="img" aria-labelledby="t">
-  <title id="t">作品：小记（private_notes）。本地优先的 Android Markdown 笔记应用：不设账号、不请求网络、不做云同步，所有内容以 .md 文件保存在设备本地。</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="708" viewBox="0 0 390 708" fill="none" role="img" aria-labelledby="t">
+  <title id="t">作品：小记（private_notes）。本地优先的 Android Markdown 笔记：无账号、不联网、不同步，内容只以 .md 文件留在设备上。</title>
   <defs>
     <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
       <circle cx="2" cy="2" r="1.25" fill="#2A2723"/>
@@ -11,38 +11,36 @@
       <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000000" flood-opacity=".55"/>
     </filter>
   </defs>
-  <rect x="2" y="2" width="386" height="744" rx="24" fill="#171614" stroke="#2B2824" stroke-width="1.5"/><rect x="2" y="2" width="386" height="744" rx="24" fill="url(#dots)"/>
-  <rect x="20" y="22" width="350" height="704.0" rx="16" fill="#211F1C" stroke="#38342D" filter="url(#cardShadow)"/>
+  <rect x="2" y="2" width="386" height="704" rx="24" fill="#171614" stroke="#2B2824" stroke-width="1.5"/><rect x="2" y="2" width="386" height="704" rx="24" fill="url(#dots)"/>
+  <rect x="20" y="22" width="350" height="664.5" rx="16" fill="#211F1C" stroke="#38342D" filter="url(#cardShadow)"/>
   <g transform="rotate(-3 138.0 24.0)"><rect x="92" y="13" width="92" height="22" rx="3" fill="#2E4C76" fill-opacity=".92"/><rect x="92" y="13" width="92" height="22" rx="3" fill="url(#stripes)"/></g>
   <text x="42" y="52" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.6" letter-spacing="1.5" font-weight="600" fill="#978E80">02 · 作品</text>
   <text x="42" y="88" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="700" letter-spacing="-.3" fill="#F3EFE6">小记</text>
   <rect x="42" y="102" width="92" height="22" rx="6" fill="#1C3354"/>
   <text x="52" y="116.6" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="600" fill="#A6CCFF">private_notes</text>
   <text x="42" y="138" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#978E80">更新于 2026.12</text>
-  <text x="42" y="166" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.2" fill="#C5BEB2">本地优先的 Android Markdown 笔记应用：不设账</text>
-  <text x="42" y="186.5" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.2" fill="#C5BEB2">号、不请求网络、不做云同步，所有内容以 .md 文</text>
-  <text x="42" y="207.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.2" fill="#C5BEB2">件保存在设备本地。</text>
-  <rect x="42" y="227.0" width="306" height="69.5" rx="12" fill="#1B1916" stroke="#38342D"/>
-  <circle cx="59" cy="248.0" r="3" fill="#7DB2FF"/>
-  <text x="68" y="252.5" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#F3EFE6">零层级编辑</text>
-  <text x="59" y="273.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.4" fill="#C5BEB2">不设标题与目录，打开即可输入，自动保存。</text>
-  <rect x="42" y="306.5" width="306" height="89.0" rx="12" fill="#1B1916" stroke="#38342D"/>
-  <circle cx="59" cy="327.5" r="3" fill="#7DB2FF"/>
-  <text x="68" y="332.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#F3EFE6">纯文件存储</text>
-  <text x="59" y="352.5" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.4" fill="#C5BEB2">每篇笔记一个 Markdown 文件，按年月归档，可</text>
-  <text x="59" y="372.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.4" fill="#C5BEB2">直接迁移或导出。</text>
-  <rect x="42" y="405.5" width="306" height="89.0" rx="12" fill="#1B1916" stroke="#38342D"/>
-  <circle cx="59" cy="426.5" r="3" fill="#7DB2FF"/>
-  <text x="68" y="431.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#F3EFE6">默认安全</text>
-  <text x="59" y="451.5" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.4" fill="#C5BEB2">应用锁、单篇 AES-256-GCM 加密与截屏保护；</text>
-  <text x="59" y="471.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.4" fill="#C5BEB2">正式版不申请网络权限。</text>
-  <rect x="42" y="504.5" width="306" height="69.5" rx="12" fill="#1B1916" stroke="#38342D"/>
-  <circle cx="59" cy="525.5" r="3" fill="#7DB2FF"/>
-  <text x="68" y="530.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#F3EFE6">聚焦 Android</text>
-  <text x="59" y="550.5" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.4" fill="#C5BEB2">只做手机端写作体验，把细节做扎实。</text>
-  <line x1="42" y1="588.0" x2="348" y2="588.0" stroke="#38342D" stroke-width="1.1"/>
-  <text x="42" y="612.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.8" fill="#C5BEB2">后续计划：WebDAV 增量备份、iOS 端与签名发布、加密</text>
-  <text x="42" y="631.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.8" fill="#C5BEB2">附件。</text>
-  <rect x="42" y="656.0" width="67" height="24" rx="8" fill="#E3F0FF" stroke="#BCD6F8"/><circle cx="52" cy="668.0" r="2.4" fill="#2F80ED"/><text x="59" y="672.1" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.6" font-weight="600" fill="#1B56A8">Flutter</text><rect x="116" y="656.0" width="52" height="24" rx="8" fill="#DDF4F0" stroke="#B3E2D9"/><circle cx="126" cy="668.0" r="2.4" fill="#14B8A6"/><text x="133" y="672.1" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.6" font-weight="600" fill="#0D665C">Dart</text><rect x="175" y="656.0" width="72" height="24" rx="8" fill="#DFF4E1" stroke="#B7E2BD"/><circle cx="185" cy="668.0" r="2.4" fill="#3DDC84"/><text x="192" y="672.1" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.6" font-weight="600" fill="#1D6B32">Android</text>
-  <text x="42" y="696.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.6" fill="#978E80">其他作品：lock_box · binance_widget_assistant</text>
+  <text x="42" y="166" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.2" fill="#C5BEB2">本地优先的 Android Markdown 笔记：无账号、不</text>
+  <text x="42" y="186.5" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.2" fill="#C5BEB2">联网、不同步，内容只以 .md 文件留在设备上。</text>
+  <rect x="42" y="206.5" width="306" height="69.5" rx="12" fill="#1B1916" stroke="#38342D"/>
+  <circle cx="59" cy="227.5" r="3" fill="#7DB2FF"/>
+  <text x="68" y="232.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#F3EFE6">打开即写</text>
+  <text x="59" y="252.5" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.4" fill="#C5BEB2">不设标题与目录，点开就能记，输入自动保存。</text>
+  <rect x="42" y="286.0" width="306" height="89.0" rx="12" fill="#1B1916" stroke="#38342D"/>
+  <circle cx="59" cy="307.0" r="3" fill="#7DB2FF"/>
+  <text x="68" y="311.5" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#F3EFE6">文件即数据</text>
+  <text x="59" y="332.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.4" fill="#C5BEB2">每篇笔记就是一个 Markdown 文件，按年月归档，</text>
+  <text x="59" y="351.5" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.4" fill="#C5BEB2">随时可迁移。</text>
+  <rect x="42" y="385.0" width="306" height="89.0" rx="12" fill="#1B1916" stroke="#38342D"/>
+  <circle cx="59" cy="406.0" r="3" fill="#7DB2FF"/>
+  <text x="68" y="410.5" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#F3EFE6">默认加密</text>
+  <text x="59" y="431.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.4" fill="#C5BEB2">应用锁、单篇 AES-256-GCM 加密与截屏保护；</text>
+  <text x="59" y="450.5" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.4" fill="#C5BEB2">正式版不申请网络权限。</text>
+  <rect x="42" y="484.0" width="306" height="69.5" rx="12" fill="#1B1916" stroke="#38342D"/>
+  <circle cx="59" cy="505.0" r="3" fill="#7DB2FF"/>
+  <text x="68" y="509.5" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#F3EFE6">专注手机写作</text>
+  <text x="59" y="530.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.4" fill="#C5BEB2">不做多余功能，专注把输入、归档与检索做顺手。</text>
+  <line x1="42" y1="567.5" x2="348" y2="567.5" stroke="#38342D" stroke-width="1.1"/>
+  <text x="42" y="591.5" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.8" fill="#C5BEB2">接下来：WebDAV 增量备份、iOS 端与签名、加密附件。</text>
+  <rect x="42" y="616.5" width="67" height="24" rx="8" fill="#E3F0FF" stroke="#BCD6F8"/><circle cx="52" cy="628.5" r="2.4" fill="#2F80ED"/><text x="59" y="632.6" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.6" font-weight="600" fill="#1B56A8">Flutter</text><rect x="116" y="616.5" width="52" height="24" rx="8" fill="#DDF4F0" stroke="#B3E2D9"/><circle cx="126" cy="628.5" r="2.4" fill="#14B8A6"/><text x="133" y="632.6" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.6" font-weight="600" fill="#0D665C">Dart</text><rect x="175" y="616.5" width="72" height="24" rx="8" fill="#DFF4E1" stroke="#B7E2BD"/><circle cx="185" cy="628.5" r="2.4" fill="#3DDC84"/><text x="192" y="632.6" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.6" font-weight="600" fill="#1D6B32">Android</text>
+  <text x="42" y="656.5" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.6" fill="#978E80">其他作品：lock_box · binance_widget_assistant</text>
 </svg>

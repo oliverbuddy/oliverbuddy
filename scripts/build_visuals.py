@@ -22,6 +22,10 @@ SANS = (
     "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 )
 MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
+SERIF = (
+    "'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', "
+    "'Times New Roman', serif"
+)
 
 # fmt: off
 PALETTES = {
@@ -36,6 +40,8 @@ PALETTES = {
         "icon_bg": "#1E1D1B", "icon_stroke": "#1E1D1B",
         "shadow": "#4A3A1C", "shadow_op": ".22",
         "status": "#2E9E57", "hilite_op": ".20", "stamp_op": ".62",
+        "seal": "#B63A2C", "seal_ink": "#FFF8EC",
+        "sun": "#F1E2BE", "mt_back": "#DCE8F1", "mt_front": "#C4D8E6", "flake": "#9FB7CC",
         "chips": {
             "amber": ("#FCEBC6", "#8A5A0B", "#F0D8A2", "#D99414"),
             "blue": ("#E0EDFF", "#1556B0", "#BDD5F7", "#2F7BF6"),
@@ -54,6 +60,8 @@ PALETTES = {
         "icon_bg": "#302C27", "icon_stroke": "#4C453B",
         "shadow": "#000000", "shadow_op": ".55",
         "status": "#4CC27A", "hilite_op": ".26", "stamp_op": ".68",
+        "seal": "#CE5F4E", "seal_ink": "#FFF3E2",
+        "sun": "#3B3424", "mt_back": "#22303C", "mt_front": "#2D4050", "flake": "#B7CBE0",
         "chips": {
             "amber": ("#3A2E18", "#F4CE86", "#584424", "#E3B15B"),
             "blue": ("#162B45", "#9AC8FF", "#27486F", "#6AA5F5"),
@@ -393,7 +401,7 @@ def cover_desktop(t: str) -> str:
     <g font-family="{SANS}" font-size="15.5" fill="{p["body"]}">
       <text x="84" y="279">我是 Oliver，13 年软件工程经验。</text>
       <text x="84" y="304">做过 Android、iOS、Flutter、Java 后端与 Web 前端，</text>
-      <text x="84" y="329">现在独立开发「小记」，也负责服务端与自动化。</text>
+      <text x="84" y="329">现在独立开发「小记」，负责从客户端到服务端的完整链路。</text>
     </g>
     {chip_row(t, 84, 349, [("13 年经验", "amber"), ("移动端", "blue"), ("服务端", "green"), ("独立开发", "purple")])}
     <line x1="84" y1="395" x2="636" y2="395" stroke="{p["card_stroke"]}" stroke-width="1.2"/>
@@ -434,7 +442,7 @@ def cover_mobile(t: str) -> str:
       <text x="40" y="212">我是 Oliver，13 年软件工程经验。</text>
       <text x="40" y="232">做过 Android / iOS / Flutter /</text>
       <text x="40" y="252">Java 后端与 Web 前端。</text>
-      <text x="40" y="272">现在独立开发「小记」。</text>
+      <text x="40" y="272">现在独立开发「小记」，负责全链路。</text>
     </g>
     {chip_row(t, 40, 286, [("13 年经验", "amber"), ("移动端", "blue"), ("独立开发", "purple")], h=25, fs=11.2, gap=8)}
     <line x1="40" y1="330" x2="350" y2="330" stroke="{p["card_stroke"]}" stroke-width="1.1"/>
@@ -455,43 +463,147 @@ def cover_mobile(t: str) -> str:
 
 
 # --------------------------------------------------------------------------- #
-# 关于
+# 题记：《沁园春·雪》（毛泽东）
 # --------------------------------------------------------------------------- #
-def about_desktop(t: str) -> str:
+POEM_COLS = [
+    "北国风光，千里冰封，万里雪飘。",
+    "望长城内外，惟余莽莽；",
+    "大河上下，顿失滔滔。",
+    "山舞银蛇，原驰蜡象，欲与天公试比高。",
+    "须晴日，看红装素裹，分外妖娆。",
+    "江山如此多娇，引无数英雄竞折腰。",
+    "惜秦皇汉武，略输文采；",
+    "唐宗宋祖，稍逊风骚。",
+    "一代天骄，成吉思汗，只识弯弓射大雕。",
+    "俱往矣，数风流人物，还看今朝。",
+]
+
+POEM_ALT = (
+    "题记：《沁园春·雪》毛泽东。"
+    + "".join(POEM_COLS)
+    + "自勉：写了十三年代码，仍信「数风流人物，还看今朝」。"
+)
+
+SNOW_DESKTOP = [
+    (516, 68, 1.6, 14, -2), (556, 132, 2.1, 18, -8), (602, 46, 1.3, 12, -5),
+    (648, 96, 1.9, 16, -11), (690, 152, 1.4, 20, -4), (736, 54, 2.3, 15, -9),
+    (782, 126, 1.5, 13, -6), (826, 78, 1.8, 17, -12), (868, 144, 2.0, 19, -3),
+    (904, 58, 1.3, 14, -10), (462, 110, 1.7, 16, -1), (622, 174, 1.2, 21, -13),
+    (762, 182, 1.6, 13, -5), (848, 184, 1.5, 18, -8), (528, 168, 1.4, 17, -6),
+    (404, 136, 1.9, 15, -9),
+]
+
+SNOW_MOBILE = [
+    (64, 66, 1.4, 14, -3), (118, 94, 1.8, 17, -9), (170, 58, 1.2, 12, -6),
+    (222, 104, 1.6, 16, -11), (276, 72, 1.9, 18, -2), (324, 112, 1.3, 15, -8),
+    (352, 60, 1.5, 20, -5), (92, 126, 1.5, 13, -10), (250, 132, 1.4, 19, -7),
+    (308, 86, 1.2, 16, -4),
+]
+
+
+def snow_layer(t: str, flakes: list[tuple], dist: int) -> str:
     p = PALETTES[t]
-    w, h = 1012, 304
-    body = "\n  ".join([
+    css = f'''<style>
+    @keyframes snowfall {{
+      0% {{ opacity: 0; transform: translate(0, 0); }}
+      10% {{ opacity: .8; }}
+      85% {{ opacity: .55; }}
+      100% {{ opacity: 0; transform: translate(-20px, {dist}px); }}
+    }}
+    .flake {{ animation: snowfall linear infinite; }}
+    @media (prefers-reduced-motion: reduce) {{
+      .flake {{ animation: none; opacity: .4; }}
+    }}
+  </style>'''
+    dots = []
+    for x, y, r, dur, delay in flakes:
+        dots.append(
+            f'<circle class="flake" cx="{x}" cy="{y}" r="{r}" fill="{p["flake"]}" opacity=".55" '
+            f'style="animation-duration:{dur}s;animation-delay:{delay}s"/>'
+        )
+    return css + "\n  " + "".join(dots)
+
+
+def seal(t: str, x: float, y: float, size: float, rotate: float, fs: float) -> str:
+    p = PALETTES[t]
+    cx = x + size / 2
+    return f'''<g transform="rotate({rotate} {cx} {y + size / 2})">
+    <rect x="{x}" y="{y}" width="{size}" height="{size}" rx="{size * 0.12:.1f}" fill="{p["seal"]}"/>
+    <rect x="{x + size * 0.08:.1f}" y="{y + size * 0.08:.1f}" width="{size * 0.84:.1f}" height="{size * 0.84:.1f}" rx="{size * 0.07:.1f}" stroke="{p["seal_ink"]}" stroke-width="1" opacity=".55"/>
+    <text x="{cx:.1f}" y="{y + size * 0.42:.1f}" text-anchor="middle" font-family="{SERIF}" font-size="{fs}" font-weight="700" fill="{p["seal_ink"]}">今</text>
+    <text x="{cx:.1f}" y="{y + size * 0.8:.1f}" text-anchor="middle" font-family="{SERIF}" font-size="{fs}" font-weight="700" fill="{p["seal_ink"]}">朝</text>
+  </g>'''
+
+
+def poem_desktop(t: str) -> str:
+    p = PALETTES[t]
+    w, h = 1012, 700
+    parts = [
         mat_frame(t, w, h),
-        sheet(t, 34, 28, 944, 248),
+        sheet(t, 34, 28, 944, 644),
         tape(t, 132, 18, 118, 26, -3),
-        kicker(t, 74, 62, "01 · 关于"),
-        f'<text x="74" y="108" font-family="{SANS}" font-size="30" font-weight="700" letter-spacing="-.3" fill="{p["ink"]}">做了十三年软件，从移动端到服务端。</text>',
-        f'<g font-family="{SANS}" font-size="15.2" fill="{p["body"]}">'
-        f'<text x="74" y="154">Android、iOS、Flutter、Java 后端与 Web 前端都做过，现在独立开发「小记」。</text>'
-        f'<text x="74" y="180">偏好本地优先、隐私友好且能长期维护的工具。</text></g>',
-        chip_row(t, 74, 218, [("13 年经验", "amber"), ("移动端", "blue"), ("服务端", "green"), ("独立开发", "purple")]),
-    ])
-    return svg_doc(w, h, "关于：做了十三年软件，从移动端到服务端。Android、iOS、Flutter、Java 后端与 Web 前端都做过。", card_defs(t) + "\n  " + body)
+        f'<rect x="62" y="58" width="888" height="584" rx="5" stroke="{p["card_stroke"]}" stroke-width="1.3"/>',
+        f'<rect x="68" y="64" width="876" height="572" rx="4" stroke="{p["card_stroke"]}" stroke-width="1" opacity=".5"/>',
+        f'<circle cx="306" cy="456" r="96" fill="{p["sun"]}" opacity=".28"/>',
+        f'<circle cx="306" cy="456" r="62" fill="{p["sun"]}" opacity=".8"/>',
+        f'<path d="M62 614 L126 576 L180 600 L242 550 L310 604 L370 574 L434 610 L492 586 L492 642 L62 642 Z" fill="{p["mt_back"]}"/>',
+        f'<path d="M62 628 L112 606 L170 624 L234 596 L298 626 L358 608 L422 630 L476 616 L492 624 L492 642 L62 642 Z" fill="{p["mt_front"]}"/>',
+        f'<path d="M232 562 L242 550 L252 562 L245 558 L239 564 Z" fill="{p["card"]}" opacity=".85"/>',
+        f'<path d="M360 586 L370 574 L381 586 L373 582 L367 588 Z" fill="{p["card"]}" opacity=".8"/>',
+        f'<line x1="452" y1="98" x2="452" y2="574" stroke="{p["card_stroke"]}" stroke-width="1.2" stroke-dasharray="3 6"/>',
+        snow_layer(t, SNOW_DESKTOP, 470),
+        f'<circle cx="99" cy="95" r="4" fill="{p["seal"]}"/>',
+        kicker(t, 111, 99, "01 · 题记"),
+        f'<text x="92" y="164" font-family="{SERIF}" font-size="46" font-weight="700" letter-spacing="1" fill="{p["ink"]}">沁园春·雪</text>',
+        f'<text x="94" y="198" font-family="{SERIF}" font-size="14" letter-spacing="1.5" fill="{p["muted"]}">毛泽东　一九三六年二月</text>',
+        f'<line x1="92" y1="220" x2="342" y2="220" stroke="{p["card_stroke"]}" stroke-width="1.2"/>',
+        seal(t, 92, 244, 56, -3, 18.5),
+        f'<g font-family="{SERIF}" font-size="14.6" fill="{p["body"]}">'
+        f'<text x="164" y="266">写了十三年代码，仍信</text>'
+        f'<text x="164" y="288">「数风流人物，还看今朝」。</text></g>',
+        f'<text x="164" y="314" font-family="{SANS}" font-size="10.6" letter-spacing="1.2" fill="{p["muted"]}">—— 自勉</text>',
+    ]
+    for i, line in enumerate(POEM_COLS):
+        cx = 912 - i * 47
+        parts.append(
+            f'<text x="{cx}" y="112" font-family="{SERIF}" font-size="21" font-weight="500" '
+            f'fill="{p["ink"]}" style="writing-mode:vertical-rl;letter-spacing:4px">{escape(line)}</text>'
+        )
+    body = "\n  ".join(parts)
+    return svg_doc(w, h, POEM_ALT, card_defs(t) + "\n  " + body)
 
 
-def about_mobile(t: str) -> str:
+def poem_mobile(t: str) -> str:
     p = PALETTES[t]
-    w, h = 390, 356
-    body = "\n  ".join([
+    w, h = 390, 544
+    parts = [
         mat_frame(t, w, h, 24),
-        sheet(t, 20, 22, 350, 300, 16),
+        sheet(t, 20, 22, 350, 500, 16),
         tape(t, 92, 13, 92, 22, -3),
-        kicker(t, 42, 54, "01 · 关于"),
-        f'<text x="42" y="94" font-family="{SANS}" font-size="25" font-weight="700" letter-spacing="-.3" fill="{p["ink"]}">做了十三年软件，</text>',
-        f'<text x="42" y="128" font-family="{SANS}" font-size="25" font-weight="700" letter-spacing="-.3" fill="{p["ink"]}">从移动端到服务端。</text>',
-        f'<g font-family="{SANS}" font-size="12.8" fill="{p["body"]}">'
-        f'<text x="42" y="164">Android、iOS、Flutter、Java 后端</text>'
-        f'<text x="42" y="186">与 Web 前端都做过，现在独立开发</text>'
-        f'<text x="42" y="208">「小记」。偏好本地优先、隐私友好</text>'
-        f'<text x="42" y="230">且能长期维护的工具。</text></g>',
-        chip_row(t, 42, 254, [("13 年经验", "amber"), ("移动端", "blue"), ("独立开发", "purple")], h=25, fs=11.2, gap=7),
-    ])
-    return svg_doc(w, h, "关于：做了十三年软件，从移动端到服务端。Android、iOS、Flutter、Java 后端与 Web 前端都做过。", card_defs(t) + "\n  " + body)
+        f'<rect x="36" y="38" width="318" height="468" rx="5" stroke="{p["card_stroke"]}" stroke-width="1.2"/>',
+        f'<rect x="41" y="43" width="308" height="458" rx="4" stroke="{p["card_stroke"]}" stroke-width="1" opacity=".5"/>',
+        snow_layer(t, SNOW_MOBILE, 380),
+        f'<circle cx="62" cy="61" r="3.4" fill="{p["seal"]}"/>',
+        kicker(t, 73, 65, "01 · 题记"),
+        f'<text x="56" y="108" font-family="{SERIF}" font-size="34" font-weight="700" letter-spacing="1.5" fill="{p["ink"]}">沁园春·雪</text>',
+        f'<text x="57" y="132" font-family="{SERIF}" font-size="12" letter-spacing="1" fill="{p["muted"]}">毛泽东　一九三六年二月</text>',
+        f'<line x1="56" y1="148" x2="334" y2="148" stroke="{p["card_stroke"]}" stroke-width="1.1"/>',
+    ]
+    ys = [176, 199.4, 222.8, 246.2, 269.6, 303.0, 326.4, 349.8, 373.2, 396.6]
+    for line, y in zip(POEM_COLS, ys):
+        parts.append(
+            f'<text x="56" y="{y:.1f}" font-family="{SERIF}" font-size="13.8" font-weight="500" fill="{p["ink"]}">{escape(line)}</text>'
+        )
+    parts += [
+        f'<line x1="56" y1="418" x2="334" y2="418" stroke="{p["card_stroke"]}" stroke-width="1.1"/>',
+        seal(t, 56, 434, 44, -3, 14.5),
+        f'<g font-family="{SERIF}" font-size="12.4" fill="{p["body"]}">'
+        f'<text x="110" y="450">写了十三年代码，仍信</text>'
+        f'<text x="110" y="470">「数风流人物，还看今朝」。</text></g>',
+        f'<text x="110" y="488" font-family="{SANS}" font-size="9.8" letter-spacing="1" fill="{p["muted"]}">—— 自勉</text>',
+    ]
+    body = "\n  ".join(parts)
+    return svg_doc(w, h, POEM_ALT, card_defs(t) + "\n  " + body)
 
 
 # --------------------------------------------------------------------------- #
@@ -812,7 +924,7 @@ def contact_desktop(t: str) -> str:
         tape(t, 132, 18, 118, 26, -3),
         kicker(t, 74, 62, "05 · 联系"),
         f'<text x="74" y="104" font-family="{SANS}" font-size="28" font-weight="700" letter-spacing="-.3" fill="{p["ink"]}">联系</text>',
-        f'<text x="74" y="140" font-family="{SANS}" font-size="13.8" fill="{p["body"]}">技术、工具或合作相关的事，欢迎邮件联系。</text>',
+        f'<text x="74" y="140" font-family="{SANS}" font-size="13.8" fill="{p["body"]}">技术交流、工具反馈或合作，欢迎邮件联系。</text>',
         f'<text x="74" y="180" font-family="{MONO}" font-size="21" font-weight="700" fill="{p["accent"]}">qiwei0727@163.com</text>',
         f'<text x="946" y="212" text-anchor="end" font-family="{SANS}" font-size="11.2" fill="{p["muted"]}">封面与卡片均为手写 SVG · 数据每日 11:17 自动同步（不含本主页）</text>',
     ])
@@ -829,7 +941,7 @@ def contact_mobile(t: str) -> str:
         kicker(t, 42, 52, "05 · 联系"),
         f'<text x="42" y="90" font-family="{SANS}" font-size="25" font-weight="700" letter-spacing="-.3" fill="{p["ink"]}">联系</text>',
         f'<g font-family="{SANS}" font-size="12.6" fill="{p["body"]}">'
-        f'<text x="42" y="122">技术、工具或合作相关的事，</text>'
+        f'<text x="42" y="122">技术交流、工具反馈或合作，</text>'
         f'<text x="42" y="142">欢迎邮件联系。</text></g>',
         f'<text x="42" y="180" font-family="{MONO}" font-size="16.5" font-weight="700" fill="{p["accent"]}">qiwei0727@163.com</text>',
         f'<g font-family="{SANS}" font-size="10.8" fill="{p["muted"]}">'
@@ -847,8 +959,8 @@ def build_all(include_works: bool = True) -> dict[str, str]:
     for t in ("light", "dark"):
         outputs[f"assets/cover-desktop-{t}.svg"] = cover_desktop(t)
         outputs[f"assets/cover-mobile-{t}.svg"] = cover_mobile(t)
-        outputs[f"assets/about-desktop-{t}.svg"] = about_desktop(t)
-        outputs[f"assets/about-mobile-{t}.svg"] = about_mobile(t)
+        outputs[f"assets/poem-desktop-{t}.svg"] = poem_desktop(t)
+        outputs[f"assets/poem-mobile-{t}.svg"] = poem_mobile(t)
         outputs[f"assets/toolkit-desktop-{t}.svg"] = toolkit_desktop(t)
         outputs[f"assets/toolkit-mobile-{t}.svg"] = toolkit_mobile(t)
         outputs[f"assets/stats-desktop-{t}.svg"] = stats_desktop(t)
@@ -870,6 +982,10 @@ def main() -> None:
     keep = {Path(rel).name for rel in outputs if rel.startswith("assets/pills/")}
     for old in PILLS_DIR.glob("*.svg"):
         if old.name not in keep:
+            old.unlink()
+    keep_cards = {Path(rel).name for rel in outputs if rel.startswith("assets/") and rel.count("/") == 1}
+    for old in ASSETS.glob("*.svg"):
+        if old.name not in keep_cards:
             old.unlink()
     for rel, content in outputs.items():
         path = ROOT / rel
