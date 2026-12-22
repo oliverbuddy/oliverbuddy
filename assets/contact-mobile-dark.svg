@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="390" height="302" viewBox="0 0 390 302" fill="none" role="img" aria-labelledby="t">
-  <title id="t">联系：技术、工具或合作相关的事，欢迎邮件联系 qiwei0727@163.com。</title>
+  <title id="t">联系：聊技术、谈工具，或一起做点小事——写信即可。qiwei0727@163.com</title>
   <defs>
     <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
       <circle cx="2" cy="2" r="1.25" fill="#2A2723"/>
@@ -16,7 +16,7 @@
   <g transform="rotate(-3 138.0 24.0)"><rect x="92" y="13" width="92" height="22" rx="3" fill="#2E4C76" fill-opacity=".92"/><rect x="92" y="13" width="92" height="22" rx="3" fill="url(#stripes)"/></g>
   <text x="42" y="52" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.6" letter-spacing="1.5" font-weight="600" fill="#978E80">05 · 联系</text>
   <text x="42" y="90" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="700" letter-spacing="-.3" fill="#F3EFE6">联系</text>
-  <g font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.6" fill="#C5BEB2"><text x="42" y="122">技术交流、工具反馈或合作，</text><text x="42" y="142">欢迎邮件联系。</text></g>
+  <g font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.6" fill="#C5BEB2"><text x="42" y="122">聊技术、谈工具，</text><text x="42" y="142">或一起做点小事 —— 写信即可。</text></g>
   <text x="42" y="180" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="16.5" font-weight="700" fill="#7DB2FF">qiwei0727@163.com</text>
   <g font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.8" fill="#978E80"><text x="42" y="214">封面与卡片均为手写 SVG</text><text x="42" y="232">数据每日 11:17 自动同步，不含本主页</text></g>
 </svg>

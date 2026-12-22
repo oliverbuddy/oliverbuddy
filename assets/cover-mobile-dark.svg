@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="390" height="580" viewBox="0 0 390 580" fill="none" role="img" aria-labelledby="t">
-  <title id="t">封面：写了十三年，从移动端到服务端。我是 Oliver，13 年软件工程经验，现在独立开发小记。</title>
+  <title id="t">封面：写了十三年，自掌上，直至云端。我是 Oliver，写代码已十三年。如今独立做小记——一册离线可写、只属于你的笔记。</title>
   <defs>
     <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
       <circle cx="2" cy="2" r="1.25" fill="#2A2723"/>
@@ -26,14 +26,14 @@
     <text x="350" y="97.2" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.4" fill="#978E80"><tspan fill="#4CC27A" font-size="7.6">●</tspan> <tspan id="v-today">2026.12.22 周二</tspan> · 已保存</text>
     <text x="40" y="150" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="33" font-weight="700" letter-spacing="-.4" fill="#F3EFE6">写了十三年，</text>
     <rect x="37" y="172" width="300" height="18" rx="4" fill="#7DB2FF" fill-opacity=".26"/>
-    <text x="40" y="188" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="33" font-weight="700" letter-spacing="-.4" fill="#F3EFE6">从移动端到服务端。</text>
+    <text x="40" y="188" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="33" font-weight="700" letter-spacing="-.4" fill="#F3EFE6">自掌上，直至云端。</text>
     <g font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.6" fill="#C5BEB2">
-      <text x="40" y="212">我是 Oliver，13 年软件工程经验。</text>
-      <text x="40" y="232">做过 Android / iOS / Flutter /</text>
-      <text x="40" y="252">Java 后端与 Web 前端。</text>
-      <text x="40" y="272">现在独立开发「小记」，负责全链路。</text>
+      <text x="40" y="212">我是 Oliver，写代码已十三年。</text>
+      <text x="40" y="232">掌上的界面、云后的服务，都亲手做过；</text>
+      <text x="40" y="252">如今独立做「小记」——</text>
+      <text x="40" y="272">一册离线可写、只属于你的笔记。</text>
     </g>
-    <rect x="40" y="286" width="79" height="25" rx="7" fill="#3A2E18" stroke="#584424"/><circle cx="52" cy="298.5" r="2.4" fill="#E3B15B"/><text x="59" y="302.4" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="600" fill="#F4CE86">13 年经验</text><rect x="127" y="286" width="63" height="25" rx="7" fill="#162B45" stroke="#27486F"/><circle cx="139" cy="298.5" r="2.4" fill="#6AA5F5"/><text x="146" y="302.4" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="600" fill="#9AC8FF">移动端</text><rect x="198" y="286" width="74" height="25" rx="7" fill="#2A2145" stroke="#463A6E"/><circle cx="210" cy="298.5" r="2.4" fill="#9F86F2"/><text x="217" y="302.4" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="600" fill="#C3ACFF">独立开发</text>
+    <rect x="40" y="286" width="58" height="25" rx="7" fill="#3A2E18" stroke="#584424"/><circle cx="52" cy="298.5" r="2.4" fill="#E3B15B"/><text x="59" y="302.4" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="600" fill="#F4CE86">v13.0</text><rect x="106" y="286" width="63" height="25" rx="7" fill="#162B45" stroke="#27486F"/><circle cx="118" cy="298.5" r="2.4" fill="#6AA5F5"/><text x="125" y="302.4" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="600" fill="#9AC8FF">移动端</text><rect x="177" y="286" width="74" height="25" rx="7" fill="#2A2145" stroke="#463A6E"/><circle cx="189" cy="298.5" r="2.4" fill="#9F86F2"/><text x="196" y="302.4" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="600" fill="#C3ACFF">独立开发</text>
     <line x1="40" y1="330" x2="350" y2="330" stroke="#38342D" stroke-width="1.1"/>
     <g font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
       <text x="40" y="348" font-size="9.4" letter-spacing=".5" fill="#978E80">现在在做</text>

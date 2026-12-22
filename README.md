@@ -4,7 +4,7 @@
     <source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="assets/cover-mobile-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/cover-desktop-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/cover-desktop-light.svg">
-    <img src="assets/cover-desktop-light.svg" alt="封面：写了十三年，从移动端到服务端。我是 Oliver，13 年软件工程经验，做过 Android、iOS、Flutter、Java 后端与 Web 前端，现在独立开发小记，负责从客户端到服务端的完整链路。" width="100%">
+    <img src="assets/cover-desktop-light.svg" alt="封面：写了十三年，自掌上，直至云端。我是 Oliver，写了十三年的软件。从掌上的界面到云后的服务，都亲手做过；如今独立做小记——一册离线可写、只属于你的笔记。技术标签：v13.0、Android · iOS · Flutter、Java 后端、Web 前端。" width="100%">
   </picture>
 </p>
 
@@ -24,7 +24,7 @@
     <source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="assets/works-mobile-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/works-desktop-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/works-desktop-light.svg">
-    <img src="assets/works-desktop-light.svg" alt="作品：小记 private_notes，本地优先的 Android Markdown 笔记。无账号、不联网、不同步，内容只以 .md 文件留在设备上；支持应用锁、单篇 AES-256-GCM 加密与截屏保护。" width="100%">
+    <img src="assets/works-desktop-light.svg" alt="作品：小记 private_notes，一册离线可写的 Android Markdown 笔记。无账号、不联网、不同步，字句只落成你自己的 .md 文件；支持应用锁、单篇 AES-256-GCM 加密与截屏守护。" width="100%">
   </picture>
 </p>
 
@@ -66,7 +66,7 @@
     <source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="assets/contact-mobile-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/contact-desktop-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/contact-desktop-light.svg">
-    <img src="assets/contact-desktop-light.svg" alt="联系：技术交流、工具反馈或合作，欢迎邮件联系 qiwei0727@163.com。" width="100%">
+    <img src="assets/contact-desktop-light.svg" alt="联系：聊技术、谈工具，或一起做点小事——写信即可。qiwei0727@163.com。" width="100%">
   </picture>
 </p>
 

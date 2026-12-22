@@ -397,13 +397,13 @@ def cover_desktop(t: str) -> str:
     <text x="636" y="104.2" text-anchor="end" font-family="{MONO}" font-size="11" fill="{p["muted"]}"><tspan fill="{p["status"]}" font-size="8.5">●</tspan> <tspan id="v-today">2026.12.17 周四</tspan> · 已保存</text>
     <text x="84" y="172" font-family="{SANS}" font-size="50" font-weight="700" letter-spacing="-.5" fill="{p["ink"]}">写了十三年，</text>
     <rect x="79" y="202" width="452" height="24" rx="5" fill="{p["accent"]}" fill-opacity="{p["hilite_op"]}"/>
-    <text x="84" y="224" font-family="{SANS}" font-size="50" font-weight="700" letter-spacing="-.5" fill="{p["ink"]}">从移动端到服务端。</text>
+    <text x="84" y="224" font-family="{SANS}" font-size="50" font-weight="700" letter-spacing="-.5" fill="{p["ink"]}">自掌上，直至云端。</text>
     <g font-family="{SANS}" font-size="15.5" fill="{p["body"]}">
-      <text x="84" y="279">我是 Oliver，13 年软件工程经验。</text>
-      <text x="84" y="304">做过 Android、iOS、Flutter、Java 后端与 Web 前端，</text>
-      <text x="84" y="329">现在独立开发「小记」，负责从客户端到服务端的完整链路。</text>
+      <text x="84" y="279">我是 Oliver，写了十三年的软件。</text>
+      <text x="84" y="304">从掌上的界面到云后的服务，都亲手做过；</text>
+      <text x="84" y="329">如今独立做「小记」——一册离线可写、只属于你的笔记。</text>
     </g>
-    {chip_row(t, 84, 349, [("13 年经验", "amber"), ("移动端", "blue"), ("服务端", "green"), ("独立开发", "purple")])}
+    {chip_row(t, 84, 349, [("v13.0", "amber"), ("Android · iOS · Flutter", "blue"), ("Java 后端", "green"), ("Web 前端", "purple")])}
     <line x1="84" y1="395" x2="636" y2="395" stroke="{p["card_stroke"]}" stroke-width="1.2"/>
     <g font-family="{SANS}">
       <text x="84" y="417" font-size="10.5" letter-spacing=".6" fill="{p["muted"]}">现在在做</text>
@@ -422,7 +422,7 @@ def cover_desktop(t: str) -> str:
   {sticky_note(t, 702, 204, 246, 148, 3.2, False)}
   {stamp(t, 884, 414, 50, "desktop")}'''
     body = cover_defs(t) + "\n  " + strips + "\n  " + card + "\n  " + decor
-    return svg_doc(w, h, "封面：写了十三年，从移动端到服务端。我是 Oliver，13 年软件工程经验，做过 Android、iOS、Flutter、Java 后端与 Web 前端，现在独立开发小记。", body)
+    return svg_doc(w, h, "封面：写了十三年，自掌上，直至云端。我是 Oliver，写了十三年的软件。从掌上的界面到云后的服务，都亲手做过；如今独立做小记——一册离线可写、只属于你的笔记。", body)
 
 
 def cover_mobile(t: str) -> str:
@@ -437,14 +437,14 @@ def cover_mobile(t: str) -> str:
     <text x="350" y="97.2" text-anchor="end" font-family="{MONO}" font-size="9.4" fill="{p["muted"]}"><tspan fill="{p["status"]}" font-size="7.6">●</tspan> <tspan id="v-today">2026.12.17 周四</tspan> · 已保存</text>
     <text x="40" y="150" font-family="{SANS}" font-size="33" font-weight="700" letter-spacing="-.4" fill="{p["ink"]}">写了十三年，</text>
     <rect x="37" y="172" width="300" height="18" rx="4" fill="{p["accent"]}" fill-opacity="{p["hilite_op"]}"/>
-    <text x="40" y="188" font-family="{SANS}" font-size="33" font-weight="700" letter-spacing="-.4" fill="{p["ink"]}">从移动端到服务端。</text>
+    <text x="40" y="188" font-family="{SANS}" font-size="33" font-weight="700" letter-spacing="-.4" fill="{p["ink"]}">自掌上，直至云端。</text>
     <g font-family="{SANS}" font-size="12.6" fill="{p["body"]}">
-      <text x="40" y="212">我是 Oliver，13 年软件工程经验。</text>
-      <text x="40" y="232">做过 Android / iOS / Flutter /</text>
-      <text x="40" y="252">Java 后端与 Web 前端。</text>
-      <text x="40" y="272">现在独立开发「小记」，负责全链路。</text>
+      <text x="40" y="212">我是 Oliver，写代码已十三年。</text>
+      <text x="40" y="232">掌上的界面、云后的服务，都亲手做过；</text>
+      <text x="40" y="252">如今独立做「小记」——</text>
+      <text x="40" y="272">一册离线可写、只属于你的笔记。</text>
     </g>
-    {chip_row(t, 40, 286, [("13 年经验", "amber"), ("移动端", "blue"), ("独立开发", "purple")], h=25, fs=11.2, gap=8)}
+    {chip_row(t, 40, 286, [("v13.0", "amber"), ("移动端", "blue"), ("独立开发", "purple")], h=25, fs=11.2, gap=8)}
     <line x1="40" y1="330" x2="350" y2="330" stroke="{p["card_stroke"]}" stroke-width="1.1"/>
     <g font-family="{SANS}">
       <text x="40" y="348" font-size="9.4" letter-spacing=".5" fill="{p["muted"]}">现在在做</text>
@@ -459,7 +459,7 @@ def cover_mobile(t: str) -> str:
   {sticky_note(t, 198, 404, 176, 118, 2.8, True)}
   {stamp(t, 78, 512, 42, "mobile")}'''
     body = cover_defs(t) + "\n  " + strips + "\n  " + card + "\n  " + decor
-    return svg_doc(w, h, "封面：写了十三年，从移动端到服务端。我是 Oliver，13 年软件工程经验，现在独立开发小记。", body)
+    return svg_doc(w, h, "封面：写了十三年，自掌上，直至云端。我是 Oliver，写代码已十三年。如今独立做小记——一册离线可写、只属于你的笔记。", body)
 
 
 # --------------------------------------------------------------------------- #
@@ -617,8 +617,8 @@ def toolkit_desktop(t: str) -> str:
         sheet(t, 34, 28, 944, 296),
         tape(t, 132, 18, 118, 26, -3),
         kicker(t, 74, 62, "03 · 技术栈"),
-        f'<text x="74" y="102" font-family="{SANS}" font-size="28" font-weight="700" letter-spacing="-.3" fill="{p["ink"]}">日常使用的工具</text>',
-        f'<text x="946" y="100" text-anchor="end" font-family="{SANS}" font-size="12.8" fill="{p["muted"]}">按问题选型，不限语言</text>',
+        f'<text x="74" y="102" font-family="{SANS}" font-size="28" font-weight="700" letter-spacing="-.3" fill="{p["ink"]}">案头常用的工具</text>',
+        f'<text x="946" y="100" text-anchor="end" font-family="{SANS}" font-size="12.8" fill="{p["muted"]}">因问题而择，不为语言所限</text>',
     ]
     ys = [150, 190, 230, 270]
     for (label, pills), y in zip(TOOLKIT_ROWS, ys):
@@ -634,8 +634,8 @@ def toolkit_mobile(t: str) -> str:
     x, right = 42, 348
     parts = [
         kicker(t, x, 52, "03 · 技术栈"),
-        f'<text x="{x}" y="90" font-family="{SANS}" font-size="25" font-weight="700" letter-spacing="-.3" fill="{p["ink"]}">日常使用的工具</text>',
-        f'<text x="{x}" y="112" font-family="{SANS}" font-size="12" fill="{p["muted"]}">按问题选型，不限语言</text>',
+        f'<text x="{x}" y="90" font-family="{SANS}" font-size="25" font-weight="700" letter-spacing="-.3" fill="{p["ink"]}">案头常用的工具</text>',
+        f'<text x="{x}" y="112" font-family="{SANS}" font-size="12" fill="{p["muted"]}">因问题而择，不为语言所限</text>',
     ]
     cursor = 138
     for label, pills in TOOLKIT_ROWS:
@@ -924,11 +924,11 @@ def contact_desktop(t: str) -> str:
         tape(t, 132, 18, 118, 26, -3),
         kicker(t, 74, 62, "05 · 联系"),
         f'<text x="74" y="104" font-family="{SANS}" font-size="28" font-weight="700" letter-spacing="-.3" fill="{p["ink"]}">联系</text>',
-        f'<text x="74" y="140" font-family="{SANS}" font-size="13.8" fill="{p["body"]}">技术交流、工具反馈或合作，欢迎邮件联系。</text>',
+        f'<text x="74" y="140" font-family="{SANS}" font-size="13.8" fill="{p["body"]}">聊技术、谈工具，或一起做点小事——写信即可。</text>',
         f'<text x="74" y="180" font-family="{MONO}" font-size="21" font-weight="700" fill="{p["accent"]}">qiwei0727@163.com</text>',
         f'<text x="946" y="212" text-anchor="end" font-family="{SANS}" font-size="11.2" fill="{p["muted"]}">封面与卡片均为手写 SVG · 数据每日 11:17 自动同步（不含本主页）</text>',
     ])
-    return svg_doc(w, h, "联系：技术、工具或合作相关的事，欢迎邮件联系 qiwei0727@163.com。", card_defs(t) + "\n  " + body)
+    return svg_doc(w, h, "联系：聊技术、谈工具，或一起做点小事——写信即可。qiwei0727@163.com", card_defs(t) + "\n  " + body)
 
 
 def contact_mobile(t: str) -> str:
@@ -941,14 +941,14 @@ def contact_mobile(t: str) -> str:
         kicker(t, 42, 52, "05 · 联系"),
         f'<text x="42" y="90" font-family="{SANS}" font-size="25" font-weight="700" letter-spacing="-.3" fill="{p["ink"]}">联系</text>',
         f'<g font-family="{SANS}" font-size="12.6" fill="{p["body"]}">'
-        f'<text x="42" y="122">技术交流、工具反馈或合作，</text>'
-        f'<text x="42" y="142">欢迎邮件联系。</text></g>',
+        f'<text x="42" y="122">聊技术、谈工具，</text>'
+        f'<text x="42" y="142">或一起做点小事 —— 写信即可。</text></g>',
         f'<text x="42" y="180" font-family="{MONO}" font-size="16.5" font-weight="700" fill="{p["accent"]}">qiwei0727@163.com</text>',
         f'<g font-family="{SANS}" font-size="10.8" fill="{p["muted"]}">'
         f'<text x="42" y="214">封面与卡片均为手写 SVG</text>'
         f'<text x="42" y="232">数据每日 11:17 自动同步，不含本主页</text></g>',
     ])
-    return svg_doc(w, h, "联系：技术、工具或合作相关的事，欢迎邮件联系 qiwei0727@163.com。", card_defs(t) + "\n  " + body)
+    return svg_doc(w, h, "联系：聊技术、谈工具，或一起做点小事——写信即可。qiwei0727@163.com", card_defs(t) + "\n  " + body)
 
 
 # --------------------------------------------------------------------------- #
