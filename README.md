@@ -4,7 +4,7 @@
     <source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="assets/cover-mobile-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/cover-desktop-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/cover-desktop-light.svg">
-    <img src="assets/cover-desktop-light.svg" alt="封面：我写软件，也替人守一页安静。我是 Oliver。爱做安静、耐用、离了网络也能活的小东西。做过应用、组件与服务，如今把偏爱都收进小记——一册不登录、不联网的笔记；字落在自己的硬盘上，才算真的写下。标签：v13.0、独立开发、本地优先、写字的人。" width="100%">
+    <img src="assets/cover-desktop-light.svg" alt="封面：我写软件，也替人守一页安静。我是 Oliver。给音箱、耳机、手表和投影仪写过指令，在蓝牙与 MQTT 之间调过设备，也把模型与智能体落到地上；偏爱的仍是把复杂藏好，留一件顺手、耐用的小东西。标签：v13.0、物联网、AI、写字的人。" width="100%">
   </picture>
 </p>
 
@@ -24,7 +24,7 @@
     <source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="assets/toolkit-mobile-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/toolkit-desktop-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/toolkit-desktop-light.svg">
-    <img src="assets/toolkit-desktop-light.svg" alt="技术栈：移动端 Android、iOS、Flutter、Dart、Kotlin；服务端 Java、Python；前端 Web 前端、JavaScript；工程 Git、GitHub Actions、Docker。" width="100%">
+    <img src="assets/toolkit-desktop-light.svg" alt="技术栈：移动与前端 Android、iOS、Flutter、Dart、小程序、Web 前端；后端 Java、Go、Node.js、Python；物联网 蓝牙 BLE、MQTT、设备配网、OTA；AI AI 应用、AI 部署、AI Agent；工程 Git、GitHub Actions、Docker。" width="100%">
   </picture>
 </p>
 

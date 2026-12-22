@@ -76,20 +76,29 @@ PILLS = [
     ("ios", "iOS", "#ECE9E2", "#3A352C", "#DAD3C4", "#6E6658"),
     ("flutter", "Flutter", "#E3F0FF", "#1B56A8", "#BCD6F8", "#2F80ED"),
     ("dart", "Dart", "#DDF4F0", "#0D665C", "#B3E2D9", "#14B8A6"),
-    ("kotlin", "Kotlin", "#ECE6FF", "#4A2DA8", "#D5C9FA", "#7F5AF0"),
-    ("java", "Java", "#FFE9D6", "#8F4712", "#F4CDAC", "#E07B39"),
-    ("python", "Python", "#E3F2DC", "#28632B", "#C0E2B7", "#3C8C40"),
+    ("miniprogram", "小程序", "#E3F5E8", "#1E6B3A", "#B9E3C6", "#3FAE5A"),
     ("web", "Web 前端", "#DDF3F6", "#0E6270", "#B4E1E8", "#18A5B8"),
-    ("javascript", "JavaScript", "#FDF0C8", "#775800", "#F1DB96", "#E0A800"),
+    ("java", "Java", "#FFE9D6", "#8F4712", "#F4CDAC", "#E07B39"),
+    ("go", "Go", "#DFF4F7", "#0E5F73", "#B3E2EA", "#00ADD8"),
+    ("nodejs", "Node.js", "#E6F5E1", "#2E5E1F", "#C2E3B7", "#5FA04E"),
+    ("python", "Python", "#E3F2DC", "#28632B", "#C0E2B7", "#3C8C40"),
+    ("ble", "蓝牙 BLE", "#E6EEFF", "#2748A8", "#C2D1F8", "#3B6FF5"),
+    ("mqtt", "MQTT", "#EDE5FF", "#5733A8", "#D2C2F5", "#8054E8"),
+    ("provisioning", "设备配网", "#FFEBDC", "#8A4A10", "#F5CDB0", "#E08A3C"),
+    ("ota", "OTA", "#DFF3EE", "#0F615A", "#B4E1D8", "#1FA795"),
+    ("ai-app", "AI 应用", "#FFE8F0", "#9C2A5C", "#F6C4D8", "#E0558D"),
+    ("ai-deploy", "AI 部署", "#E8ECFF", "#2C3F9E", "#C5CDF7", "#5269E8"),
+    ("ai-agent", "AI Agent", "#F3E8FF", "#5A2A9E", "#DCC4F5", "#9558E8"),
     ("git", "Git", "#FDE7DC", "#96411C", "#F6C9B3", "#F05033"),
     ("github-actions", "GitHub Actions", "#E6EDF5", "#264B6B", "#C4D5E6", "#2F81F7"),
     ("docker", "Docker", "#DDEDFB", "#165D8C", "#B3D6F0", "#2496ED"),
 ]
 
 TOOLKIT_ROWS = [
-    ("移动端", ["Android", "iOS", "Flutter", "Dart", "Kotlin"]),
-    ("服务端", ["Java", "Python"]),
-    ("前端", ["Web 前端", "JavaScript"]),
+    ("移动与前端", ["Android", "iOS", "Flutter", "Dart", "小程序", "Web 前端"]),
+    ("后端", ["Java", "Go", "Node.js", "Python"]),
+    ("物联网", ["蓝牙 BLE", "MQTT", "设备配网", "OTA"]),
+    ("AI", ["AI 应用", "AI 部署", "AI Agent"]),
     ("工程", ["Git", "GitHub Actions", "Docker"]),
 ]
 
@@ -269,7 +278,7 @@ def sticky_note(t: str, tx: float, ty: float, w: float, h: float, angle: float, 
     else:
         title_fs, row_fs, box, row_x, text_x, rows, title_y = 13.0, 14.0, 17, 18, 44, (46, 75, 104), 33
     rows_svg = []
-    items = [("Android 端", True), ("WebDAV 备份", False), ("iOS 端", False)]
+    items = [("读厚一本书", True), ("写瘦一段码", True), ("去远处看看", False)]
     for (label, done), ry in zip(items, rows):
         r = 4.5 if not mobile else 3.8
         box_svg = (
@@ -287,7 +296,7 @@ def sticky_note(t: str, tx: float, ty: float, w: float, h: float, angle: float, 
         )
     return f'''<g transform="translate({tx} {ty}) rotate({angle})">
     <rect x="0" y="0" width="{w}" height="{h}" rx="5" fill="{p["sticky"]}" stroke="{p["sticky_stroke"]}" filter="url(#stickyShadow)"/>
-    <text x="{row_x + 2}" y="{title_y}" font-family="{SANS}" font-size="{title_fs}" font-weight="700" fill="{p["sticky_ink"]}">近期计划</text>
+    <text x="{row_x + 2}" y="{title_y}" font-family="{SANS}" font-size="{title_fs}" font-weight="700" fill="{p["sticky_ink"]}">近期小愿</text>
     {''.join(rows_svg)}
   </g>'''
 
@@ -388,39 +397,30 @@ def cover_desktop(t: str) -> str:
     w, h = 1012, 512
     strips = f'<rect x="2" y="2" width="1008" height="508" rx="26" fill="{p["mat"]}" stroke="{p["mat_stroke"]}" stroke-width="1.5"/><rect x="2" y="2" width="1008" height="508" rx="26" fill="url(#dots)"/>'
     card = f'''<g transform="rotate(-1.3 348 258)">
-    <rect x="46" y="64" width="628" height="398" rx="18" fill="{p["card"]}" stroke="{p["card_stroke"]}" filter="url(#cardShadow)"/>
+    <rect x="46" y="64" width="628" height="366" rx="18" fill="{p["card"]}" stroke="{p["card_stroke"]}" filter="url(#cardShadow)"/>
     {tape(t, 164, 49, 132, 30, -3)}
     <rect x="84" y="88" width="96" height="24" rx="7" fill="{p["soft"]}"/>
-    <text x="132" y="104.6" text-anchor="middle" font-family="{SANS}" font-size="11.5" font-weight="600" fill="{p["soft_ink"]}">小记 · 公开版</text>
+    <text x="132" y="104.6" text-anchor="middle" font-family="{SANS}" font-size="11.5" font-weight="600" fill="{p["soft_ink"]}">手帐 · 公开版</text>
     <text x="636" y="104.2" text-anchor="end" font-family="{MONO}" font-size="11" fill="{p["muted"]}"><tspan fill="{p["status"]}" font-size="8.5">●</tspan> <tspan id="v-today">2026.12.17 周四</tspan> · 已保存</text>
     <text x="84" y="172" font-family="{SANS}" font-size="50" font-weight="700" letter-spacing="-.5" fill="{p["ink"]}">我写软件，</text>
     <rect x="79" y="202" width="452" height="24" rx="5" fill="{p["accent"]}" fill-opacity="{p["hilite_op"]}"/>
     <text x="84" y="224" font-family="{SANS}" font-size="50" font-weight="700" letter-spacing="-.5" fill="{p["ink"]}">也替人守一页安静。</text>
     <g font-family="{SANS}" font-size="15.5" fill="{p["body"]}">
-      <text x="84" y="279">我是 Oliver。爱做安静、耐用、离了网络也能活的小东西。</text>
-      <text x="84" y="304">做过应用、组件与服务，如今把偏爱都收进「小记」——</text>
-      <text x="84" y="329">一册不登录、不联网的笔记；字落在自己的硬盘上，才算真的写下。</text>
+      <text x="84" y="279">我是 Oliver。给音箱、耳机、手表和投影仪写过指令，</text>
+      <text x="84" y="304">在蓝牙与 MQTT 之间调过设备，也把模型与智能体落到地上；</text>
+      <text x="84" y="329">偏爱的仍是把复杂藏好，留一件顺手、耐用的小东西。</text>
     </g>
-    {chip_row(t, 84, 349, [("v13.0", "amber"), ("独立开发", "blue"), ("本地优先", "green"), ("写字的人", "purple")])}
-    <line x1="84" y1="395" x2="636" y2="395" stroke="{p["card_stroke"]}" stroke-width="1.2"/>
-    <g font-family="{SANS}">
-      <text x="84" y="417" font-size="10.5" letter-spacing=".6" fill="{p["muted"]}">现在在做</text>
-      <text x="292" y="417" font-size="10.5" letter-spacing=".6" fill="{p["muted"]}">主力语言</text>
-      <text x="480" y="417" font-size="10.5" letter-spacing=".6" fill="{p["muted"]}">最近更新</text>
-      <text id="v-building" x="84" y="440" font-size="14" font-weight="700" fill="{p["ink"]}">private_notes</text>
-      <text id="v-stack" x="292" y="440" font-size="14" font-weight="700" fill="{p["ink"]}">DART</text>
-      <text id="v-updated" x="480" y="440" font-size="14" font-weight="700" fill="{p["ink"]}">2026.12.14</text>
-    </g>
+    {chip_row(t, 84, 349, [("v13.0", "amber"), ("物联网", "blue"), ("AI", "green"), ("写字的人", "purple")])}
   </g>'''
     decor = f'''{tool_icon(t, 782, 54, 1, 5)}
   <g transform="rotate(4 851 180)">
     <rect x="804" y="166" width="94" height="28" rx="9" fill="{p["chips"]["amber"][0]}" stroke="{p["chips"]["amber"][2]}"/>
-    <text x="851" y="185" text-anchor="middle" font-family="{SANS}" font-size="12.3" font-weight="600" fill="{p["chips"]["amber"][1]}">小记 · 作者</text>
+    <text x="851" y="185" text-anchor="middle" font-family="{SANS}" font-size="12.3" font-weight="600" fill="{p["chips"]["amber"][1]}">写软件的人</text>
   </g>
   {sticky_note(t, 702, 204, 246, 148, 3.2, False)}
   {stamp(t, 884, 414, 50, "desktop")}'''
     body = cover_defs(t) + "\n  " + strips + "\n  " + card + "\n  " + decor
-    return svg_doc(w, h, "封面：我写软件，也替人守一页安静。我是 Oliver。爱做安静、耐用、离了网络也能活的小东西。做过应用、组件与服务，如今把偏爱都收进小记——一册不登录、不联网的笔记；字落在自己的硬盘上，才算真的写下。", body)
+    return svg_doc(w, h, "封面：我写软件，也替人守一页安静。我是 Oliver。给音箱、耳机、手表和投影仪写过指令，在蓝牙与 MQTT 之间调过设备，也把模型与智能体落到地上；偏爱的仍是把复杂藏好，留一件顺手、耐用的小东西。标签：v13.0、物联网、AI、写字的人。", body)
 
 
 def cover_mobile(t: str) -> str:
@@ -428,36 +428,27 @@ def cover_mobile(t: str) -> str:
     w, h = 390, 580
     strips = f'<rect x="2" y="2" width="386" height="576" rx="24" fill="{p["mat"]}" stroke="{p["mat_stroke"]}" stroke-width="1.4"/><rect x="2" y="2" width="386" height="576" rx="24" fill="url(#dots)"/>'
     card = f'''<g transform="rotate(-.9 195 245)">
-    <rect x="18" y="58" width="354" height="372" rx="16" fill="{p["card"]}" stroke="{p["card_stroke"]}" filter="url(#cardShadow)"/>
+    <rect x="18" y="58" width="354" height="300" rx="16" fill="{p["card"]}" stroke="{p["card_stroke"]}" filter="url(#cardShadow)"/>
     {tape(t, 62, 43, 96, 23, -3)}
     <rect x="40" y="82" width="86" height="21" rx="6" fill="{p["soft"]}"/>
-    <text x="83" y="96.6" text-anchor="middle" font-family="{SANS}" font-size="10.2" font-weight="600" fill="{p["soft_ink"]}">小记 · 公开版</text>
-    <text x="350" y="97.2" text-anchor="end" font-family="{MONO}" font-size="9.4" fill="{p["muted"]}"><tspan fill="{p["status"]}" font-size="7.6">●</tspan> <tspan id="v-today">2026.12.17 周四</tspan> · 已保存</text>
+    <text x="83" y="96.6" text-anchor="middle" font-family="{SANS}" font-size="10.2" font-weight="600" fill="{p["soft_ink"]}">手帐 · 公开版</text>
+    <text x="304" y="97.2" text-anchor="end" font-family="{MONO}" font-size="9.4" fill="{p["muted"]}"><tspan fill="{p["status"]}" font-size="7.6">●</tspan> <tspan id="v-today">2026.12.17 周四</tspan> · 已保存</text>
     <text x="40" y="150" font-family="{SANS}" font-size="33" font-weight="700" letter-spacing="-.4" fill="{p["ink"]}">我写软件，</text>
     <rect x="37" y="172" width="300" height="18" rx="4" fill="{p["accent"]}" fill-opacity="{p["hilite_op"]}"/>
     <text x="40" y="188" font-family="{SANS}" font-size="33" font-weight="700" letter-spacing="-.4" fill="{p["ink"]}">也替人守一页安静。</text>
     <g font-family="{SANS}" font-size="12.6" fill="{p["body"]}">
-      <text x="40" y="212">我是 Oliver。爱做安静、耐用、</text>
-      <text x="40" y="232">离网也能活的小东西。如今把偏爱</text>
-      <text x="40" y="252">都收进「小记」：一册不登录、不联网</text>
-      <text x="40" y="272">的笔记；字落在自己硬盘，才算写下。</text>
+      <text x="40" y="212">我是 Oliver。给音箱、耳机、投影仪</text>
+      <text x="40" y="232">和手表写过指令；在蓝牙与 MQTT 间</text>
+      <text x="40" y="252">调过设备，也让模型与智能体落地。</text>
+      <text x="40" y="272">偏爱把复杂藏好，留一件顺手耐用的小东西。</text>
     </g>
-    {chip_row(t, 40, 286, [("v13.0", "amber"), ("本地优先", "blue"), ("写字的人", "purple")], h=25, fs=11.2, gap=8)}
-    <line x1="40" y1="330" x2="350" y2="330" stroke="{p["card_stroke"]}" stroke-width="1.1"/>
-    <g font-family="{SANS}">
-      <text x="40" y="348" font-size="9.4" letter-spacing=".5" fill="{p["muted"]}">现在在做</text>
-      <text x="150" y="348" font-size="9.4" letter-spacing=".5" fill="{p["muted"]}">主力语言</text>
-      <text x="250" y="348" font-size="9.4" letter-spacing=".5" fill="{p["muted"]}">最近更新</text>
-      <text id="v-building" x="40" y="367" font-size="11.8" font-weight="700" fill="{p["ink"]}">private_notes</text>
-      <text id="v-stack" x="150" y="367" font-size="11.8" font-weight="700" fill="{p["ink"]}">DART</text>
-      <text id="v-updated" x="250" y="367" font-size="11.8" font-weight="700" fill="{p["ink"]}">2026.12.14</text>
-    </g>
+    {chip_row(t, 40, 286, [("v13.0", "amber"), ("物联网", "blue"), ("AI", "green")], h=25, fs=11.2, gap=8)}
   </g>'''
     decor = f'''{tool_icon(t, 320, 96, 0.66, 7)}
   {sticky_note(t, 198, 404, 176, 118, 2.8, True)}
   {stamp(t, 78, 512, 42, "mobile")}'''
     body = cover_defs(t) + "\n  " + strips + "\n  " + card + "\n  " + decor
-    return svg_doc(w, h, "封面：我写软件，也替人守一页安静。我是 Oliver。爱做安静、耐用、离了网络也能活的小东西。如今把偏爱都收进小记——一册不登录、不联网的笔记；字落在自己的硬盘上，才算真的写下。", body)
+    return svg_doc(w, h, "封面：我写软件，也替人守一页安静。我是 Oliver。给音箱、耳机、手表和投影仪写过指令，在蓝牙与 MQTT 之间调过设备，也让模型与智能体落到地上；偏爱把复杂藏好，留一件顺手耐用的小东西。标签：v13.0、物联网、AI。", body)
 
 
 # --------------------------------------------------------------------------- #
@@ -609,21 +600,21 @@ def poem_mobile(t: str) -> str:
 # --------------------------------------------------------------------------- #
 def toolkit_desktop(t: str) -> str:
     p = PALETTES[t]
-    w, h = 1012, 352
+    w, h = 1012, 392
     parts = [
         mat_frame(t, w, h),
-        sheet(t, 34, 28, 944, 296),
+        sheet(t, 34, 28, 944, 336),
         tape(t, 132, 18, 118, 26, -3),
         kicker(t, 74, 62, "02 · 技术栈"),
-        f'<text x="74" y="102" font-family="{SANS}" font-size="28" font-weight="700" letter-spacing="-.3" fill="{p["ink"]}">案头常用的工具</text>',
-        f'<text x="946" y="100" text-anchor="end" font-family="{SANS}" font-size="12.8" fill="{p["muted"]}">因问题而择，不为语言所限</text>',
+        f'<text x="74" y="102" font-family="{SANS}" font-size="28" font-weight="700" letter-spacing="-.3" fill="{p["ink"]}">键盘到过的地方</text>',
+        f'<text x="946" y="100" text-anchor="end" font-family="{SANS}" font-size="12.8" fill="{p["muted"]}">从设备到智能体，因问题而择</text>',
     ]
-    ys = [150, 190, 230, 270]
+    ys = [146, 184, 222, 260, 298]
     for (label, pills), y in zip(TOOLKIT_ROWS, ys):
         parts.append(f'<text x="74" y="{y + 16}" font-family="{SANS}" font-size="13" font-weight="600" fill="{p["muted"]}">{label}</text>')
         flow, _ = pills_flow(t, pills, 168, y, 946, h=24, fs=12, gap=8)
         parts.append(flow)
-    return svg_doc(w, h, "技术栈：移动端 Android、iOS、Flutter、Dart、Kotlin；服务端 Java、Python；前端 Web 前端、JavaScript；工程 Git、GitHub Actions、Docker。", card_defs(t) + "\n  " + "\n  ".join(parts))
+    return svg_doc(w, h, "技术栈：移动与前端 Android、iOS、Flutter、Dart、小程序、Web 前端；后端 Java、Go、Node.js、Python；物联网 蓝牙 BLE、MQTT、设备配网、OTA；AI AI 应用、AI 部署、AI Agent；工程 Git、GitHub Actions、Docker。", card_defs(t) + "\n  " + "\n  ".join(parts))
 
 
 def toolkit_mobile(t: str) -> str:
@@ -632,8 +623,8 @@ def toolkit_mobile(t: str) -> str:
     x, right = 42, 348
     parts = [
         kicker(t, x, 52, "02 · 技术栈"),
-        f'<text x="{x}" y="90" font-family="{SANS}" font-size="25" font-weight="700" letter-spacing="-.3" fill="{p["ink"]}">案头常用的工具</text>',
-        f'<text x="{x}" y="112" font-family="{SANS}" font-size="12" fill="{p["muted"]}">因问题而择，不为语言所限</text>',
+        f'<text x="{x}" y="90" font-family="{SANS}" font-size="25" font-weight="700" letter-spacing="-.3" fill="{p["ink"]}">键盘到过的地方</text>',
+        f'<text x="{x}" y="112" font-family="{SANS}" font-size="12" fill="{p["muted"]}">从设备到智能体，因问题而择</text>',
     ]
     cursor = 138
     for label, pills in TOOLKIT_ROWS:
@@ -650,7 +641,7 @@ def toolkit_mobile(t: str) -> str:
         tape(t, 92, 13, 92, 22, -3),
         *parts,
     ])
-    return svg_doc(w, h, "技术栈：移动端 Android、iOS、Flutter、Dart、Kotlin；服务端 Java、Python；前端 Web 前端、JavaScript；工程 Git、GitHub Actions、Docker。", card_defs(t) + "\n  " + body)
+    return svg_doc(w, h, "技术栈：移动与前端 Android、iOS、Flutter、Dart、小程序、Web 前端；后端 Java、Go、Node.js、Python；物联网 蓝牙 BLE、MQTT、设备配网、OTA；AI AI 应用、AI 部署、AI Agent；工程 Git、GitHub Actions、Docker。", card_defs(t) + "\n  " + body)
 
 
 # --------------------------------------------------------------------------- #

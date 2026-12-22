@@ -69,30 +69,6 @@ def load_repos(username: str) -> list[dict]:
     return repos
 
 
-def current_project(repos: list[dict], username: str) -> dict | None:
-    """封面「现在在做」取最近推送的有描述的公开仓库，没有则留空。"""
-    picked = []
-    for repo in repos:
-        name = str(repo.get("name") or "")
-        if repo.get("private") or repo.get("fork") or repo.get("archived"):
-            continue
-        if int(repo.get("size") or 0) <= 0:
-            continue
-        if name.lower() == username.lower():
-            continue
-        if not str(repo.get("description") or "").strip():
-            continue
-        picked.append(repo)
-    if not picked:
-        return None
-    picked.sort(key=lambda r: str(r.get("pushed_at") or ""), reverse=True)
-    return picked[0]
-
-
-def clean(text) -> str:
-    return " ".join(str(text or "").split())
-
-
 def today_label() -> str:
     try:
         from zoneinfo import ZoneInfo
@@ -129,20 +105,10 @@ def compute_stats(user: dict, repos: list[dict]) -> dict:
     }
 
 
-def cover_ids(stats: dict, project: dict | None, cfg: dict) -> dict[str, str]:
-    """封面里要回填的文本：正在做的项目、主力语言、起始年份、最近更新、今天的日期。"""
-    building = clean(project.get("name")) if project else "—"
-    if len(building) > 18:
-        building = building[:17].rstrip() + "…"
-    lang = stats["lang"].upper()
-    if len(lang) > 10:
-        lang = lang[:10].rstrip() + "…"
-    since = str(cfg.get("career_start") or "") or "—"
+def cover_ids(cfg: dict) -> dict[str, str]:
+    """封面里要回填的文本：起始年份与今天的日期。"""
     return {
-        "v-building": building,
-        "v-stack": lang,
-        "v-since": since,
-        "v-updated": stats["updated"],
+        "v-since": str(cfg.get("career_start") or "") or "—",
         "v-today": today_label(),
     }
 
@@ -186,11 +152,10 @@ def main() -> None:
 
     user = api_get(f"/users/{username}")
     repos = load_repos(username)
-    project = current_project(repos, username)
     stats = compute_stats(user, repos)
 
     changes: list[str] = []
-    cover = cover_ids(stats, project, cfg)
+    cover = cover_ids(cfg)
     for name in COVER_FILES:
         if update_svg(ROOT / "assets" / name, cover):
             changes.append(f"assets/{name}")
