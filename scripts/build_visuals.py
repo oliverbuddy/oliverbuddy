@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""生成主页的整套纸感卡片：封面、题记、技术栈、联系。
+"""生成主页的整套纸感卡片：封面、题记、技术栈、提交记录、联系。
 
 设计 token（配色、字体、圆角）集中在本文件顶部；改主题只改 token，
 再运行 `python3 scripts/build_visuals.py` 重新产出 assets/ 下的 SVG。
-封面的日期与起始年由 sync_profile.py 回填。
+封面的日期/起始年与提交记录卡由 sync_profile.py 回填。
 """
 from __future__ import annotations
 
@@ -39,6 +39,7 @@ PALETTES = {
         "shadow": "#4A3A1C", "shadow_op": ".22",
         "status": "#2E9E57", "hilite_op": ".20", "stamp_op": ".62",
         "seal": "#B63A2C", "seal_ink": "#FFF8EC",
+        "rec": ["#EFE8DA", "#D6E1F7", "#A9C5F6", "#5F97F5", "#0A6CFF"],
         "sun": "#F1E2BE", "mt_back": "#DCE8F1", "mt_front": "#C4D8E6", "flake": "#9FB7CC",
         "chips": {
             "amber": ("#FCEBC6", "#8A5A0B", "#F0D8A2", "#D99414"),
@@ -59,6 +60,7 @@ PALETTES = {
         "shadow": "#000000", "shadow_op": ".55",
         "status": "#4CC27A", "hilite_op": ".26", "stamp_op": ".68",
         "seal": "#CE5F4E", "seal_ink": "#FFF3E2",
+        "rec": ["#2B2824", "#23314A", "#2D4C82", "#4A79CC", "#7DB2FF"],
         "sun": "#3B3424", "mt_back": "#22303C", "mt_front": "#2D4050", "flake": "#B7CBE0",
         "chips": {
             "amber": ("#3A2E18", "#F4CE86", "#584424", "#E3B15B"),
@@ -72,9 +74,9 @@ PALETTES = {
 
 # 技术贴纸：固定的浅色贴纸风，浅/深背景都成立
 PILLS = [
-    ("android", "Android", "#DFF4E1", "#1D6B32", "#B7E2BD", "#3DDC84"),
-    ("ios", "iOS", "#ECE9E2", "#3A352C", "#DAD3C4", "#6E6658"),
-    ("flutter", "Flutter", "#E3F0FF", "#1B56A8", "#BCD6F8", "#2F80ED"),
+    ("android", "Android 原生", "#DFF4E1", "#1D6B32", "#B7E2BD", "#3DDC84"),
+    ("ios", "iOS 原生", "#ECE9E2", "#3A352C", "#DAD3C4", "#6E6658"),
+    ("flutter", "Flutter 跨端", "#E3F0FF", "#1B56A8", "#BCD6F8", "#2F80ED"),
     ("dart", "Dart", "#DDF4F0", "#0D665C", "#B3E2D9", "#14B8A6"),
     ("miniprogram", "小程序", "#E3F5E8", "#1E6B3A", "#B9E3C6", "#3FAE5A"),
     ("web", "Web 前端", "#DDF3F6", "#0E6270", "#B4E1E8", "#18A5B8"),
@@ -83,23 +85,24 @@ PILLS = [
     ("nodejs", "Node.js", "#E6F5E1", "#2E5E1F", "#C2E3B7", "#5FA04E"),
     ("python", "Python", "#E3F2DC", "#28632B", "#C0E2B7", "#3C8C40"),
     ("ble", "BLE 低功耗蓝牙", "#E6EEFF", "#2748A8", "#C2D1F8", "#3B6FF5"),
-    ("mqtt", "MQTT 消息链路", "#EDE5FF", "#5733A8", "#D2C2F5", "#8054E8"),
-    ("provisioning", "配网与绑定", "#FFEBDC", "#8A4A10", "#F5CDB0", "#E08A3C"),
+    ("mqtt", "MQTT 消息协议", "#EDE5FF", "#5733A8", "#D2C2F5", "#8054E8"),
+    ("provisioning", "设备配网与绑定", "#FFEBDC", "#8A4A10", "#F5CDB0", "#E08A3C"),
     ("ota", "OTA 固件升级", "#DFF3EE", "#0F615A", "#B4E1D8", "#1FA795"),
     ("ai-app", "AI 应用开发", "#FFE8F0", "#9C2A5C", "#F6C4D8", "#E0558D"),
     ("ai-deploy", "AI 工程化部署", "#E8ECFF", "#2C3F9E", "#C5CDF7", "#5269E8"),
     ("ai-agent", "AI Agent 开发", "#F3E8FF", "#5A2A9E", "#DCC4F5", "#9558E8"),
     ("git", "Git", "#FDE7DC", "#96411C", "#F6C9B3", "#F05033"),
     ("github-actions", "GitHub Actions", "#E6EDF5", "#264B6B", "#C4D5E6", "#2F81F7"),
+    ("ci-cd", "CI/CD", "#EEF1F8", "#2E3D5C", "#CDD8EA", "#5B7BA8"),
     ("docker", "Docker", "#DDEDFB", "#165D8C", "#B3D6F0", "#2496ED"),
 ]
 
 TOOLKIT_ROWS = [
-    ("端侧交互", ["Android", "iOS", "Flutter", "Dart", "小程序", "Web 前端"]),
-    ("设备连接", ["BLE 低功耗蓝牙", "MQTT 消息链路", "配网与绑定", "OTA 固件升级"]),
-    ("服务后端", ["Java", "Go", "Node.js", "Python"]),
-    ("智能工程", ["AI 应用开发", "AI 工程化部署", "AI Agent 开发"]),
-    ("交付工程", ["Git", "GitHub Actions", "Docker"]),
+    ("端侧与跨端", ["Android 原生", "iOS 原生", "Flutter 跨端", "Dart", "小程序", "Web 前端"]),
+    ("设备互联", ["BLE 低功耗蓝牙", "MQTT 消息协议", "设备配网与绑定", "OTA 固件升级"]),
+    ("服务端开发", ["Java", "Go", "Node.js", "Python"]),
+    ("AI 工程", ["AI 应用开发", "AI 工程化部署", "AI Agent 开发"]),
+    ("工程与交付", ["Git", "GitHub Actions", "CI/CD", "Docker"]),
 ]
 
 # fmt: off
@@ -405,12 +408,13 @@ def cover_desktop(t: str) -> str:
     <text x="84" y="172" font-family="{SANS}" font-size="50" font-weight="700" letter-spacing="-.5" fill="{p["ink"]}">我写软件，</text>
     <rect x="79" y="202" width="452" height="24" rx="5" fill="{p["accent"]}" fill-opacity="{p["hilite_op"]}"/>
     <text x="84" y="224" font-family="{SANS}" font-size="50" font-weight="700" letter-spacing="-.5" fill="{p["ink"]}">也替人守一页安静。</text>
-    <g font-family="{SANS}" font-size="15.5" fill="{p["body"]}">
-      <text x="84" y="279">我是 Oliver。写过音箱、耳机、手表与投影仪里的端侧代码，</text>
-      <text x="84" y="304">也在 BLE、MQTT 之后搭过服务，把模型与智能体落到生产；</text>
-      <text x="84" y="329">先画清边界，再做取舍；愿系统安静运转，三年后仍好改。</text>
+    <g font-family="{SANS}" font-size="14" fill="{p["body"]}">
+      <text x="84" y="272">我是 Oliver。移动端、跨平台、Web 与小程序都做过，</text>
+      <text x="84" y="293">IoT 设备端做过 BLE / MQTT / 配网与绑定 / OTA，</text>
+      <text x="84" y="314">服务端做过 Java / Go / Node.js / Python；AI 侧做过</text>
+      <text x="84" y="335">应用、工程化部署与 Agent。先定边界，再做取舍。</text>
     </g>
-    {chip_row(t, 84, 349, [("v13.0", "amber"), ("物联网", "blue"), ("AI", "green"), ("写字的人", "purple")])}
+    {chip_row(t, 84, 352, [("v13.0", "amber"), ("物联网", "blue"), ("AI", "green"), ("端到端", "purple")])}
   </g>'''
     decor = f'''{tool_icon(t, 782, 54, 1, 5)}
   <g transform="rotate(4 851 180)">
@@ -420,7 +424,7 @@ def cover_desktop(t: str) -> str:
   {sticky_note(t, 702, 204, 246, 148, 3.2, False)}
   {stamp(t, 884, 414, 50, "desktop")}'''
     body = cover_defs(t) + "\n  " + strips + "\n  " + card + "\n  " + decor
-    return svg_doc(w, h, "封面：我写软件，也替人守一页安静。我是 Oliver。写过音箱、耳机、手表与投影仪里的端侧代码，也在 BLE、MQTT 之后搭过服务，把模型与智能体落到生产；先画清边界，再做取舍；愿系统安静运转，三年后仍好改。标签：v13.0、物联网、AI、写字的人。", body)
+    return svg_doc(w, h, "封面：我写软件，也替人守一页安静。我是 Oliver。移动端、跨平台、Web 与小程序都做过，IoT 设备端做过 BLE / MQTT / 配网与绑定 / OTA，服务端做过 Java / Go / Node.js / Python，AI 应用、工程化部署与 Agent；先定边界，再做取舍。标签：v13.0、物联网、AI、端到端。", body)
 
 
 def cover_mobile(t: str) -> str:
@@ -428,7 +432,7 @@ def cover_mobile(t: str) -> str:
     w, h = 390, 580
     strips = f'<rect x="2" y="2" width="386" height="576" rx="24" fill="{p["mat"]}" stroke="{p["mat_stroke"]}" stroke-width="1.4"/><rect x="2" y="2" width="386" height="576" rx="24" fill="url(#dots)"/>'
     card = f'''<g transform="rotate(-.9 195 245)">
-    <rect x="18" y="58" width="354" height="318" rx="16" fill="{p["card"]}" stroke="{p["card_stroke"]}" filter="url(#cardShadow)"/>
+    <rect x="18" y="58" width="354" height="320" rx="16" fill="{p["card"]}" stroke="{p["card_stroke"]}" filter="url(#cardShadow)"/>
     {tape(t, 62, 43, 96, 23, -3)}
     <rect x="40" y="82" width="86" height="21" rx="6" fill="{p["soft"]}"/>
     <text x="83" y="96.6" text-anchor="middle" font-family="{SANS}" font-size="10.2" font-weight="600" fill="{p["soft_ink"]}">手帐 · 公开版</text>
@@ -437,19 +441,20 @@ def cover_mobile(t: str) -> str:
     <rect x="37" y="172" width="300" height="18" rx="4" fill="{p["accent"]}" fill-opacity="{p["hilite_op"]}"/>
     <text x="40" y="188" font-family="{SANS}" font-size="33" font-weight="700" letter-spacing="-.4" fill="{p["ink"]}">也替人守一页安静。</text>
     <g font-family="{SANS}" font-size="12.6" fill="{p["body"]}">
-      <text x="40" y="212">我是 Oliver。写过音箱、耳机、</text>
-      <text x="40" y="232">手表与投影仪的端侧代码；也在</text>
-      <text x="40" y="252">BLE、MQTT 之后搭服务，把模型</text>
-      <text x="40" y="272">与智能体落到生产。先画边界、</text>
-      <text x="40" y="292">再取舍；愿系统安静，三年后仍好改。</text>
+      <text x="40" y="212">我是 Oliver。移动端、跨平台、Web 与</text>
+      <text x="40" y="232">小程序都做过；IoT 设备端做过 BLE /</text>
+      <text x="40" y="252">MQTT / 配网与绑定 / OTA，服务端做过</text>
+      <text x="40" y="272">Java / Go / Node.js / Python，也做过 AI</text>
+      <text x="40" y="292">应用、工程化部署与 Agent；先定边界，</text>
+      <text x="40" y="312">再做取舍。</text>
     </g>
-    {chip_row(t, 40, 306, [("v13.0", "amber"), ("物联网", "blue"), ("AI", "green")], h=25, fs=11.2, gap=8)}
+    {chip_row(t, 40, 326, [("v13.0", "amber"), ("物联网", "blue"), ("AI", "green")], h=25, fs=11.2, gap=8)}
   </g>'''
     decor = f'''{tool_icon(t, 320, 78, 0.66, 7)}
   {sticky_note(t, 198, 404, 176, 118, 2.8, True)}
   {stamp(t, 78, 512, 42, "mobile")}'''
     body = cover_defs(t) + "\n  " + strips + "\n  " + card + "\n  " + decor
-    return svg_doc(w, h, "封面：我写软件，也替人守一页安静。我是 Oliver。写过音箱、耳机、手表与投影仪里的端侧代码，也在 BLE、MQTT 之后搭过服务，把模型与智能体落到生产；先画清边界，再做取舍；愿系统安静运转，三年后仍好改。标签：v13.0、物联网、AI。", body)
+    return svg_doc(w, h, "封面：我写软件，也替人守一页安静。我是 Oliver。移动端、跨平台、Web 与小程序都做过，IoT 设备端做过 BLE / MQTT / 配网与绑定 / OTA，服务端做过 Java / Go / Node.js / Python，AI 应用、工程化部署与 Agent；先定边界，再做取舍。标签：v13.0、物联网、AI。", body)
 
 
 # --------------------------------------------------------------------------- #
@@ -608,7 +613,7 @@ def toolkit_desktop(t: str) -> str:
         tape(t, 132, 18, 118, 26, -3),
         kicker(t, 74, 62, "02 · 技术栈"),
         f'<text x="74" y="102" font-family="{SANS}" font-size="28" font-weight="700" letter-spacing="-.3" fill="{p["ink"]}">键盘到过的地方</text>',
-        f'<text x="946" y="100" text-anchor="end" font-family="{SANS}" font-size="12.8" fill="{p["muted"]}">从端侧到智能体，边界清楚，选型克制</text>',
+        f'<text x="946" y="100" text-anchor="end" font-family="{SANS}" font-size="12.8" fill="{p["muted"]}">端到端视角：按边界选型，以取舍架构</text>',
     ]
     ys = [146, 184, 222, 260, 298]
     for (label, pills), y in zip(TOOLKIT_ROWS, ys):
@@ -625,7 +630,7 @@ def toolkit_mobile(t: str) -> str:
     parts = [
         kicker(t, x, 52, "02 · 技术栈"),
         f'<text x="{x}" y="90" font-family="{SANS}" font-size="25" font-weight="700" letter-spacing="-.3" fill="{p["ink"]}">键盘到过的地方</text>',
-        f'<text x="{x}" y="112" font-family="{SANS}" font-size="12" fill="{p["muted"]}">从端侧到智能体，边界清楚，选型克制</text>',
+        f'<text x="{x}" y="112" font-family="{SANS}" font-size="12" fill="{p["muted"]}">端到端视角：按边界选型，以取舍架构</text>',
     ]
     cursor = 138
     for label, pills in TOOLKIT_ROWS:
@@ -646,6 +651,107 @@ def toolkit_mobile(t: str) -> str:
 
 
 # --------------------------------------------------------------------------- #
+# 提交记录卡（数据由 sync_profile.py 从公开贡献日历抓取后回填）
+# --------------------------------------------------------------------------- #
+def default_records_data() -> dict:
+    from datetime import date, timedelta
+
+    end = date.today()
+    start = end - timedelta(days=364)
+    return {
+        "weeks": [[0] * 7 for _ in range(53)],
+        "total": 0,
+        "longest": 0,
+        "month_marks": [],
+        "range": f"{start:%Y.%m} — {end:%Y.%m}",
+    }
+
+
+def records_cells(t: str, weeks: list, x0: float, y0: float, step: float, cell: float, r: float, max_cols: int) -> str:
+    colors = PALETTES[t]["rec"]
+    out = []
+    for wi, week in enumerate(weeks[:max_cols]):
+        for di, lvl in enumerate(week[:7]):
+            if lvl is None or lvl < 0:
+                continue
+            fill = colors[min(int(lvl), 4)]
+            out.append(
+                f'<rect x="{x0 + wi * step:.1f}" y="{y0 + di * step:.1f}" width="{cell}" height="{cell}" rx="{r}" fill="{fill}"/>'
+            )
+    return "".join(out)
+
+
+def records_desktop(t: str, data: dict) -> str:
+    p = PALETTES[t]
+    w, h = 1012, 352
+    weeks = data.get("weeks") or []
+    total = int(data.get("total") or 0)
+    longest = int(data.get("longest") or 0)
+    parts = [
+        mat_frame(t, w, h),
+        sheet(t, 34, 28, 944, 296),
+        tape(t, 132, 18, 118, 26, -3),
+        kicker(t, 74, 62, "03 · 提交记录"),
+        f'<text x="74" y="102" font-family="{SANS}" font-size="28" font-weight="700" letter-spacing="-.3" fill="{p["ink"]}">这一年的提交记录</text>',
+        f'<text x="946" y="100" text-anchor="end" font-family="{SANS}" font-size="12.8" fill="{p["muted"]}">共 {total} 次提交 · 最长连续 {longest} 天</text>',
+    ]
+    for wi, label in data.get("month_marks") or []:
+        wi = int(wi)
+        if 0 <= wi < 53:
+            parts.append(
+                f'<text x="{82 + wi * 16}" y="136" font-family="{MONO}" font-size="10" fill="{p["muted"]}">{escape(label)}</text>'
+            )
+    parts.append(records_cells(t, weeks, 82, 150, 16, 12, 3, 53))
+    # 图例与区间
+    parts.append(f'<text x="74" y="288" font-family="{SANS}" font-size="11" fill="{p["muted"]}">少</text>')
+    for i, fill in enumerate(p["rec"]):
+        parts.append(f'<rect x="{98 + i * 15}" y="278" width="11" height="11" rx="2.6" fill="{fill}"/>')
+    parts.append(f'<text x="{98 + 5 * 15 + 3}" y="288" font-family="{SANS}" font-size="11" fill="{p["muted"]}">多</text>')
+    parts.append(
+        f'<text x="946" y="288" text-anchor="end" font-family="{MONO}" font-size="10.5" fill="{p["muted"]}">{escape(str(data.get("range") or ""))}</text>'
+    )
+    alt = f"提交记录：近一年共 {total} 次提交，最长连续 {longest} 天，颜色越深提交越频繁。"
+    return svg_doc(w, h, alt, card_defs(t) + "\n  " + "\n  ".join(parts))
+
+
+def records_mobile(t: str, data: dict) -> str:
+    p = PALETTES[t]
+    w, h = 390, 364
+    weeks = data.get("weeks") or []
+    total = int(data.get("total") or 0)
+    longest = int(data.get("longest") or 0)
+    parts = [
+        mat_frame(t, w, h, 24),
+        sheet(t, 20, 22, 350, 320, 16),
+        tape(t, 92, 13, 92, 22, -3),
+        kicker(t, 42, 52, "03 · 提交记录"),
+        f'<text x="42" y="88" font-family="{SANS}" font-size="25" font-weight="700" letter-spacing="-.3" fill="{p["ink"]}">这一年的提交记录</text>',
+        f'<text x="42" y="110" font-family="{SANS}" font-size="12" fill="{p["muted"]}">共 {total} 次提交 · 最长连续 {longest} 天</text>',
+    ]
+    block1 = weeks[:27]
+    block2 = weeks[27:53]
+    parts.append(records_cells(t, block1, 42, 130, 11, 8.5, 2.2, 27))
+    parts.append(records_cells(t, block2, 42, 221, 11, 8.5, 2.2, 26))
+    parts.append(f'<text x="42" y="318" font-family="{SANS}" font-size="11" fill="{p["muted"]}">少</text>')
+    for i, fill in enumerate(p["rec"]):
+        parts.append(f'<rect x="{62 + i * 12}" y="309" width="9" height="9" rx="2.2" fill="{fill}"/>')
+    parts.append(f'<text x="{62 + 5 * 12 + 2}" y="318" font-family="{SANS}" font-size="11" fill="{p["muted"]}">多</text>')
+    parts.append(
+        f'<text x="348" y="318" text-anchor="end" font-family="{MONO}" font-size="10" fill="{p["muted"]}">{escape(str(data.get("range") or ""))}</text>'
+    )
+    alt = f"提交记录：近一年共 {total} 次提交，最长连续 {longest} 天，颜色越深提交越频繁。"
+    return svg_doc(w, h, alt, card_defs(t) + "\n  " + "\n  ".join(parts))
+
+
+def records_documents(data: dict) -> dict[str, str]:
+    out: dict[str, str] = {}
+    for t in ("light", "dark"):
+        out[f"assets/records-desktop-{t}.svg"] = records_desktop(t, data)
+        out[f"assets/records-mobile-{t}.svg"] = records_mobile(t, data)
+    return out
+
+
+# --------------------------------------------------------------------------- #
 # 联系
 # --------------------------------------------------------------------------- #
 def contact_desktop(t: str) -> str:
@@ -655,7 +761,7 @@ def contact_desktop(t: str) -> str:
         mat_frame(t, w, h),
         sheet(t, 34, 28, 944, 204),
         tape(t, 132, 18, 118, 26, -3),
-        kicker(t, 74, 62, "03 · 联系"),
+        kicker(t, 74, 62, "04 · 联系"),
         f'<text x="74" y="104" font-family="{SANS}" font-size="28" font-weight="700" letter-spacing="-.3" fill="{p["ink"]}">联系</text>',
         f'<text x="74" y="140" font-family="{SANS}" font-size="13.8" fill="{p["body"]}">聊架构取舍、技术选型，或把一件事从设备做到智能体——写信即可。</text>',
         f'<text x="74" y="180" font-family="{MONO}" font-size="21" font-weight="700" fill="{p["accent"]}">qiwei0727@gmail.com</text>',
@@ -671,7 +777,7 @@ def contact_mobile(t: str) -> str:
         mat_frame(t, w, h, 24),
         sheet(t, 20, 22, 350, 236, 16),
         tape(t, 92, 13, 92, 22, -3),
-        kicker(t, 42, 52, "03 · 联系"),
+        kicker(t, 42, 52, "04 · 联系"),
         f'<text x="42" y="90" font-family="{SANS}" font-size="25" font-weight="700" letter-spacing="-.3" fill="{p["ink"]}">联系</text>',
         f'<g font-family="{SANS}" font-size="12.6" fill="{p["body"]}">'
         f'<text x="42" y="122">聊架构取舍、技术选型，或把一件事</text>'
@@ -689,6 +795,7 @@ def contact_mobile(t: str) -> str:
 # --------------------------------------------------------------------------- #
 def build_all() -> dict[str, str]:
     outputs: dict[str, str] = {}
+    records = default_records_data()
     for t in ("light", "dark"):
         outputs[f"assets/cover-desktop-{t}.svg"] = cover_desktop(t)
         outputs[f"assets/cover-mobile-{t}.svg"] = cover_mobile(t)
@@ -696,6 +803,8 @@ def build_all() -> dict[str, str]:
         outputs[f"assets/poem-mobile-{t}.svg"] = poem_mobile(t)
         outputs[f"assets/toolkit-desktop-{t}.svg"] = toolkit_desktop(t)
         outputs[f"assets/toolkit-mobile-{t}.svg"] = toolkit_mobile(t)
+        outputs[f"assets/records-desktop-{t}.svg"] = records_desktop(t, records)
+        outputs[f"assets/records-mobile-{t}.svg"] = records_mobile(t, records)
         outputs[f"assets/contact-desktop-{t}.svg"] = contact_desktop(t)
         outputs[f"assets/contact-mobile-{t}.svg"] = contact_mobile(t)
     for slug, label, bg, fg, bd, dot in PILLS:

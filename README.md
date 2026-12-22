@@ -4,7 +4,7 @@
     <source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="assets/cover-mobile-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/cover-desktop-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/cover-desktop-light.svg">
-    <img src="assets/cover-desktop-light.svg" alt="封面：我写软件，也替人守一页安静。我是 Oliver。写过音箱、耳机、手表与投影仪里的端侧代码，也在 BLE、MQTT 之后搭过服务，把模型与智能体落到生产；先画清边界，再做取舍；愿系统安静运转，三年后仍好改。标签：v13.0、物联网、AI、写字的人。" width="100%">
+    <img src="assets/cover-desktop-light.svg" alt="封面：我写软件，也替人守一页安静。我是 Oliver。移动端、跨平台、Web 与小程序都做过，IoT 设备端做过 BLE / MQTT / 配网与绑定 / OTA，服务端做过 Java / Go / Node.js / Python，AI 应用、工程化部署与 Agent；先定边界，再做取舍。标签：v13.0、物联网、AI、端到端。" width="100%">
   </picture>
 </p>
 
@@ -24,15 +24,17 @@
     <source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="assets/toolkit-mobile-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/toolkit-desktop-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/toolkit-desktop-light.svg">
-    <img src="assets/toolkit-desktop-light.svg" alt="技术栈：从端侧到智能体，边界清楚，选型克制。端侧交互 Android、iOS、Flutter、Dart、小程序、Web 前端；设备连接 BLE 低功耗蓝牙、MQTT 消息链路、配网与绑定、OTA 固件升级；服务后端 Java、Go、Node.js、Python；智能工程 AI 应用开发、AI 工程化部署、AI Agent 开发；交付工程 Git、GitHub Actions、Docker。" width="100%">
+    <img src="assets/toolkit-desktop-light.svg" alt="技术栈：端到端视角，按边界选型，以取舍架构。端侧与跨端 Android 原生、iOS 原生、Flutter 跨端、Dart、小程序、Web 前端；设备互联 BLE 低功耗蓝牙、MQTT 消息协议、设备配网与绑定、OTA 固件升级；服务端开发 Java、Go、Node.js、Python；AI 工程 AI 应用开发、AI 工程化部署、AI Agent 开发；工程与交付 Git、GitHub Actions、CI/CD、Docker。" width="100%">
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oliverbuddy/oliverbuddy/output/github-contribution-grid-snake-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/oliverbuddy/oliverbuddy/output/github-contribution-grid-snake.svg">
-    <img src="https://raw.githubusercontent.com/oliverbuddy/oliverbuddy/output/github-contribution-grid-snake.svg" alt="近一年 GitHub 贡献热力图动画" width="100%">
+    <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/records-mobile-dark.svg">
+    <source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="assets/records-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/records-desktop-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/records-desktop-light.svg">
+    <img src="assets/records-desktop-light.svg" alt="提交记录：近一年 GitHub 贡献热力图，颜色越深提交越频繁。" width="100%">
   </picture>
 </p>
 

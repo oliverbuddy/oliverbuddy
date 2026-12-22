@@ -50,7 +50,7 @@ jobs:
             exit 0
           fi
           echo "$changed"
-          bad="$(echo "$changed" | grep -Ev '^(README\.md|assets/(cover|poem|toolkit|contact)-(desktop|mobile)-(light|dark)\.svg)$' || true)"
+          bad="$(echo "$changed" | grep -Ev '^(README\.md|assets/(cover|poem|toolkit|records|contact)-(desktop|mobile)-(light|dark)\.svg)$' || true)"
           if [ -n "$bad" ]; then
             echo "::error::unexpected paths staged:"
             echo "$bad"

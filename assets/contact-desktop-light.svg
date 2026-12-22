@@ -14,7 +14,7 @@
   <rect x="2" y="2" width="1008" height="256" rx="26" fill="#F3EEE2" stroke="#E3DAC8" stroke-width="1.5"/><rect x="2" y="2" width="1008" height="256" rx="26" fill="url(#dots)"/>
   <rect x="34" y="28" width="944" height="204" rx="18" fill="#FFFDF8" stroke="#E9DFCC" filter="url(#cardShadow)"/>
   <g transform="rotate(-3 191.0 31.0)"><rect x="132" y="18" width="118" height="26" rx="3" fill="#BBD7FF" fill-opacity=".92"/><rect x="132" y="18" width="118" height="26" rx="3" fill="url(#stripes)"/></g>
-  <text x="74" y="62" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.6" letter-spacing="1.5" font-weight="600" fill="#8A8173">03 · 联系</text>
+  <text x="74" y="62" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.6" letter-spacing="1.5" font-weight="600" fill="#8A8173">04 · 联系</text>
   <text x="74" y="104" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="-.3" fill="#23211C">联系</text>
   <text x="74" y="140" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.8" fill="#4B453C">聊架构取舍、技术选型，或把一件事从设备做到智能体——写信即可。</text>
   <text x="74" y="180" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="21" font-weight="700" fill="#0A6CFF">qiwei0727@gmail.com</text>
