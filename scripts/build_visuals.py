@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""生成主页的整套纸感卡片：封面、题记、技术栈、数据、联系。
+"""生成主页的整套纸感卡片：封面、题记、技术栈、联系。
 
 设计 token（配色、字体、圆角）集中在本文件顶部；改主题只改 token，
 再运行 `python3 scripts/build_visuals.py` 重新产出 assets/ 下的 SVG。
-封面与数据卡里的动态值由 sync_profile.py 回填。
+封面的日期与起始年由 sync_profile.py 回填。
 """
 from __future__ import annotations
 
@@ -82,24 +82,24 @@ PILLS = [
     ("go", "Go", "#DFF4F7", "#0E5F73", "#B3E2EA", "#00ADD8"),
     ("nodejs", "Node.js", "#E6F5E1", "#2E5E1F", "#C2E3B7", "#5FA04E"),
     ("python", "Python", "#E3F2DC", "#28632B", "#C0E2B7", "#3C8C40"),
-    ("ble", "蓝牙 BLE", "#E6EEFF", "#2748A8", "#C2D1F8", "#3B6FF5"),
-    ("mqtt", "MQTT", "#EDE5FF", "#5733A8", "#D2C2F5", "#8054E8"),
-    ("provisioning", "设备配网", "#FFEBDC", "#8A4A10", "#F5CDB0", "#E08A3C"),
-    ("ota", "OTA", "#DFF3EE", "#0F615A", "#B4E1D8", "#1FA795"),
-    ("ai-app", "AI 应用", "#FFE8F0", "#9C2A5C", "#F6C4D8", "#E0558D"),
-    ("ai-deploy", "AI 部署", "#E8ECFF", "#2C3F9E", "#C5CDF7", "#5269E8"),
-    ("ai-agent", "AI Agent", "#F3E8FF", "#5A2A9E", "#DCC4F5", "#9558E8"),
+    ("ble", "BLE 低功耗蓝牙", "#E6EEFF", "#2748A8", "#C2D1F8", "#3B6FF5"),
+    ("mqtt", "MQTT 消息链路", "#EDE5FF", "#5733A8", "#D2C2F5", "#8054E8"),
+    ("provisioning", "配网与绑定", "#FFEBDC", "#8A4A10", "#F5CDB0", "#E08A3C"),
+    ("ota", "OTA 固件升级", "#DFF3EE", "#0F615A", "#B4E1D8", "#1FA795"),
+    ("ai-app", "AI 应用开发", "#FFE8F0", "#9C2A5C", "#F6C4D8", "#E0558D"),
+    ("ai-deploy", "AI 工程化部署", "#E8ECFF", "#2C3F9E", "#C5CDF7", "#5269E8"),
+    ("ai-agent", "AI Agent 开发", "#F3E8FF", "#5A2A9E", "#DCC4F5", "#9558E8"),
     ("git", "Git", "#FDE7DC", "#96411C", "#F6C9B3", "#F05033"),
     ("github-actions", "GitHub Actions", "#E6EDF5", "#264B6B", "#C4D5E6", "#2F81F7"),
     ("docker", "Docker", "#DDEDFB", "#165D8C", "#B3D6F0", "#2496ED"),
 ]
 
 TOOLKIT_ROWS = [
-    ("移动与前端", ["Android", "iOS", "Flutter", "Dart", "小程序", "Web 前端"]),
-    ("后端", ["Java", "Go", "Node.js", "Python"]),
-    ("物联网", ["蓝牙 BLE", "MQTT", "设备配网", "OTA"]),
-    ("AI", ["AI 应用", "AI 部署", "AI Agent"]),
-    ("工程", ["Git", "GitHub Actions", "Docker"]),
+    ("多端研发", ["Android", "iOS", "Flutter", "Dart", "小程序", "Web 前端"]),
+    ("服务端研发", ["Java", "Go", "Node.js", "Python"]),
+    ("物联网 IoT", ["BLE 低功耗蓝牙", "MQTT 消息链路", "配网与绑定", "OTA 固件升级"]),
+    ("AI 工程化", ["AI 应用开发", "AI 工程化部署", "AI Agent 开发"]),
+    ("工程效能", ["Git", "GitHub Actions", "Docker"]),
 ]
 
 # fmt: off
@@ -407,7 +407,7 @@ def cover_desktop(t: str) -> str:
     <text x="84" y="224" font-family="{SANS}" font-size="50" font-weight="700" letter-spacing="-.5" fill="{p["ink"]}">也替人守一页安静。</text>
     <g font-family="{SANS}" font-size="15.5" fill="{p["body"]}">
       <text x="84" y="279">我是 Oliver。给音箱、耳机、手表和投影仪写过指令，</text>
-      <text x="84" y="304">在蓝牙与 MQTT 之间调过设备，也把模型与智能体落到地上；</text>
+      <text x="84" y="304">在蓝牙与 MQTT 之间调通设备，也把模型与智能体落到地上；</text>
       <text x="84" y="329">偏爱的仍是把复杂藏好，留一件顺手、耐用的小东西。</text>
     </g>
     {chip_row(t, 84, 349, [("v13.0", "amber"), ("物联网", "blue"), ("AI", "green"), ("写字的人", "purple")])}
@@ -420,7 +420,7 @@ def cover_desktop(t: str) -> str:
   {sticky_note(t, 702, 204, 246, 148, 3.2, False)}
   {stamp(t, 884, 414, 50, "desktop")}'''
     body = cover_defs(t) + "\n  " + strips + "\n  " + card + "\n  " + decor
-    return svg_doc(w, h, "封面：我写软件，也替人守一页安静。我是 Oliver。给音箱、耳机、手表和投影仪写过指令，在蓝牙与 MQTT 之间调过设备，也把模型与智能体落到地上；偏爱的仍是把复杂藏好，留一件顺手、耐用的小东西。标签：v13.0、物联网、AI、写字的人。", body)
+    return svg_doc(w, h, "封面：我写软件，也替人守一页安静。我是 Oliver。给音箱、耳机、手表和投影仪写过指令，在蓝牙与 MQTT 之间调通设备，也把模型与智能体落到地上；偏爱的仍是把复杂藏好，留一件顺手、耐用的小东西。标签：v13.0、物联网、AI、写字的人。", body)
 
 
 def cover_mobile(t: str) -> str:
@@ -439,7 +439,7 @@ def cover_mobile(t: str) -> str:
     <g font-family="{SANS}" font-size="12.6" fill="{p["body"]}">
       <text x="40" y="212">我是 Oliver。给音箱、耳机、投影仪</text>
       <text x="40" y="232">和手表写过指令；在蓝牙与 MQTT 间</text>
-      <text x="40" y="252">调过设备，也让模型与智能体落地。</text>
+      <text x="40" y="252">调通设备，也让模型与智能体落地。</text>
       <text x="40" y="272">偏爱把复杂藏好，留一件顺手耐用的小东西。</text>
     </g>
     {chip_row(t, 40, 286, [("v13.0", "amber"), ("物联网", "blue"), ("AI", "green")], h=25, fs=11.2, gap=8)}
@@ -448,7 +448,7 @@ def cover_mobile(t: str) -> str:
   {sticky_note(t, 198, 404, 176, 118, 2.8, True)}
   {stamp(t, 78, 512, 42, "mobile")}'''
     body = cover_defs(t) + "\n  " + strips + "\n  " + card + "\n  " + decor
-    return svg_doc(w, h, "封面：我写软件，也替人守一页安静。我是 Oliver。给音箱、耳机、手表和投影仪写过指令，在蓝牙与 MQTT 之间调过设备，也让模型与智能体落到地上；偏爱把复杂藏好，留一件顺手耐用的小东西。标签：v13.0、物联网、AI。", body)
+    return svg_doc(w, h, "封面：我写软件，也替人守一页安静。我是 Oliver。给音箱、耳机、手表和投影仪写过指令，在蓝牙与 MQTT 之间调通设备，也让模型与智能体落到地上；偏爱把复杂藏好，留一件顺手耐用的小东西。标签：v13.0、物联网、AI。", body)
 
 
 # --------------------------------------------------------------------------- #
@@ -645,71 +645,6 @@ def toolkit_mobile(t: str) -> str:
 
 
 # --------------------------------------------------------------------------- #
-# 数据卡
-# --------------------------------------------------------------------------- #
-STATS_META = [
-    ("s-repos", "公开仓库", "01", "blue"),
-    ("s-followers", "关注者", "07", "green"),
-    ("s-stars", "累计 Star", "00", "amber"),
-    ("s-updated", "最近更新", "2026.12.14", "purple"),
-]
-
-
-def stats_desktop(t: str) -> str:
-    p = PALETTES[t]
-    w, h = 1012, 188
-    cells = []
-    xs = [44, 281, 518, 755]
-    for (sid, label, value, kind), x in zip(STATS_META, xs):
-        bg, fg, bd, dot = p["chips"][kind]
-        big = 40 if sid != "s-updated" else 26
-        baseline = 124 if sid != "s-updated" else 120
-        cells.append(
-            f'<circle cx="{x + 3}" cy="72" r="3.4" fill="{dot}"/>'
-            f'<text x="{x + 13}" y="76" font-family="{SANS}" font-size="11.5" letter-spacing=".8" fill="{p["muted"]}">{label}</text>'
-            f'<text id="{sid}" x="{x}" y="{baseline}" font-family="{SANS}" font-size="{big}" font-weight="700" letter-spacing="{-.6 if big == 40 else 0}" fill="{p["ink"]}">{value}</text>'
-        )
-    seps = "".join(
-        f'<line x1="{sx}" y1="58" x2="{sx}" y2="140" stroke="{p["card_stroke"]}" stroke-width="1.3" stroke-dasharray="3 4"/>'
-        for sx in (262.5, 499.5, 736.5)
-    )
-    body = "\n  ".join([
-        mat_frame(t, w, h, 22),
-        kicker(t, 44, 40, "03 · 数据"),
-        seps,
-        *cells,
-    ])
-    return svg_doc(w, h, "GitHub 数据：公开仓库、关注者、累计 Star 与最近更新。", card_defs(t, shadow=False) + "\n  " + body)
-
-
-def stats_mobile(t: str) -> str:
-    p = PALETTES[t]
-    w, h = 390, 244
-    cells = []
-    layout = [(34, 76, "s-repos"), (208, 76, "s-followers"), (34, 162, "s-stars"), (208, 162, "s-updated")]
-    for (sid, label, value, kind), (x, label_y, _) in zip(STATS_META, layout):
-        bg, fg, bd, dot = p["chips"][kind]
-        big = 38 if sid != "s-updated" else 21
-        val_y = label_y + 42 if sid != "s-updated" else label_y + 38
-        cells.append(
-            f'<circle cx="{x + 3}" cy="{label_y - 4}" r="3" fill="{dot}"/>'
-            f'<text x="{x + 12}" y="{label_y}" font-family="{SANS}" font-size="10.8" letter-spacing=".6" fill="{p["muted"]}">{label}</text>'
-            f'<text id="{sid}" x="{x}" y="{val_y}" font-family="{SANS}" font-size="{big}" font-weight="700" letter-spacing="-.4" fill="{p["ink"]}">{value}</text>'
-        )
-    seps = (
-        f'<line x1="196" y1="62" x2="196" y2="212" stroke="{p["card_stroke"]}" stroke-width="1.3" stroke-dasharray="3 4"/>'
-        f'<line x1="24" y1="142" x2="366" y2="142" stroke="{p["card_stroke"]}" stroke-width="1.3" stroke-dasharray="3 4"/>'
-    )
-    body = "\n  ".join([
-        mat_frame(t, w, h, 20),
-        kicker(t, 34, 40, "03 · 数据"),
-        seps,
-        *cells,
-    ])
-    return svg_doc(w, h, "GitHub 数据：公开仓库、关注者、累计 Star 与最近更新。", card_defs(t, shadow=False) + "\n  " + body)
-
-
-# --------------------------------------------------------------------------- #
 # 联系
 # --------------------------------------------------------------------------- #
 def contact_desktop(t: str) -> str:
@@ -719,13 +654,13 @@ def contact_desktop(t: str) -> str:
         mat_frame(t, w, h),
         sheet(t, 34, 28, 944, 204),
         tape(t, 132, 18, 118, 26, -3),
-        kicker(t, 74, 62, "04 · 联系"),
+        kicker(t, 74, 62, "03 · 联系"),
         f'<text x="74" y="104" font-family="{SANS}" font-size="28" font-weight="700" letter-spacing="-.3" fill="{p["ink"]}">联系</text>',
         f'<text x="74" y="140" font-family="{SANS}" font-size="13.8" fill="{p["body"]}">聊技术、谈工具，或一起做点小事——写信即可。</text>',
-        f'<text x="74" y="180" font-family="{MONO}" font-size="21" font-weight="700" fill="{p["accent"]}">qiwei0727@163.com</text>',
-        f'<text x="946" y="212" text-anchor="end" font-family="{SANS}" font-size="11.2" fill="{p["muted"]}">封面与卡片均为手写 SVG · 数据每日 11:17 自动同步（不含本主页）</text>',
+        f'<text x="74" y="180" font-family="{MONO}" font-size="21" font-weight="700" fill="{p["accent"]}">qiwei0727@gmail.com</text>',
+        f'<text x="946" y="212" text-anchor="end" font-family="{SANS}" font-size="11.2" fill="{p["muted"]}">封面与卡片均为手写 SVG · 题头日期每日自动更新</text>',
     ])
-    return svg_doc(w, h, "联系：聊技术、谈工具，或一起做点小事——写信即可。qiwei0727@163.com", card_defs(t) + "\n  " + body)
+    return svg_doc(w, h, "联系：聊技术、谈工具，或一起做点小事——写信即可。qiwei0727@gmail.com", card_defs(t) + "\n  " + body)
 
 
 def contact_mobile(t: str) -> str:
@@ -735,17 +670,17 @@ def contact_mobile(t: str) -> str:
         mat_frame(t, w, h, 24),
         sheet(t, 20, 22, 350, 236, 16),
         tape(t, 92, 13, 92, 22, -3),
-        kicker(t, 42, 52, "04 · 联系"),
+        kicker(t, 42, 52, "03 · 联系"),
         f'<text x="42" y="90" font-family="{SANS}" font-size="25" font-weight="700" letter-spacing="-.3" fill="{p["ink"]}">联系</text>',
         f'<g font-family="{SANS}" font-size="12.6" fill="{p["body"]}">'
         f'<text x="42" y="122">聊技术、谈工具，</text>'
         f'<text x="42" y="142">或一起做点小事 —— 写信即可。</text></g>',
-        f'<text x="42" y="180" font-family="{MONO}" font-size="16.5" font-weight="700" fill="{p["accent"]}">qiwei0727@163.com</text>',
+        f'<text x="42" y="180" font-family="{MONO}" font-size="16.5" font-weight="700" fill="{p["accent"]}">qiwei0727@gmail.com</text>',
         f'<g font-family="{SANS}" font-size="10.8" fill="{p["muted"]}">'
         f'<text x="42" y="214">封面与卡片均为手写 SVG</text>'
-        f'<text x="42" y="232">数据每日 11:17 自动同步，不含本主页</text></g>',
+        f'<text x="42" y="232">题头日期每日自动更新</text></g>',
     ])
-    return svg_doc(w, h, "联系：聊技术、谈工具，或一起做点小事——写信即可。qiwei0727@163.com", card_defs(t) + "\n  " + body)
+    return svg_doc(w, h, "联系：聊技术、谈工具，或一起做点小事——写信即可。qiwei0727@gmail.com", card_defs(t) + "\n  " + body)
 
 
 # --------------------------------------------------------------------------- #
@@ -760,8 +695,6 @@ def build_all() -> dict[str, str]:
         outputs[f"assets/poem-mobile-{t}.svg"] = poem_mobile(t)
         outputs[f"assets/toolkit-desktop-{t}.svg"] = toolkit_desktop(t)
         outputs[f"assets/toolkit-mobile-{t}.svg"] = toolkit_mobile(t)
-        outputs[f"assets/stats-desktop-{t}.svg"] = stats_desktop(t)
-        outputs[f"assets/stats-mobile-{t}.svg"] = stats_mobile(t)
         outputs[f"assets/contact-desktop-{t}.svg"] = contact_desktop(t)
         outputs[f"assets/contact-mobile-{t}.svg"] = contact_mobile(t)
     for slug, label, bg, fg, bd, dot in PILLS:

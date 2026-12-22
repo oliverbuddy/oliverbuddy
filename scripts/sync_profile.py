@@ -1,18 +1,9 @@
 #!/usr/bin/env python3
-"""从 GitHub API 同步公开信息，回填封面与数据卡里的动态文本。
-
-只读取公开数据：
-- 封面、数据卡里只替换带 id 的文本节点，不改几何与样式；
-- 其余静态卡片由 scripts/build_visuals.py 生成，不在此改动。
-"""
+"""刷新封面里的起始年份与当天日期；不访问网络，也不依赖任何仓库数据。"""
 from __future__ import annotations
 
 import json
-import os
 import re
-import sys
-import urllib.error
-import urllib.request
 from datetime import datetime
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -26,47 +17,8 @@ COVER_FILES = (
     "cover-mobile-light.svg",
     "cover-mobile-dark.svg",
 )
-STATS_FILES = (
-    "stats-desktop-light.svg",
-    "stats-desktop-dark.svg",
-    "stats-mobile-light.svg",
-    "stats-mobile-dark.svg",
-)
 
-API = "https://api.github.com"
 WEEKDAYS = "一二三四五六日"
-
-
-def api_get(path: str) -> dict | list:
-    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
-    headers = {
-        "Accept": "application/vnd.github+json",
-        "User-Agent": "oliverbuddy-profile-sync",
-    }
-    if token:
-        headers["Authorization"] = f"Bearer {token}"
-    req = urllib.request.Request(API + path, headers=headers)
-    try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            return json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        print(f"API {path} -> HTTP {exc.code}", file=sys.stderr)
-        raise SystemExit(1)
-    except Exception as exc:  # 网络错误统一失败退出，避免写入半成品
-        print(f"API {path} -> {exc}", file=sys.stderr)
-        raise SystemExit(1)
-
-
-def load_repos(username: str) -> list[dict]:
-    repos: list[dict] = []
-    for page in range(1, 6):
-        batch = api_get(f"/users/{username}/repos?per_page=100&type=owner&page={page}")
-        if not isinstance(batch, list) or not batch:
-            break
-        repos.extend(batch)
-        if len(batch) < 100:
-            break
-    return repos
 
 
 def today_label() -> str:
@@ -77,49 +29,6 @@ def today_label() -> str:
     except Exception:
         now = datetime.now()
     return f"{now:%Y.%m.%d} 周{WEEKDAYS[now.weekday()]}"
-
-
-def compute_stats(user: dict, repos: list[dict]) -> dict:
-    """按同一口径计算封面与数据卡共用的数字，避免两处不一致。"""
-    login = str(user.get("login") or "")
-    public = [
-        r for r in repos
-        if not r.get("private") and not r.get("fork") and not r.get("archived")
-        and str(r.get("name", "")).lower() != login.lower()
-    ]
-    stars = sum(int(r.get("stargazers_count") or 0) for r in public)
-    langs: dict[str, int] = {}
-    for r in public:
-        if r.get("language"):
-            langs[r["language"]] = langs.get(r["language"], 0) + 1
-    top = sorted(langs.items(), key=lambda kv: (-kv[1], kv[0]))
-    lang = top[0][0] if top else "—"
-    pushed = [str(r.get("pushed_at")) for r in public if r.get("pushed_at")]
-    updated = max(pushed)[:10].replace("-", ".") if pushed else "—"
-    return {
-        "repos": len(public),
-        "stars": stars,
-        "followers": int(user.get("followers") or 0),
-        "lang": lang,
-        "updated": updated,
-    }
-
-
-def cover_ids(cfg: dict) -> dict[str, str]:
-    """封面里要回填的文本：起始年份与今天的日期。"""
-    return {
-        "v-since": str(cfg.get("career_start") or "") or "—",
-        "v-today": today_label(),
-    }
-
-
-def stats_ids(stats: dict) -> dict[str, str]:
-    return {
-        "s-repos": f"{stats['repos']:02d}",
-        "s-stars": f"{stats['stars']:02d}",
-        "s-followers": f"{stats['followers']:02d}",
-        "s-updated": stats["updated"],
-    }
 
 
 def update_svg(path: Path, values: dict[str, str]) -> bool:
@@ -148,29 +57,19 @@ def update_svg(path: Path, values: dict[str, str]) -> bool:
 
 def main() -> None:
     cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
-    username = cfg.get("username") or "oliverbuddy"
-
-    user = api_get(f"/users/{username}")
-    repos = load_repos(username)
-    stats = compute_stats(user, repos)
-
+    values = {
+        "v-since": str(cfg.get("career_start") or "") or "—",
+        "v-today": today_label(),
+    }
     changes: list[str] = []
-    cover = cover_ids(cfg)
     for name in COVER_FILES:
-        if update_svg(ROOT / "assets" / name, cover):
+        if update_svg(ROOT / "assets" / name, values):
             changes.append(f"assets/{name}")
-    for name in STATS_FILES:
-        if update_svg(ROOT / "assets" / name, stats_ids(stats)):
-            changes.append(f"assets/{name}")
-
     if changes:
         print("updated: " + ", ".join(changes))
     else:
-        print("profile already up to date")
-    print(
-        f"stats: {stats['repos']} repo(s), {stats['stars']} star(s), "
-        f"{stats['followers']} follower(s), main {stats['lang']}, updated {stats['updated']}"
-    )
+        print("status line already up to date")
+    print(f"since {values['v-since']}, today {values['v-today']}")
 
 
 if __name__ == "__main__":

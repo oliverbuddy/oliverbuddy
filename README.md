@@ -4,7 +4,7 @@
     <source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="assets/cover-mobile-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/cover-desktop-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/cover-desktop-light.svg">
-    <img src="assets/cover-desktop-light.svg" alt="封面：我写软件，也替人守一页安静。我是 Oliver。给音箱、耳机、手表和投影仪写过指令，在蓝牙与 MQTT 之间调过设备，也把模型与智能体落到地上；偏爱的仍是把复杂藏好，留一件顺手、耐用的小东西。标签：v13.0、物联网、AI、写字的人。" width="100%">
+    <img src="assets/cover-desktop-light.svg" alt="封面：我写软件，也替人守一页安静。我是 Oliver。给音箱、耳机、手表和投影仪写过指令，在蓝牙与 MQTT 之间调通设备，也把模型与智能体落到地上；偏爱的仍是把复杂藏好，留一件顺手、耐用的小东西。标签：v13.0、物联网、AI、写字的人。" width="100%">
   </picture>
 </p>
 
@@ -24,17 +24,7 @@
     <source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="assets/toolkit-mobile-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/toolkit-desktop-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/toolkit-desktop-light.svg">
-    <img src="assets/toolkit-desktop-light.svg" alt="技术栈：移动与前端 Android、iOS、Flutter、Dart、小程序、Web 前端；后端 Java、Go、Node.js、Python；物联网 蓝牙 BLE、MQTT、设备配网、OTA；AI AI 应用、AI 部署、AI Agent；工程 Git、GitHub Actions、Docker。" width="100%">
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/stats-mobile-dark.svg">
-    <source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="assets/stats-mobile-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/stats-desktop-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/stats-desktop-light.svg">
-    <img src="assets/stats-desktop-light.svg" alt="GitHub 数据：公开仓库、关注者、累计 Star 与最近更新。" width="100%">
+    <img src="assets/toolkit-desktop-light.svg" alt="技术栈：多端研发 Android、iOS、Flutter、Dart、小程序、Web 前端；服务端研发 Java、Go、Node.js、Python；物联网 IoT BLE 低功耗蓝牙、MQTT 消息链路、配网与绑定、OTA 固件升级；AI 工程化 AI 应用开发、AI 工程化部署、AI Agent 开发；工程效能 Git、GitHub Actions、Docker。" width="100%">
   </picture>
 </p>
 
@@ -52,10 +42,10 @@
     <source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="assets/contact-mobile-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/contact-desktop-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/contact-desktop-light.svg">
-    <img src="assets/contact-desktop-light.svg" alt="联系：聊技术、谈工具，或一起做点小事——写信即可。qiwei0727@163.com。" width="100%">
+    <img src="assets/contact-desktop-light.svg" alt="联系：聊技术、谈工具，或一起做点小事——写信即可。qiwei0727@gmail.com。" width="100%">
   </picture>
 </p>
 
 <p align="center">
-  <a href="mailto:qiwei0727@163.com">qiwei0727@163.com</a>　·　<a href="https://github.com/oliverbuddy">GitHub</a>　·　<a href="https://github.com/oliverbuddy?tab=repositories">全部仓库</a>
+  <a href="mailto:qiwei0727@gmail.com">qiwei0727@gmail.com</a>　·　<a href="https://github.com/oliverbuddy">GitHub</a>　·　<a href="https://github.com/oliverbuddy?tab=repositories">全部仓库</a>
 </p>

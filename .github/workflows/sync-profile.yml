@@ -37,9 +37,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Regenerate cover, stats and data card
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Refresh cover date and since year
         run: python3 scripts/sync_profile.py
 
       - name: Validate changed paths
@@ -52,7 +50,7 @@ jobs:
             exit 0
           fi
           echo "$changed"
-          bad="$(echo "$changed" | grep -Ev '^(README\.md|assets/(cover|poem|toolkit|stats|contact)-(desktop|mobile)-(light|dark)\.svg)$' || true)"
+          bad="$(echo "$changed" | grep -Ev '^(README\.md|assets/(cover|poem|toolkit|contact)-(desktop|mobile)-(light|dark)\.svg)$' || true)"
           if [ -n "$bad" ]; then
             echo "::error::unexpected paths staged:"
             echo "$bad"
@@ -68,5 +66,5 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore(profile): sync cover, stats and cards"
+          git commit -m "chore(profile): refresh cover date and since"
           git push origin HEAD:main
