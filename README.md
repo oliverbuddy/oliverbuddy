@@ -20,20 +20,6 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/works-mobile-dark.svg">
-    <source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="assets/works-mobile-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/works-desktop-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/works-desktop-light.svg">
-    <img src="assets/works-desktop-light.svg" alt="作品：小记 private_notes，一册离线可写的 Android Markdown 笔记。无账号、不联网、不同步，字句只落成你自己的 .md 文件；支持应用锁、单篇 AES-256-GCM 加密与截屏守护。" width="100%">
-  </picture>
-</p>
-
-<p align="center">
-  <a href="https://github.com/oliverbuddy/private_notes/releases/latest"><b>下载最新版 →</b></a>　·　<a href="https://oliverbuddy.github.io/private_notes/">小记官网</a>　·　<a href="https://github.com/oliverbuddy?tab=repositories">全部仓库</a>
-</p>
-
-<p align="center">
-  <picture>
     <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/toolkit-mobile-dark.svg">
     <source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="assets/toolkit-mobile-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/toolkit-desktop-dark.svg">
@@ -71,5 +57,5 @@
 </p>
 
 <p align="center">
-  <a href="mailto:qiwei0727@163.com">qiwei0727@163.com</a>　·　<a href="https://github.com/oliverbuddy">GitHub</a>　·　<a href="https://oliverbuddy.github.io/private_notes/">小记官网</a>
+  <a href="mailto:qiwei0727@163.com">qiwei0727@163.com</a>　·　<a href="https://github.com/oliverbuddy">GitHub</a>　·　<a href="https://github.com/oliverbuddy?tab=repositories">全部仓库</a>
 </p>

@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""生成主页的整套纸感卡片：封面、关于、技术栈、数据、联系（作品卡由同步脚本生成）。
+"""生成主页的整套纸感卡片：封面、题记、技术栈、数据、联系。
 
 设计 token（配色、字体、圆角）集中在本文件顶部；改主题只改 token，
 再运行 `python3 scripts/build_visuals.py` 重新产出 assets/ 下的 SVG。
-封面与数据卡里的动态值、以及作品卡内容，由 sync_profile.py 回填。
+封面与数据卡里的动态值由 sync_profile.py 回填。
 """
 from __future__ import annotations
 
-import json
 import re
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -15,7 +14,6 @@ from xml.sax.saxutils import escape
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 PILLS_DIR = ASSETS / "pills"
-CONFIG = ROOT / "scripts" / "profile_config.json"
 
 SANS = (
     "'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', "
@@ -616,7 +614,7 @@ def toolkit_desktop(t: str) -> str:
         mat_frame(t, w, h),
         sheet(t, 34, 28, 944, 296),
         tape(t, 132, 18, 118, 26, -3),
-        kicker(t, 74, 62, "03 · 技术栈"),
+        kicker(t, 74, 62, "02 · 技术栈"),
         f'<text x="74" y="102" font-family="{SANS}" font-size="28" font-weight="700" letter-spacing="-.3" fill="{p["ink"]}">案头常用的工具</text>',
         f'<text x="946" y="100" text-anchor="end" font-family="{SANS}" font-size="12.8" fill="{p["muted"]}">因问题而择，不为语言所限</text>',
     ]
@@ -633,7 +631,7 @@ def toolkit_mobile(t: str) -> str:
     w = 390
     x, right = 42, 348
     parts = [
-        kicker(t, x, 52, "03 · 技术栈"),
+        kicker(t, x, 52, "02 · 技术栈"),
         f'<text x="{x}" y="90" font-family="{SANS}" font-size="25" font-weight="700" letter-spacing="-.3" fill="{p["ink"]}">案头常用的工具</text>',
         f'<text x="{x}" y="112" font-family="{SANS}" font-size="12" fill="{p["muted"]}">因问题而择，不为语言所限</text>',
     ]
@@ -653,198 +651,6 @@ def toolkit_mobile(t: str) -> str:
         *parts,
     ])
     return svg_doc(w, h, "技术栈：移动端 Android、iOS、Flutter、Dart、Kotlin；服务端 Java、Python；前端 Web 前端、JavaScript；工程 Git、GitHub Actions、Docker。", card_defs(t) + "\n  " + body)
-
-
-# --------------------------------------------------------------------------- #
-# 作品卡（由 sync_profile.py 传入实时数据）
-# --------------------------------------------------------------------------- #
-def fallback_works_data(cfg: dict) -> dict:
-    notes = cfg.get("project_notes") or {}
-    if notes:
-        name, note = next(iter(notes.items()))
-        if isinstance(note, str):
-            note = {"summary": note}
-        return {
-            "name": name,
-            "alias": note.get("alias") or "",
-            "title": note.get("alias") or name,
-            "desc": note.get("summary") or "",
-            "highlights": [tuple(h) for h in note.get("highlights") or [] if isinstance(h, (list, tuple)) and len(h) >= 2],
-            "extra": note.get("extra") or "",
-            "stack": note.get("stack") or [],
-            "updated": "—",
-            "stars": 0,
-            "others": [],
-        }
-    return {
-        "name": "oliverbuddy", "alias": "", "title": "作品",
-        "desc": "暂无符合筛选规则的公开仓库。",
-        "highlights": [], "extra": "", "stack": [], "updated": "—", "stars": 0, "others": [],
-    }
-
-
-def works_desktop(t: str, data: dict) -> str:
-    p = PALETTES[t]
-    w = 1012
-    x, right = 74, 946
-    max_w = right - x
-    parts = [kicker(t, x, 64, "02 · 作品")]
-    title = data.get("title") or data.get("name") or "作品"
-    parts.append(f'<text x="{x}" y="108" font-family="{SANS}" font-size="31" font-weight="700" letter-spacing="-.3" fill="{p["ink"]}">{escape(title)}</text>')
-    if data.get("alias") and data.get("name"):
-        cx = x + text_width(title, 31) + 14
-        repo = data["name"]
-        cw = round(text_width(repo, 11.5) + 22)
-        parts.append(
-            f'<rect x="{cx:.1f}" y="84" width="{cw}" height="26" rx="7" fill="{p["soft"]}"/>'
-            f'<text x="{cx + 11:.1f}" y="101" font-family="{MONO}" font-size="11.5" font-weight="600" fill="{p["soft_ink"]}">{escape(repo)}</text>'
-        )
-    sub = f'更新于 {data.get("updated", "—")}'
-    if data.get("stars"):
-        sub += f' · ★ {data["stars"]}'
-    parts.append(f'<text x="{x}" y="140" font-family="{SANS}" font-size="12.8" fill="{p["muted"]}">{escape(sub)}</text>')
-
-    desc_lines = wrap_text(data.get("desc") or "", 15.2, max_w)[:2]
-    cursor = 172
-    for line in desc_lines:
-        parts.append(f'<text x="{x}" y="{cursor}" font-family="{SANS}" font-size="15.2" fill="{p["body"]}">{escape(line)}</text>')
-        cursor += 25
-    cursor = cursor - 25 + 24
-
-    highlights = data.get("highlights") or []
-    col_w = (max_w - 22) / 2
-    for i in range(0, len(highlights), 2):
-        pair = highlights[i:i + 2]
-        row_cells = []
-        for j, (ht, hd) in enumerate(pair):
-            cell_x = x + j * (col_w + 22)
-            lines = wrap_text(hd, 13.4, col_w - 40)[:2]
-            cell_h = 49 + (len(lines) - 1) * 21 + 16
-            row_cells.append((cell_x, cell_h, ht, lines))
-        row_h = max(c[1] for c in row_cells)
-        for cell_x, _, ht, lines in row_cells:
-            parts.append(f'<rect x="{cell_x:.1f}" y="{cursor}" width="{col_w:.1f}" height="{row_h}" rx="12" fill="{p["cell"]}" stroke="{p["card_stroke"]}"/>')
-            parts.append(f'<circle cx="{cell_x + 20:.1f}" cy="{cursor + 22}" r="3.2" fill="{p["accent"]}"/>')
-            parts.append(f'<text x="{cell_x + 30:.1f}" y="{cursor + 27}" font-family="{SANS}" font-size="14.5" font-weight="700" fill="{p["ink"]}">{escape(ht)}</text>')
-            for k, line in enumerate(lines):
-                parts.append(f'<text x="{cell_x + 17:.1f}" y="{cursor + 49 + k * 21}" font-family="{SANS}" font-size="13.4" fill="{p["body"]}">{escape(line)}</text>')
-        cursor += row_h + 14
-    cursor = cursor - 14 + 16
-
-    parts.append(f'<line x1="{x}" y1="{cursor}" x2="{right}" y2="{cursor}" stroke="{p["card_stroke"]}" stroke-width="1.2"/>')
-    cursor += 26
-
-    extra = data.get("extra") or ""
-    if extra:
-        for line in wrap_text(extra, 12.6, max_w)[:2]:
-            parts.append(f'<text x="{x}" y="{cursor}" font-family="{SANS}" font-size="12.6" fill="{p["body"]}">{escape(line)}</text>')
-            cursor += 20
-        cursor += 8
-
-    flow, bottom = pills_flow(t, data.get("stack") or [], x, cursor, right, h=24, fs=12, gap=8)
-    if bottom > cursor:
-        parts.append(flow)
-        cursor = bottom + 18
-
-    others = data.get("others") or []
-    if others:
-        text = "其他作品：" + " · ".join(others)
-        for line in wrap_text(text, 12.4, max_w)[:2]:
-            parts.append(f'<text x="{x}" y="{cursor + 8}" font-family="{SANS}" font-size="12.4" fill="{p["muted"]}">{escape(line)}</text>')
-            cursor += 19
-        cursor -= 19
-    content_bottom = cursor + 8
-    sheet_h = (content_bottom + 26) - 28
-    h = round(28 + sheet_h + 28)
-    body = "\n  ".join([
-        mat_frame(t, w, h),
-        sheet(t, 34, 28, 944, sheet_h),
-        tape(t, 132, 18, 118, 26, -3),
-        *parts,
-    ])
-    return svg_doc(w, h, f"作品：{title}（{data.get('name', '')}）。{data.get('desc', '')}", card_defs(t) + "\n  " + body)
-
-
-def works_mobile(t: str, data: dict) -> str:
-    p = PALETTES[t]
-    w = 390
-    x, right = 42, 348
-    max_w = right - x
-    parts = [kicker(t, x, 52, "02 · 作品")]
-    title = data.get("title") or data.get("name") or "作品"
-    parts.append(f'<text x="{x}" y="88" font-family="{SANS}" font-size="27" font-weight="700" letter-spacing="-.3" fill="{p["ink"]}">{escape(title)}</text>')
-    cursor = 102
-    if data.get("alias") and data.get("name"):
-        repo = data["name"]
-        cw = round(text_width(repo, 10.8) + 20)
-        parts.append(f'<rect x="{x}" y="{cursor}" width="{cw}" height="22" rx="6" fill="{p["soft"]}"/>')
-        parts.append(f'<text x="{x + 10}" y="{cursor + 14.6}" font-family="{MONO}" font-size="10.8" font-weight="600" fill="{p["soft_ink"]}">{escape(repo)}</text>')
-        cursor += 36
-    else:
-        cursor += 6
-    sub = f'更新于 {data.get("updated", "—")}'
-    if data.get("stars"):
-        sub += f' · ★ {data["stars"]}'
-    parts.append(f'<text x="{x}" y="{cursor}" font-family="{SANS}" font-size="12" fill="{p["muted"]}">{escape(sub)}</text>')
-    cursor += 28
-
-    for line in wrap_text(data.get("desc") or "", 13.2, max_w)[:4]:
-        parts.append(f'<text x="{x}" y="{cursor}" font-family="{SANS}" font-size="13.2" fill="{p["body"]}">{escape(line)}</text>')
-        cursor += 20.5
-    cursor = cursor - 20.5 + 20
-
-    highlights = data.get("highlights") or []
-    for ht, hd in highlights:
-        lines = wrap_text(hd, 12.4, max_w - 36)[:3]
-        cell_h = 42 + len(lines) * 19.5 + 8
-        parts.append(f'<rect x="{x}" y="{cursor}" width="{max_w}" height="{cell_h:.1f}" rx="12" fill="{p["cell"]}" stroke="{p["card_stroke"]}"/>')
-        parts.append(f'<circle cx="{x + 17}" cy="{cursor + 21}" r="3" fill="{p["accent"]}"/>')
-        parts.append(f'<text x="{x + 26}" y="{cursor + 25.5}" font-family="{SANS}" font-size="13.5" font-weight="700" fill="{p["ink"]}">{escape(ht)}</text>')
-        for k, line in enumerate(lines):
-            parts.append(f'<text x="{x + 17}" y="{cursor + 46 + k * 19.5:.1f}" font-family="{SANS}" font-size="12.4" fill="{p["body"]}">{escape(line)}</text>')
-        cursor += cell_h + 10
-    cursor = cursor - 10 + 14
-
-    parts.append(f'<line x1="{x}" y1="{cursor}" x2="{right}" y2="{cursor}" stroke="{p["card_stroke"]}" stroke-width="1.1"/>')
-    cursor += 24
-
-    extra = data.get("extra") or ""
-    if extra:
-        for line in wrap_text(extra, 11.8, max_w)[:3]:
-            parts.append(f'<text x="{x}" y="{cursor}" font-family="{SANS}" font-size="11.8" fill="{p["body"]}">{escape(line)}</text>')
-            cursor += 19
-        cursor += 6
-
-    flow, bottom = pills_flow(t, data.get("stack") or [], x, cursor, right, h=24, fs=11.6, gap=7, row_gap=7)
-    if bottom > cursor:
-        parts.append(flow)
-        cursor = bottom + 16
-
-    others = data.get("others") or []
-    if others:
-        text = "其他作品：" + " · ".join(others)
-        for line in wrap_text(text, 11.6, max_w)[:2]:
-            parts.append(f'<text x="{x}" y="{cursor}" font-family="{SANS}" font-size="11.6" fill="{p["muted"]}">{escape(line)}</text>')
-            cursor += 18
-        cursor -= 18
-    content_bottom = cursor + 6
-    sheet_h = (content_bottom + 24) - 22
-    h = round(22 + sheet_h + 22)
-    body = "\n  ".join([
-        mat_frame(t, w, h, 24),
-        sheet(t, 20, 22, 350, sheet_h, 16),
-        tape(t, 92, 13, 92, 22, -3),
-        *parts,
-    ])
-    return svg_doc(w, h, f"作品：{title}（{data.get('name', '')}）。{data.get('desc', '')}", card_defs(t) + "\n  " + body)
-
-
-def works_documents(data: dict) -> dict[str, str]:
-    out: dict[str, str] = {}
-    for t in ("light", "dark"):
-        out[f"assets/works-desktop-{t}.svg"] = works_desktop(t, data)
-        out[f"assets/works-mobile-{t}.svg"] = works_mobile(t, data)
-    return out
 
 
 # --------------------------------------------------------------------------- #
@@ -878,7 +684,7 @@ def stats_desktop(t: str) -> str:
     )
     body = "\n  ".join([
         mat_frame(t, w, h, 22),
-        kicker(t, 44, 40, "04 · 数据"),
+        kicker(t, 44, 40, "03 · 数据"),
         seps,
         *cells,
     ])
@@ -905,7 +711,7 @@ def stats_mobile(t: str) -> str:
     )
     body = "\n  ".join([
         mat_frame(t, w, h, 20),
-        kicker(t, 34, 40, "04 · 数据"),
+        kicker(t, 34, 40, "03 · 数据"),
         seps,
         *cells,
     ])
@@ -922,7 +728,7 @@ def contact_desktop(t: str) -> str:
         mat_frame(t, w, h),
         sheet(t, 34, 28, 944, 204),
         tape(t, 132, 18, 118, 26, -3),
-        kicker(t, 74, 62, "05 · 联系"),
+        kicker(t, 74, 62, "04 · 联系"),
         f'<text x="74" y="104" font-family="{SANS}" font-size="28" font-weight="700" letter-spacing="-.3" fill="{p["ink"]}">联系</text>',
         f'<text x="74" y="140" font-family="{SANS}" font-size="13.8" fill="{p["body"]}">聊技术、谈工具，或一起做点小事——写信即可。</text>',
         f'<text x="74" y="180" font-family="{MONO}" font-size="21" font-weight="700" fill="{p["accent"]}">qiwei0727@163.com</text>',
@@ -938,7 +744,7 @@ def contact_mobile(t: str) -> str:
         mat_frame(t, w, h, 24),
         sheet(t, 20, 22, 350, 236, 16),
         tape(t, 92, 13, 92, 22, -3),
-        kicker(t, 42, 52, "05 · 联系"),
+        kicker(t, 42, 52, "04 · 联系"),
         f'<text x="42" y="90" font-family="{SANS}" font-size="25" font-weight="700" letter-spacing="-.3" fill="{p["ink"]}">联系</text>',
         f'<g font-family="{SANS}" font-size="12.6" fill="{p["body"]}">'
         f'<text x="42" y="122">聊技术、谈工具，</text>'
@@ -954,7 +760,7 @@ def contact_mobile(t: str) -> str:
 # --------------------------------------------------------------------------- #
 # 入口
 # --------------------------------------------------------------------------- #
-def build_all(include_works: bool = True) -> dict[str, str]:
+def build_all() -> dict[str, str]:
     outputs: dict[str, str] = {}
     for t in ("light", "dark"):
         outputs[f"assets/cover-desktop-{t}.svg"] = cover_desktop(t)
@@ -967,9 +773,6 @@ def build_all(include_works: bool = True) -> dict[str, str]:
         outputs[f"assets/stats-mobile-{t}.svg"] = stats_mobile(t)
         outputs[f"assets/contact-desktop-{t}.svg"] = contact_desktop(t)
         outputs[f"assets/contact-mobile-{t}.svg"] = contact_mobile(t)
-    if include_works:
-        cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
-        outputs.update(works_documents(fallback_works_data(cfg)))
     for slug, label, bg, fg, bd, dot in PILLS:
         outputs[f"assets/pills/{slug}.svg"] = pill_svg(label, bg, fg, bd, dot)
     return outputs
