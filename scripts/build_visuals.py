@@ -30,7 +30,7 @@ PALETTES = {
     "light": {
         "mat": "#F3EEE2", "mat_stroke": "#E3DAC8", "dot": "#D8CEBA",
         "card": "#FFFDF8", "card_stroke": "#E9DFCC", "cell": "#FBF6EC",
-        "ink": "#23211C", "body": "#4B453C", "muted": "#8A8173",
+        "ink": "#23211C", "body": "#4B453C", "muted": "#766D60",
         "accent": "#0A6CFF", "soft": "#E1EEFF", "soft_ink": "#0A5BD6",
         "tape": "#BBD7FF", "tape_op": ".92", "stripe": "#FFFFFF", "stripe_op": ".55",
         "sticky": "#FFEFA6", "sticky_stroke": "#EDD87F", "sticky_ink": "#463809",
@@ -59,7 +59,7 @@ PALETTES = {
         "icon_bg": "#302C27", "icon_stroke": "#4C453B",
         "shadow": "#000000", "shadow_op": ".55",
         "status": "#4CC27A", "hilite_op": ".26", "stamp_op": ".68",
-        "seal": "#CE5F4E", "seal_ink": "#FFF3E2",
+        "seal": "#B84A39", "seal_ink": "#FFF3E2",
         "rec": ["#2B2824", "#23314A", "#2D4C82", "#4A79CC", "#7DB2FF"],
         "sun": "#3B3424", "mt_back": "#22303C", "mt_front": "#2D4050", "flake": "#B7CBE0",
         "chips": {
@@ -364,9 +364,11 @@ def sheet(t: str, x: float, y: float, w: float, h: float, rx: float = 18) -> str
 
 
 def kicker(t: str, x: float, y: float, label: str) -> str:
+    """章节标记：朱砂小圆点 + 等宽小字，四张卡统一。"""
     p = PALETTES[t]
     return (
-        f'<text x="{x}" y="{y}" font-family="{MONO}" font-size="10.6" letter-spacing="1.5" '
+        f'<circle cx="{x + 4:.1f}" cy="{y - 3.8:.1f}" r="3.6" fill="{p["seal"]}"/>'
+        f'<text x="{x + 15}" y="{y}" font-family="{MONO}" font-size="10.6" letter-spacing="1.5" '
         f'font-weight="600" fill="{p["muted"]}">{escape(label)}</text>'
     )
 
@@ -417,9 +419,9 @@ def cover_desktop(t: str) -> str:
     {chip_row(t, 84, 352, [("v13.0", "amber"), ("物联网", "blue"), ("AI", "green"), ("端到端", "purple")])}
   </g>'''
     decor = f'''{tool_icon(t, 782, 54, 1, 5)}
-  <g transform="rotate(4 851 180)">
-    <rect x="804" y="166" width="94" height="28" rx="9" fill="{p["chips"]["amber"][0]}" stroke="{p["chips"]["amber"][2]}"/>
-    <text x="851" y="185" text-anchor="middle" font-family="{SANS}" font-size="12.3" font-weight="600" fill="{p["chips"]["amber"][1]}">写软件的人</text>
+  <g transform="rotate(4 830 180)">
+    <rect x="783" y="166" width="94" height="28" rx="9" fill="{p["chips"]["amber"][0]}" stroke="{p["chips"]["amber"][2]}"/>
+    <text x="830" y="185" text-anchor="middle" font-family="{SANS}" font-size="12.3" font-weight="600" fill="{p["chips"]["amber"][1]}">写软件的人</text>
   </g>
   {sticky_note(t, 702, 204, 246, 148, 3.2, False)}
   {stamp(t, 884, 414, 50, "desktop")}'''
@@ -547,8 +549,7 @@ def poem_desktop(t: str) -> str:
         f'<path d="M360 586 L370 574 L381 586 L373 582 L367 588 Z" fill="{p["card"]}" opacity=".8"/>',
         f'<line x1="452" y1="98" x2="452" y2="574" stroke="{p["card_stroke"]}" stroke-width="1.2" stroke-dasharray="3 6"/>',
         snow_layer(t, SNOW_DESKTOP, 470),
-        f'<circle cx="99" cy="95" r="4" fill="{p["seal"]}"/>',
-        kicker(t, 111, 99, "01 · 题记"),
+        kicker(t, 96, 99, "01 · 题记"),
         f'<text x="92" y="164" font-family="{SERIF}" font-size="46" font-weight="700" letter-spacing="1" fill="{p["ink"]}">沁园春·雪</text>',
         f'<text x="94" y="198" font-family="{SERIF}" font-size="14" letter-spacing="1.5" fill="{p["muted"]}">毛泽东　一九三六年二月</text>',
         f'<line x1="92" y1="220" x2="342" y2="220" stroke="{p["card_stroke"]}" stroke-width="1.2"/>',
@@ -578,8 +579,7 @@ def poem_mobile(t: str) -> str:
         f'<rect x="36" y="38" width="318" height="468" rx="5" stroke="{p["card_stroke"]}" stroke-width="1.2"/>',
         f'<rect x="41" y="43" width="308" height="458" rx="4" stroke="{p["card_stroke"]}" stroke-width="1" opacity=".5"/>',
         snow_layer(t, SNOW_MOBILE, 380),
-        f'<circle cx="62" cy="61" r="3.4" fill="{p["seal"]}"/>',
-        kicker(t, 73, 65, "01 · 题记"),
+        kicker(t, 58, 65, "01 · 题记"),
         f'<text x="56" y="108" font-family="{SERIF}" font-size="34" font-weight="700" letter-spacing="1.5" fill="{p["ink"]}">沁园春·雪</text>',
         f'<text x="57" y="132" font-family="{SERIF}" font-size="12" letter-spacing="1" fill="{p["muted"]}">毛泽东　一九三六年二月</text>',
         f'<line x1="56" y1="148" x2="334" y2="148" stroke="{p["card_stroke"]}" stroke-width="1.1"/>',
@@ -695,13 +695,17 @@ def records_desktop(t: str, data: dict) -> str:
         f'<text x="74" y="102" font-family="{SANS}" font-size="28" font-weight="700" letter-spacing="-.3" fill="{p["ink"]}">这一年的提交记录</text>',
         f'<text x="946" y="100" text-anchor="end" font-family="{SANS}" font-size="12.8" fill="{p["muted"]}">共 {total} 次提交 · 最长连续 {longest} 天</text>',
     ]
+    # 热力图两端与正文列对齐：左起标题轴 74，右至读数右缘 946
+    cols, cell = 53, 12
+    left, right = 74, 946
+    step = (right - left - cell) / (cols - 1)
     for wi, label in data.get("month_marks") or []:
         wi = int(wi)
-        if 0 <= wi < 53:
+        if 0 <= wi < cols:
             parts.append(
-                f'<text x="{82 + wi * 16}" y="136" font-family="{MONO}" font-size="10" fill="{p["muted"]}">{escape(label)}</text>'
+                f'<text x="{left + wi * step:.1f}" y="136" font-family="{MONO}" font-size="10" fill="{p["muted"]}">{escape(label)}</text>'
             )
-    parts.append(records_cells(t, weeks, 82, 150, 16, 12, 3, 53))
+    parts.append(records_cells(t, weeks, left, 150, step, cell, 3, cols))
     # 图例与区间
     parts.append(f'<text x="74" y="288" font-family="{SANS}" font-size="11" fill="{p["muted"]}">少</text>')
     for i, fill in enumerate(p["rec"]):
@@ -730,8 +734,12 @@ def records_mobile(t: str, data: dict) -> str:
     ]
     block1 = weeks[:27]
     block2 = weeks[27:53]
-    parts.append(records_cells(t, block1, 42, 130, 11, 8.5, 2.2, 27))
-    parts.append(records_cells(t, block2, 42, 221, 11, 8.5, 2.2, 26))
+    # 上段 27 周铺满正文宽度（42 → 348），下段沿用同一步距，末列自然差一周
+    cell = 8.5
+    left, right = 42, 348
+    step = (right - left - cell) / 26
+    parts.append(records_cells(t, block1, left, 130, step, cell, 2.2, 27))
+    parts.append(records_cells(t, block2, left, 221, step, cell, 2.2, 26))
     parts.append(f'<text x="42" y="318" font-family="{SANS}" font-size="11" fill="{p["muted"]}">少</text>')
     for i, fill in enumerate(p["rec"]):
         parts.append(f'<rect x="{62 + i * 12}" y="309" width="9" height="9" rx="2.2" fill="{fill}"/>')

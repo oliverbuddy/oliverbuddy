@@ -29,8 +29,7 @@
     }
   </style>
   <circle class="flake" cx="64" cy="66" r="1.4" fill="#B7CBE0" opacity=".55" style="animation-duration:14s;animation-delay:-3s"/><circle class="flake" cx="118" cy="94" r="1.8" fill="#B7CBE0" opacity=".55" style="animation-duration:17s;animation-delay:-9s"/><circle class="flake" cx="170" cy="58" r="1.2" fill="#B7CBE0" opacity=".55" style="animation-duration:12s;animation-delay:-6s"/><circle class="flake" cx="222" cy="104" r="1.6" fill="#B7CBE0" opacity=".55" style="animation-duration:16s;animation-delay:-11s"/><circle class="flake" cx="276" cy="72" r="1.9" fill="#B7CBE0" opacity=".55" style="animation-duration:18s;animation-delay:-2s"/><circle class="flake" cx="324" cy="112" r="1.3" fill="#B7CBE0" opacity=".55" style="animation-duration:15s;animation-delay:-8s"/><circle class="flake" cx="352" cy="60" r="1.5" fill="#B7CBE0" opacity=".55" style="animation-duration:20s;animation-delay:-5s"/><circle class="flake" cx="92" cy="126" r="1.5" fill="#B7CBE0" opacity=".55" style="animation-duration:13s;animation-delay:-10s"/><circle class="flake" cx="250" cy="132" r="1.4" fill="#B7CBE0" opacity=".55" style="animation-duration:19s;animation-delay:-7s"/><circle class="flake" cx="308" cy="86" r="1.2" fill="#B7CBE0" opacity=".55" style="animation-duration:16s;animation-delay:-4s"/>
-  <circle cx="62" cy="61" r="3.4" fill="#CE5F4E"/>
-  <text x="73" y="65" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.6" letter-spacing="1.5" font-weight="600" fill="#978E80">01 · 题记</text>
+  <circle cx="62.0" cy="61.2" r="3.6" fill="#B84A39"/><text x="73" y="65" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.6" letter-spacing="1.5" font-weight="600" fill="#978E80">01 · 题记</text>
   <text x="56" y="108" font-family="'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', 'Times New Roman', serif" font-size="34" font-weight="700" letter-spacing="1.5" fill="#F3EFE6">沁园春·雪</text>
   <text x="57" y="132" font-family="'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', 'Times New Roman', serif" font-size="12" letter-spacing="1" fill="#978E80">毛泽东　一九三六年二月</text>
   <line x1="56" y1="148" x2="334" y2="148" stroke="#38342D" stroke-width="1.1"/>
@@ -46,7 +45,7 @@
   <text x="56" y="396.6" font-family="'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', 'Times New Roman', serif" font-size="13.8" font-weight="500" fill="#F3EFE6">俱往矣，数风流人物，还看今朝。</text>
   <line x1="56" y1="418" x2="334" y2="418" stroke="#38342D" stroke-width="1.1"/>
   <g transform="rotate(-3 78.0 456.0)">
-    <rect x="56" y="434" width="44" height="44" rx="5.3" fill="#CE5F4E"/>
+    <rect x="56" y="434" width="44" height="44" rx="5.3" fill="#B84A39"/>
     <rect x="59.5" y="437.5" width="37.0" height="37.0" rx="3.1" stroke="#FFF3E2" stroke-width="1" opacity=".55"/>
     <text x="78.0" y="452.5" text-anchor="middle" font-family="'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', 'Times New Roman', serif" font-size="14.5" font-weight="700" fill="#FFF3E2">今</text>
     <text x="78.0" y="469.2" text-anchor="middle" font-family="'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', 'Times New Roman', serif" font-size="14.5" font-weight="700" fill="#FFF3E2">朝</text>
